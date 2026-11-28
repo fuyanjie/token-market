@@ -17,7 +17,7 @@ from .gateway import CrossBorderGateway
 from .logging_schema import TransactionLogger
 from .matching import candidate_sellers, sealed_bid_select
 from .metrics import aggregate, run_metrics
-from .baselines import PilotRouter, PilotV1Router, StageRouteRouter, StageRouteV1Router, is_v1_router
+from .baselines import PilotRouter, PilotV1Router, StageRouteRouter, StageRouteV1Router, TracedPilotV1Router, is_v1_router
 from .feedback import FeedbackBuffer, FeedbackRouter, delay_label, feedback_params
 from .portfolio import AUDITED_POLICIES, ROUTER_POLICIES, SINGLE_POLICIES, Purchase, is_hard, run_policy
 from .precompute import local_cfg, local_models, model_stats, precompute, render_model_accuracy_md
@@ -163,9 +163,13 @@ def run_single(cfg: Dict, mechanism: str, policy: str, seed: int, backends: Dict
     for t in tasks:
         horizon[t.buyer_id] = horizon.get(t.buyer_id, 0) + 1
     router = None
+    trace = cfg.get("market", {}).get("pilot_v1", {}).get("single_step_trace", False)
+    if trace and not (is_v1_router(policy) and policy.startswith("pilot")):
+        raise ValueError("single_step_trace requires PILOT v1")
     if is_v1_router(policy):     # v1.0 faithful reimplementations (docs/BASELINES_v1.0.md)
         if policy.startswith("pilot"):
-            router = PilotV1Router(sellers, rep, buyers, horizon, cfg, pool)
+            router_type = TracedPilotV1Router if trace else PilotV1Router
+            router = router_type(sellers, rep, buyers, horizon, cfg, pool)
         else:
             router = StageRouteV1Router(sellers, buyers, horizon, cfg, len(tasks), per_round,
                                         random.Random(f"router-{seed}"), rep)
@@ -175,7 +179,10 @@ def run_single(cfg: Dict, mechanism: str, policy: str, seed: int, backends: Dict
         router = StageRouteRouter(sellers, buyers, horizon, cfg, per_round, random.Random(f"router-{seed}"))
     # v5: outcome-feedback channel (labels delayed by L steps / revealed w.p. pi); audits are NOT routed through it
     fb_mode, fb_L, fb_pi = feedback_params(cfg)
-    fb_buffer = FeedbackBuffer(fb_L, fb_pi, random.Random(f"feedback-{seed}"))
+    feedback = cfg.get("market", {}).get("feedback", {})
+    fb_buffer = FeedbackBuffer(fb_L, fb_pi, random.Random(f"feedback-{seed}"),
+                               rule=feedback.get("rule", "uniform"),
+                               correctness_prior=feedback.get("correctness_prior", 0.7972320077638494))
     fb_L_log = delay_label(fb_L)
     if router is not None:
         router = FeedbackRouter(router, fb_buffer)
@@ -415,6 +422,8 @@ def run_single(cfg: Dict, mechanism: str, policy: str, seed: int, backends: Dict
         fb_buffer.flush_at_end()
 
     m = run_metrics(records, buyers, [s.id for s in sellers], rep, policy)
+    if trace:
+        m["single_step_pairs"] = router.inner.pairs
     n_served = max(1, fb_buffer.n_pushed)
     m.update(feedback_mode=fb_mode, feedback_delay_L=fb_L_log, feedback_reveal_prob=fb_pi,
              feedback_purchases=fb_buffer.n_pushed, feedback_revealed=fb_buffer.n_revealed,

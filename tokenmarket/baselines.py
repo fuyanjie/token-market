@@ -31,6 +31,8 @@ correctness label, which tokenmarket.feedback may delay or drop). `update` = obs
 """
 from __future__ import annotations
 
+import copy
+
 import itertools
 import math
 import random
@@ -578,3 +580,37 @@ class StageRouteV1Router:
 
     def end_query(self, buyer):
         self.step += 1
+
+class TracedPilotV1Router(PilotV1Router):
+    """Replay the next choice with only the latest delivered label undone."""
+
+    def __init__(self, *args, **kwargs):
+        super().__init__(*args, **kwargs)
+        self.last_label = None
+        self.pairs = []
+
+    def learn(self, task, seller, correct, actual_cost=0.0):
+        sid = seller.id
+        self.last_label = (sid, self.A[sid].copy(), self.b[sid].copy(), bool(correct))
+        super().learn(task, seller, correct, actual_cost)
+
+    def choose(self, task, buyer, cands, exp_cost):
+        if self.last_label is None:
+            return super().choose(task, buyer, cands, exp_cost)
+        sid, matrix, rewards, label = self.last_label
+        self.last_label = None
+        shadow = copy.copy(self)
+        # choose writes only buyer bin state, pending cost and a scalar counter.
+        shadow.state = {buyer.id: self.state[buyer.id].copy()}
+        shadow._pending = self._pending.copy()
+        shadow.A = dict(self.A, **{sid: matrix})
+        shadow.b = dict(self.b, **{sid: rewards})
+        alt = PilotV1Router.choose(shadow, task, buyer, cands, exp_cost)
+        actual = super().choose(task, buyer, cands, exp_cost)
+        candidate = next((s for s in cands if s.id == sid), None)
+        delta = None
+        if candidate is not None:
+            delta = self.scores(task, candidate)[1] - shadow.scores(task, candidate)[1]
+        self.pairs.append(dict(task=task.task_id, label=label, seller=sid, score_delta=delta,
+                               with_label=getattr(actual, "id", None), without_label=getattr(alt, "id", None)))
+        return actual
