@@ -72,6 +72,11 @@ def point_config(base: Dict, method: str, pi: float, seed: int, learner=None, fi
     cfg = deep_merge(base, resolve(method).over)
     over = {"market": {"feedback": {"mode": "sparse" if pi < 1.0 else "immediate", "delay_L": 0,
                                     "reveal_prob": float(pi)}}}
+    delay = base.get("v1", {}).get("feedback_delay")
+    if delay is not None:
+        if delay < 0:
+            raise ValueError("feedback_delay must be nonnegative")
+        over["market"]["feedback"].update(mode="delayed_sparse", delay_L=delay)
     if learner:
         over["fraud"] = {"learning": {"learner": learner}}
     if filter_off:
@@ -102,6 +107,11 @@ def run_point(job: Dict) -> Dict:
     meth = resolve(job["method"])
     lg = _MemLog()
     m = run_single(cfg, "posted_price", meth.policy, job["seed"], backends, rep, lg, pool, None, backend)
+    if "single_step_pairs" in m:
+        dest = os.path.join(job["out"], f"{meth.name}__pi{job['pi']:g}__seed{job['seed']}.pairs.jsonl")
+        with open(dest, "w", encoding="utf-8") as fh:
+            for pair in m.pop("single_step_pairs"):
+                print(json.dumps(pair), file=fh)
     m.pop("gateway", None)
     recs = lg.records
     n_tasks = int(m["n_tasks"]) or 1
@@ -188,6 +198,9 @@ def main(argv=None):
     ap.add_argument("--no-compliance-filter", action="store_true", help="A2 control (protocol §6)")
     ap.add_argument("--resample-roster", action="store_true", help="redraw the roster per seed (T4)")
     ap.add_argument("--log-dir", default=None, help="also write raw transaction JSONL per run (T4 input)")
+    ap.add_argument("--feedback-rule", choices=["uniform", "wrong_priority", "correct_priority"])
+    ap.add_argument("--feedback-delay", type=int, help="deliver labels this many requests later")
+    ap.add_argument("--single-step-trace", action="store_true", help="export PILOT counterfactual choices")
     args = ap.parse_args(argv)
 
     check_out(os.path.join(args.out, "x"))
@@ -195,6 +208,12 @@ def main(argv=None):
         check_out(os.path.join(args.log_dir, "x"))
         os.makedirs(args.log_dir, exist_ok=True)
     base = load_config(args.config)
+    if args.feedback_rule is not None:
+        base.setdefault("market", {}).setdefault("feedback", {})["rule"] = args.feedback_rule
+    if args.feedback_delay is not None:
+        base.setdefault("v1", {})["feedback_delay"] = args.feedback_delay
+    if args.single_step_trace:
+        base.setdefault("market", {}).setdefault("pilot_v1", {})["single_step_trace"] = True
     if args.n_tasks:
         base["run"]["n_tasks"] = int(args.n_tasks)
     if args.n_rounds:
@@ -208,7 +227,7 @@ def main(argv=None):
     os.makedirs(args.out, exist_ok=True)
     jobs = [{"base": base, "method": mth, "pi": float(pi), "seed": int(s), "learner": args.learner,
              "filter_off": args.no_compliance_filter, "resample": args.resample_roster,
-             "backend": args.backend_override, "cache_file": args.cache_file, "log_dir": args.log_dir}
+             "backend": args.backend_override, "cache_file": args.cache_file, "log_dir": args.log_dir, "out": args.out}
             for mth in methods for pi in pis for s in seeds]
     t0 = time.time()
     if args.jobs > 1:
