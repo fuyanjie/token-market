@@ -52,7 +52,7 @@ Config: `configs/benchmark/default.yaml` (seeds `[0,1,2]`; v6 switches remain of
 
 ---
 
-# token-market v5：合规约束下的多模型组合采购 + 不完美审计下的策略性欺诈 + 延迟/稀疏结果反馈（Compliance-constrained Portfolio Purchasing under Strategic Fraud and Delayed / Sparse Outcome Feedback）
+# token-market v6：合规约束下的多模型组合采购 + 不完美审计下的策略性欺诈 + 延迟/稀疏结果反馈（Compliance-constrained Portfolio Purchasing under Strategic Fraud and Delayed / Sparse Outcome Feedback）
 
 一个**纯虚拟**的跨境推理 token 交易平台（cross-border reasoning-token marketplace）研究沙盒。
 CN / SG / BR 三个司法辖区（jurisdiction）的买方（buyers）向卖方（sellers）购买"推理 token"来解答有标准答案的推理题。
@@ -60,6 +60,49 @@ v2 的两个卖方是**真实运行的本地小模型**（Qwen2.5-1.5B / 0.5B-In
 
 > ⚠️ **免责声明（Disclaimer）**：合规规则仅为**简化模拟（simplified simulation）**，条款编号只作标签使用，
 > **不构成法律意见（NOT legal advice）**。价格、预算、通道费均为合成数据（synthetic）。默认不调用任何真实 API，不需要任何 API key。
+
+## v6 新增模块：买家反馈、质量披露与下游评估
+
+v5 已能模拟买家选择卖家、卖家交付答案和平台抽审，也能控制反馈延迟多久、有多少订单收到反馈。v6 增加了三个可以直接检验的问题：买家看到哪些反馈会改变下一单，平台披露哪些质量信息能让同样的预算买到更多合格答案，以及怎样用交易记录安排抽审和推荐卖家。
+
+### 1. 模拟行为：让反馈改变下一次选商
+
+平台支持优先揭示错答，并可在同一个决策点重放“收到这条反馈”和“撤回这条反馈”两种情况。固定任务、预算和候选卖家后，种子 20 的 479 次配对决策中，有 **39 次（8.14%）** 因最近一条反馈改变了选商。在另外 20 个配对市场中，PILOT 从随机揭示改为错答优先后，全部成交的正确率从 **76.06% 升至 81.92%**，每百个请求的合格交付从 **68.90 份升至 74.36 份**。两组实际反馈覆盖率分别为 19.53% 和 18.81%。[实验记录](results/v6/feedback/RESULTS.md)
+
+### 2. 交易质量：让买家看到卖家的历史表现
+
+平台区分卖家挂牌质量、买家从反馈中看到的正确率和全部成交的实际正确率，并支持四种披露方式。在 20 个紧预算市场中，每个市场有 480 个原始请求，四组实际支出的最大差距为目标支出的 0.77% 以内。一次合格交付须同时满足成交、答对且没有模拟器记录的攻击，未成交请求也计入分母。
+
+| 买家下单前能看到什么 | 每百个请求获得的合格答案 | 成交中遇到攻击的比例 |
+|---|---:|---:|
+| 挂牌信息 | 39.64 份 | 17.78% |
+| 历史正确率 | 45.28 份 | 8.90% |
+| 历史正确率和样本数 | 44.36 份 | 10.25% |
+| 按历史表现划分的质量档位 | **49.04 份** | **7.47%** |
+
+在本轮自动买家的选商规则下，质量分档比只看挂牌信息每百个请求多获得约 **9.4 份合格答案**；按市场配对估计，95% 区间为 **6.47 至 12.56 份**。[质量披露对照](results/v6/quality_disclosure/RESULTS.md)
+
+### 3. 下游任务：用同一批订单比较抽审和推荐
+
+- **T4 卖方风险排序与抽审。** 用前 32 轮公开信息给卖家排风险，在后 16 轮按相同名额抽审。18 个留出市场中，每 10 个核验名额平均查到的攻击单，从随机抽查的 **1.38 笔升至按挂牌信息和交易量排序的 4.49 笔**。[T4 抽审回放](results/v6/t4/RESULTS.md)
+- **T5 任务级卖方推荐。** 在 20 个实际支出相近的市场中，每百个请求的合格交付从“选挂牌最强卖家”的 **17.24 份升至 T5 的 29.19 份**。这项提升以挂牌最强为基线；同轮按预计价格选最便宜的卖家可获得 **47.69 份**。平台因此能分别衡量买到一份答案的可靠性和整笔预算买到的合格答案总数。[T5 等支出对照](results/v6/t5/RESULTS.md)
+
+**复现（reproduce）**　以下命令从仓库根目录运行。单步对照按需开启，每个种子单独输出 `*.pairs.jsonl`。
+
+```bash
+# 错答优先：目标揭示率 20%，延迟一个请求
+python scripts/run_v1.py --methods pilot --seeds 200 --resample-roster \
+  --pi-grid 0.2 --feedback-rule wrong_priority --feedback-delay 1 \
+  --out results/_smoke/v6_wrong_priority
+
+# 完整反馈：重放种子 20 的单步选商决策
+python scripts/run_v1.py --methods pilot --seeds 20 --resample-roster \
+  --pi-grid 1 --single-step-trace --out results/_smoke/v6_trace
+```
+
+**回归验证**　反馈模块集成后，归档的 29,280 条交易（忽略运行时间戳）和 479 条单步对照记录均可复现。
+
+完整复现命令见 [v6 实验说明](results/v6/README.md)。
 
 ## v5 新增：延迟 / 稀疏结果反馈消融（v5: delayed / sparse outcome-feedback ablation, F）
 
