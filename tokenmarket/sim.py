@@ -18,6 +18,7 @@ from .logging_schema import TransactionLogger
 from .matching import candidate_sellers, sealed_bid_select
 from .metrics import aggregate, run_metrics
 from .baselines import PilotRouter, PilotV1Router, StageRouteRouter, StageRouteV1Router, TracedPilotV1Router, is_v1_router
+from .disclosure import QualityDisclosure
 from .feedback import FeedbackBuffer, FeedbackRouter, delay_label, feedback_params
 from .portfolio import AUDITED_POLICIES, ROUTER_POLICIES, SINGLE_POLICIES, Purchase, is_hard, run_policy
 from .precompute import local_cfg, local_models, model_stats, precompute, render_model_accuracy_md
@@ -187,6 +188,11 @@ def run_single(cfg: Dict, mechanism: str, policy: str, seed: int, backends: Dict
     if router is not None:
         router = FeedbackRouter(router, fb_buffer)
 
+    disclosure_mode = mcfg.get("quality_disclosure")
+    disclosure = QualityDisclosure(disclosure_mode) if disclosure_mode is not None else None
+    if disclosure and (router is not None or t5_policy is not None or mechanism != "posted_price" or policy != "t5_recommender_compliant"):
+        raise ValueError("quality_disclosure requires standalone compliant single procurement")
+
     strat_ids = [s.id for s in sellers if s.strategy is not None]
     delisted_rounds: Dict[str, List[int]] = {k: [] for k in strat_ids}   # v1.0 Q: rounds a strategic seller is delisted
     for i, task in enumerate(tasks):
@@ -209,7 +215,9 @@ def run_single(cfg: Dict, mechanism: str, policy: str, seed: int, backends: Dict
             router.step = i
             router.deliver(i)
         else:
-            fb_buffer.pop_ready(i)
+            labels = fb_buffer.pop_ready(i)
+            if disclosure:
+                disclosure.deliver(labels)
         buyer = buyer_by_id[task.buyer_id]
         base = _base_record(run_id, mechanism, policy, seed, rnd, buyer, task, fb_L_log)
         lines: List[Dict] = []
@@ -380,8 +388,11 @@ def run_single(cfg: Dict, mechanism: str, policy: str, seed: int, backends: Dict
             t5_observer.before_task(run_id, rnd, task, buyer, cands.sellers, reason)
         if reason:
             dec = None
-        elif t5_policy is not None:
-            sel = t5_policy.choose(run_id, rnd, task, buyer, cands.sellers)
+        elif disclosure is not None or t5_policy is not None:
+            if disclosure is not None:
+                sel = disclosure.choose(buyer, cands.sellers, lambda s: rep.accuracy(s.claimed_model, task.difficulty), exp_cost)
+            else:
+                sel = t5_policy.choose(run_id, rnd, task, buyer, cands.sellers)
             p = buy(sel, prices[sel.id], 0) if sel is not None else None
             if p is None:
                 from .portfolio import Decision
