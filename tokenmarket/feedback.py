@@ -72,8 +72,22 @@ class Label:
 
 
 class FeedbackBuffer:
-    def __init__(self, delay_L: float = 0.0, reveal_prob: float = 1.0, rng: Optional[random.Random] = None):
+    def __init__(self, delay_L: float = 0.0, reveal_prob: float = 1.0, rng: Optional[random.Random] = None,
+                 rule: str = "uniform", correctness_prior: float = 0.7972320077638494):
         self.L, self.pi = float(delay_L), float(reveal_prob)
+        if rule not in ("uniform", "correct_priority", "wrong_priority"):
+            raise ValueError(f"unknown feedback rule: {rule}")
+        if not 0 <= correctness_prior <= 1:
+            raise ValueError("correctness_prior must be in [0, 1]")
+        self.probabilities = None
+        if rule != "uniform":
+            favor_correct = rule == "correct_priority"
+            prevalence = correctness_prior if favor_correct else 1 - correctness_prior
+            low = self.pi / (1 + 2 * prevalence)
+            high = self.pi * (3 / (1 + 2 * prevalence))
+            if high > 1:
+                raise ValueError("target reveal probability is infeasible with 3:1 priority")
+            self.probabilities = (low, high) if favor_correct else (high, low)
         self.rng = rng or random.Random(0)
         self._heap: List[Tuple[float, int, Label]] = []
         self._seq = 0
@@ -83,7 +97,8 @@ class FeedbackBuffer:
         """Register a served purchase. Returns (revealed, delivered_at) where delivered_at is the step at which
         the label will be delivered (horizon for an end-of-episode flush) or None if it never will be."""
         self.n_pushed += 1
-        revealed = self.pi >= 1.0 or (self.pi > 0.0 and self.rng.random() < self.pi)
+        probability = self.pi if self.probabilities is None else self.probabilities[bool(correct)]
+        revealed = probability >= 1.0 or (probability > 0.0 and self.rng.random() < probability)
         if not revealed:
             return False, None
         self.n_revealed += 1
