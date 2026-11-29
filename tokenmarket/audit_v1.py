@@ -25,8 +25,18 @@ from typing import Dict, List, Optional
 AUDIT_RULES = ("fixed", "random", "risk_adaptive")
 
 
+def t5_fixed_audit_on(cfg: Dict, policy: str) -> bool:
+    """Narrowly-scoped T5 opt-in (docs/PROTOCOL_T5.md §1): use v1.0 default fixed audit
+    (market.audited.audit_rate, market.audited.audit_types, and market.audited.audit_rule)
+    WITHOUT expanding AUDITED_POLICIES (no cascade/trust path) and without changing other audit policies."""
+    m = cfg.get("market", {})
+    if "t5_fixed_audit" in m:
+        return bool(m["t5_fixed_audit"])
+    return policy == "t5_recommender_compliant"
+
+
 def audit_rule(cfg: Dict, policy: str, audited_policies) -> str:
-    if policy not in audited_policies:
+    if policy not in audited_policies and not t5_fixed_audit_on(cfg, policy):
         return "fixed"
     rule = str(cfg.get("market", {}).get("audited", {}).get("audit_rule", "fixed"))
     if rule not in AUDIT_RULES:

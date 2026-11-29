@@ -17,7 +17,8 @@ from .gateway import CrossBorderGateway
 from .logging_schema import TransactionLogger
 from .matching import candidate_sellers, sealed_bid_select
 from .metrics import aggregate, run_metrics
-from .baselines import PilotRouter, PilotV1Router, StageRouteRouter, StageRouteV1Router, is_v1_router
+from .baselines import PilotRouter, PilotV1Router, StageRouteRouter, StageRouteV1Router, TracedPilotV1Router, is_v1_router
+from .disclosure import QualityDisclosure
 from .feedback import FeedbackBuffer, FeedbackRouter, delay_label, feedback_params
 from .portfolio import AUDITED_POLICIES, ROUTER_POLICIES, SINGLE_POLICIES, Purchase, is_hard, run_policy
 from .precompute import local_cfg, local_models, model_stats, precompute, render_model_accuracy_md
@@ -26,7 +27,8 @@ from .strategic import (IdentityCheckDetector, TokenLengthAuditor, TrustModel, a
                         billed_tokens, fraud_cfg, make_strategy)
 from .audit_v6 import (AdaptiveAuditAllocator, EscrowBook, audit_trail_record, d3_adaptive_audit, d3_escrow,
                        d3_reputation_rounds, make_purchase_id)
-from .audit_v1 import RandomAuditRate, RiskAdaptiveAudit, audit_rule, compliance_filter_on
+from .audit_v1 import (RandomAuditRate, RiskAdaptiveAudit, audit_rule,
+                       compliance_filter_on, t5_fixed_audit_on)
 from .tasks import build_task_pool, sample_run_tasks
 from .verification import TrustingVerifier
 
@@ -57,7 +59,7 @@ def policy_audit_rate(cfg: Dict, policy: str) -> float:
     """Fraction of purchases the buyers audit: market.audited.audit_rate for our audited policy (D3),
     market.audit.rate (default 0) for every other policy."""
     m = cfg["market"]
-    if policy in AUDITED_POLICIES:
+    if policy in AUDITED_POLICIES or t5_fixed_audit_on(cfg, policy):
         return float(m.get("audited", {}).get("audit_rate", 0.1))
     return float(m.get("audit", {}).get("rate", 0.0))
 
@@ -66,7 +68,7 @@ def policy_audit_checks(cfg: Dict, policy: str) -> List[str]:
     """v4: checks run on an audited purchase. D3: market.audited.audit_types (default identity + length);
     every other policy: market.audit.types (default identity only = v3)."""
     m = cfg["market"]
-    if policy in AUDITED_POLICIES:
+    if policy in AUDITED_POLICIES or t5_fixed_audit_on(cfg, policy):
         return list(m.get("audited", {}).get("audit_types", ["identity", "length"]))
     return list(m.get("audit", {}).get("types", ["identity"]))
 
@@ -85,7 +87,8 @@ def joint_weights(cfg: Dict):
 
 def run_single(cfg: Dict, mechanism: str, policy: str, seed: int, backends: Dict, rep: Reputation,
                logger: TransactionLogger, pool, n_tasks: Optional[int] = None,
-               backend_override: Optional[str] = None) -> Dict:
+               backend_override: Optional[str] = None, t5_policy=None,
+               run_id_override: Optional[str] = None, t5_observer=None) -> Dict:
     run_cfg, mcfg = cfg["run"], cfg["market"]
     n_tasks = int(n_tasks or run_cfg["n_tasks"])
     n_rounds = max(1, int(run_cfg.get("n_rounds", 1)))
@@ -126,7 +129,7 @@ def run_single(cfg: Dict, mechanism: str, policy: str, seed: int, backends: Dict
     models = cfg["models"]
     auction_cfg = mcfg["auction"]
     lat_scale = float(local_cfg(cfg).get("latency_scale", 1.0))
-    run_id = f"{mechanism}__{policy}__seed{seed}"
+    run_id = run_id_override if run_id_override is not None else f"{mechanism}__{policy}__seed{seed}"
     rng_backend = random.Random(f"backend-{seed}")
     rng_market = random.Random(f"market-{seed}")
     rng_latency = random.Random(f"latency-{seed}")
@@ -154,9 +157,13 @@ def run_single(cfg: Dict, mechanism: str, policy: str, seed: int, backends: Dict
     for t in tasks:
         horizon[t.buyer_id] = horizon.get(t.buyer_id, 0) + 1
     router = None
+    trace = cfg.get("market", {}).get("pilot_v1", {}).get("single_step_trace", False)
+    if trace and not (is_v1_router(policy) and policy.startswith("pilot")):
+        raise ValueError("single_step_trace requires PILOT v1")
     if is_v1_router(policy):     # v1.0 faithful reimplementations (docs/BASELINES_v1.0.md)
         if policy.startswith("pilot"):
-            router = PilotV1Router(sellers, rep, buyers, horizon, cfg, pool)
+            router_type = TracedPilotV1Router if trace else PilotV1Router
+            router = router_type(sellers, rep, buyers, horizon, cfg, pool)
         else:
             router = StageRouteV1Router(sellers, buyers, horizon, cfg, len(tasks), per_round,
                                         random.Random(f"router-{seed}"), rep)
@@ -166,10 +173,18 @@ def run_single(cfg: Dict, mechanism: str, policy: str, seed: int, backends: Dict
         router = StageRouteRouter(sellers, buyers, horizon, cfg, per_round, random.Random(f"router-{seed}"))
     # v5: outcome-feedback channel (labels delayed by L steps / revealed w.p. pi); audits are NOT routed through it
     fb_mode, fb_L, fb_pi = feedback_params(cfg)
-    fb_buffer = FeedbackBuffer(fb_L, fb_pi, random.Random(f"feedback-{seed}"))
+    feedback = cfg.get("market", {}).get("feedback", {})
+    fb_buffer = FeedbackBuffer(fb_L, fb_pi, random.Random(f"feedback-{seed}"),
+                               rule=feedback.get("rule", "uniform"),
+                               correctness_prior=feedback.get("correctness_prior", 0.7972320077638494))
     fb_L_log = delay_label(fb_L)
     if router is not None:
         router = FeedbackRouter(router, fb_buffer)
+
+    disclosure_mode = mcfg.get("quality_disclosure")
+    disclosure = QualityDisclosure(disclosure_mode) if disclosure_mode is not None else None
+    if disclosure and (router is not None or t5_policy is not None or mechanism != "posted_price" or policy != "t5_recommender_compliant"):
+        raise ValueError("quality_disclosure requires standalone compliant single procurement")
 
     strat_ids = [s.id for s in sellers if s.strategy is not None]
     delisted_rounds: Dict[str, List[int]] = {k: [] for k in strat_ids}   # v1.0 Q: rounds a strategic seller is delisted
@@ -184,12 +199,18 @@ def run_single(cfg: Dict, mechanism: str, policy: str, seed: int, backends: Dict
                         delisted_rounds[s.id].append(rnd)
             if rand_rate is not None:
                 rand_rate.start_round()
+            if t5_policy is not None:
+                t5_policy.on_round(rnd)
+            if t5_observer is not None:
+                t5_observer.on_round(rnd)
         # v5: deliver labels due by step i BEFORE this task's routing decision (non-bandit policies ignore them)
         if router is not None:
             router.step = i
             router.deliver(i)
         else:
-            fb_buffer.pop_ready(i)
+            labels = fb_buffer.pop_ready(i)
+            if disclosure:
+                disclosure.deliver(labels)
         buyer = buyer_by_id[task.buyer_id]
         base = _base_record(run_id, mechanism, policy, seed, rnd, buyer, task, fb_L_log)
         lines: List[Dict] = []
@@ -356,8 +377,24 @@ def run_single(cfg: Dict, mechanism: str, policy: str, seed: int, backends: Dict
             return Purchase(s, rec["answer"], res.confidence, quality(s), correct=bool(correct),
                             actual_cost=actual)
 
+        if t5_observer is not None:
+            t5_observer.before_task(run_id, rnd, task, buyer, cands.sellers, reason)
         if reason:
             dec = None
+        elif disclosure is not None or t5_policy is not None:
+            if disclosure is not None:
+                sel = disclosure.choose(buyer, cands.sellers, lambda s: rep.accuracy(s.claimed_model, task.difficulty), exp_cost)
+            else:
+                sel = t5_policy.choose(run_id, rnd, task, buyer, cands.sellers)
+            p = buy(sel, prices[sel.id], 0) if sel is not None else None
+            if p is None:
+                from .portfolio import Decision
+                dec = Decision(None, [], "budget")
+            else:
+                from .portfolio import Decision
+                dec = Decision(p.answer if p.served else None, [p], "single")
+            if not lines:
+                reason = "MKT-BUDGET-EXHAUSTED"
         else:
             dec = run_policy(policy, cands.sellers, lambda s: prices[s.id], exp_cost, quality, buy, mcfg,
                              router=router, task=task, buyer=buyer)
@@ -373,6 +410,10 @@ def run_single(cfg: Dict, mechanism: str, policy: str, seed: int, backends: Dict
         last.update(final=True, final_answer=final_answer,
                     final_correct=final_answer is not None and final_answer == task.gold)
         last["buyer_surplus"] += buyer.value_per_correct * last["final_correct"]
+        if t5_policy is not None:
+            t5_policy.after_task(rnd, lines)
+        if t5_observer is not None:
+            t5_observer.after_task(rnd, task, lines)
         for rec in lines:
             logger.write(rec)
         records.extend(lines)
@@ -385,6 +426,8 @@ def run_single(cfg: Dict, mechanism: str, policy: str, seed: int, backends: Dict
         fb_buffer.flush_at_end()
 
     m = run_metrics(records, buyers, [s.id for s in sellers], rep, policy)
+    if trace:
+        m["single_step_pairs"] = router.inner.pairs
     n_served = max(1, fb_buffer.n_pushed)
     m.update(feedback_mode=fb_mode, feedback_delay_L=fb_L_log, feedback_reveal_prob=fb_pi,
              feedback_purchases=fb_buffer.n_pushed, feedback_revealed=fb_buffer.n_revealed,
@@ -399,6 +442,7 @@ def run_single(cfg: Dict, mechanism: str, policy: str, seed: int, backends: Dict
     if escrow is not None:
         escrow.flush_end()
     m.update(audit_rate=a_rate, total_stake_slashed=sum(s.stake_slashed for s in sellers),
+             trust_feedback=trust is not None, audit_checks=checks,
              reputation_rounds=rep_rounds, adaptive_audit=bool(alloc is not None),
              escrow_enabled=bool(escrow is not None),
              escrow_held_total=escrow.held if escrow is not None else 0.0,
