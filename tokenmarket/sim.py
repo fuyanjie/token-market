@@ -188,7 +188,21 @@ def run_single(cfg: Dict, mechanism: str, policy: str, seed: int, backends: Dict
 
     strat_ids = [s.id for s in sellers if s.strategy is not None]
     delisted_rounds: Dict[str, List[int]] = {k: [] for k in strat_ids}   # v1.0 Q: rounds a strategic seller is delisted
+    paired = mcfg.get("paired_disclosure_schedule", False)
+    if paired:
+        if not disclosure or feedback.get("rule", "uniform") != "uniform" or a_rule != "fixed":
+            raise ValueError("paired schedule requires disclosure, uniform feedback and fixed audit")
+        orders = range(len(tasks))
+        audits = set(random.Random(f"audit-slots-{seed}").sample(orders, round(a_rate * len(tasks))))
+        labels_due = set(random.Random(f"label-slots-{seed}").sample(orders, round(fb_pi * len(tasks))))
     for i, task in enumerate(tasks):
+        if paired:
+            fb_buffer.pi = float(i in labels_due)
+            for stream, name in ((rng_backend, "answer"), (rng_swap, "swap"), (rng_theft, "theft"),
+                                 (rng_downgrade, "downgrade"), (rng_length, "length"), (rng_audit, "audit"),
+                                 (rng_latency, "latency")):
+                stream.seed(f"{name}-{seed}-{i}")
+
         rnd = i // per_round
         if i % per_round == 0:
             for s in sellers:
@@ -310,7 +324,7 @@ def run_single(cfg: Dict, mechanism: str, policy: str, seed: int, backends: Dict
                     risk_score = risk_audit.rate(s.id)
                     do_audit = rng_audit.random() < risk_score
                 else:
-                    do_audit = rng_audit.random() < a_rate
+                    do_audit = (i in audits) if paired else rng_audit.random() < a_rate
             if do_audit:
                 audited, a_cost = True, audit_cost
                 buyer.spent += audit_cost
@@ -383,7 +397,7 @@ def run_single(cfg: Dict, mechanism: str, policy: str, seed: int, backends: Dict
             dec = None
         elif disclosure is not None or t5_policy is not None:
             if disclosure is not None:
-                sel = disclosure.choose(buyer, cands.sellers, lambda s: rep.accuracy(s.claimed_model, task.difficulty), exp_cost)
+                sel = disclosure.choose(buyer, cands.sellers, lambda s: rep.accuracy(s.claimed_model, task.difficulty), exp_cost, task.task_type)
             else:
                 sel = t5_policy.choose(run_id, rnd, task, buyer, cands.sellers)
             p = buy(sel, prices[sel.id], 0) if sel is not None else None
