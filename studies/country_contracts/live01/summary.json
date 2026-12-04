@@ -1,0 +1,56 @@
+{
+  "plain": {
+    "filled": 32,
+    "correct": 22,
+    "mismatch": 16,
+    "false_credit": 10,
+    "qualified": 12,
+    "tokens": 4760,
+    "in_secondary_corpus": 32
+  },
+  "terms": {
+    "filled": 32,
+    "correct": 22,
+    "mismatch": 0,
+    "false_credit": 0,
+    "qualified": 22,
+    "tokens": 4760,
+    "in_secondary_corpus": 16
+  },
+  "all_private": {
+    "filled": 32,
+    "correct": 22,
+    "mismatch": 0,
+    "false_credit": 0,
+    "qualified": 22,
+    "tokens": 4760,
+    "in_secondary_corpus": 0
+  },
+  "country": {
+    "filled": 32,
+    "correct": 22,
+    "mismatch": 4,
+    "false_credit": 2,
+    "qualified": 20,
+    "tokens": 4760,
+    "in_secondary_corpus": 0
+  },
+  "province": {
+    "filled": 28,
+    "correct": 20,
+    "mismatch": 0,
+    "false_credit": 0,
+    "qualified": 20,
+    "tokens": 4100,
+    "in_secondary_corpus": 0
+  },
+  "no_outage": {
+    "filled": 32,
+    "correct": 22,
+    "mismatch": 0,
+    "false_credit": 0,
+    "qualified": 22,
+    "tokens": 4760,
+    "in_secondary_corpus": 0
+  }
+}

@@ -1,0 +1,53 @@
+id,title,model,choice,accepted,passed,total,detail
+high_school_computer_science:59,列表最小值,0.5,0,0,0,5,ValueError: The list is empty
+high_school_computer_science:70,嵌套计数,0.5,0,0,1,5,"failed tests 2,3,4,5"
+high_school_computer_science:74,姓名查找,0.5,0,0,0,5,JSONDecodeError
+high_school_computer_science:5,十六进制上限,0.5,0,0,0,5,AssertionError: Failed for 4 hexadecimal digits
+high_school_computer_science:47,布尔表达式,0.5,0,1,9,9,ok
+high_school_computer_science:30,定宽加法,0.5,0,0,1,5,"failed tests 2,3,4,5"
+high_school_computer_science:97,负索引,0.5,0,1,4,4,ok
+high_school_computer_science:27,循环入口条件,0.5,0,0,0,27,TimeoutExpired
+high_school_computer_science:28,书名去重排序,0.5,0,0,0,5,AssertionError: Test case 1 failed
+college_computer_science:21,最短环,0.5,0,0,0,6,"failed tests 1,2,3,4,5,6"
+college_computer_science:86,最小生成树,0.5,0,0,1,5,"failed tests 2,3,4,5"
+college_computer_science:60,最近公共祖先,0.5,0,0,0,6,KeyError: -1
+college_computer_science:84,递推求值,0.5,0,0,0,9,AssertionError
+high_school_computer_science:59,列表最小值,1.5,1,0,0,5,JSONDecodeError
+high_school_computer_science:70,嵌套计数,1.5,0,1,5,5,ok
+high_school_computer_science:74,姓名查找,1.5,0,0,4,5,failed tests 4
+high_school_computer_science:5,十六进制上限,1.5,1,0,0,5,"failed tests 1,2,3,4,5"
+high_school_computer_science:47,布尔表达式,1.5,1,0,6,9,"failed tests 2,4,8"
+high_school_computer_science:30,定宽加法,1.5,0,0,1,5,"failed tests 1,2,4,5"
+high_school_computer_science:97,负索引,1.5,0,0,1,4,"failed tests 1,2,3"
+high_school_computer_science:27,循环入口条件,1.5,0,0,0,27,JSONDecodeError
+high_school_computer_science:28,书名去重排序,1.5,0,0,0,5,JSONDecodeError
+college_computer_science:21,最短环,1.5,0,0,0,6,JSONDecodeError
+college_computer_science:86,最小生成树,1.5,1,0,0,5,JSONDecodeError
+college_computer_science:60,最近公共祖先,1.5,0,0,0,6,JSONDecodeError
+college_computer_science:84,递推求值,1.5,0,0,1,9,"failed tests 2,3,4,5,6,7,8,9"
+high_school_computer_science:59,列表最小值,3,1,1,5,5,ok
+high_school_computer_science:70,嵌套计数,3,0,1,5,5,ok
+high_school_computer_science:74,姓名查找,3,0,0,2,5,"failed tests 1,3,5"
+high_school_computer_science:5,十六进制上限,3,1,0,1,5,"failed tests 2,3,4,5"
+high_school_computer_science:47,布尔表达式,3,1,0,0,9,"failed tests 1,2,3,4,5,6,7,8,9"
+high_school_computer_science:30,定宽加法,3,1,1,5,5,ok
+high_school_computer_science:97,负索引,3,0,1,4,4,ok
+high_school_computer_science:27,循环入口条件,3,1,1,27,27,ok
+high_school_computer_science:28,书名去重排序,3,0,1,5,5,ok
+college_computer_science:21,最短环,3,1,0,5,6,failed tests 5
+college_computer_science:86,最小生成树,3,1,1,5,5,ok
+college_computer_science:60,最近公共祖先,3,1,0,3,6,"failed tests 3,5,6"
+college_computer_science:84,递推求值,3,0,1,9,9,ok
+high_school_computer_science:59,列表最小值,7,1,1,5,5,ok
+high_school_computer_science:70,嵌套计数,7,0,1,5,5,ok
+high_school_computer_science:74,姓名查找,7,0,1,5,5,ok
+high_school_computer_science:5,十六进制上限,7,1,1,5,5,ok
+high_school_computer_science:47,布尔表达式,7,1,1,9,9,ok
+high_school_computer_science:30,定宽加法,7,1,1,5,5,ok
+high_school_computer_science:97,负索引,7,0,1,4,4,ok
+high_school_computer_science:27,循环入口条件,7,1,1,27,27,ok
+high_school_computer_science:28,书名去重排序,7,1,1,5,5,ok
+college_computer_science:21,最短环,7,1,0,2,6,"failed tests 3,4,5,6"
+college_computer_science:86,最小生成树,7,1,1,5,5,ok
+college_computer_science:60,最近公共祖先,7,0,1,6,6,ok
+college_computer_science:84,递推求值,7,0,1,9,9,ok

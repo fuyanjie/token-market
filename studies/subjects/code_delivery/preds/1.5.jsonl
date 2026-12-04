@@ -1,0 +1,13 @@
+{"id": "high_school_computer_science:59", "pred": 2, "input_tokens": 84, "scores": [26.375, 24.375, 31.625, 29.875]}
+{"id": "high_school_computer_science:97", "pred": 3, "input_tokens": 84, "scores": [25.5, 25.625, 25.875, 29.125]}
+{"id": "high_school_computer_science:47", "pred": 1, "input_tokens": 97, "scores": [26.375, 29.375, 27.0, 26.625]}
+{"id": "college_computer_science:21", "pred": 0, "input_tokens": 104, "scores": [32.75, 27.375, 28.875, 29.25]}
+{"id": "high_school_computer_science:70", "pred": 0, "input_tokens": 117, "scores": [32.5, 27.125, 27.75, 26.5]}
+{"id": "high_school_computer_science:30", "pred": 3, "input_tokens": 131, "scores": [30.125, 24.5, 29.0, 30.75]}
+{"id": "college_computer_science:86", "pred": 1, "input_tokens": 135, "scores": [28.25, 35.0, 29.75, 29.125]}
+{"id": "college_computer_science:84", "pred": 0, "input_tokens": 138, "scores": [31.625, 27.75, 26.75, 28.625]}
+{"id": "high_school_computer_science:5", "pred": 1, "input_tokens": 160, "scores": [27.625, 29.625, 27.875, 27.0]}
+{"id": "high_school_computer_science:27", "pred": 2, "input_tokens": 169, "scores": [30.625, 26.75, 32.0, 30.625]}
+{"id": "college_computer_science:60", "pred": 1, "input_tokens": 255, "scores": [28.875, 29.75, 29.75, 29.0]}
+{"id": "high_school_computer_science:74", "pred": 0, "input_tokens": 258, "scores": [31.0, 30.5, 29.0, 29.75]}
+{"id": "high_school_computer_science:28", "pred": 0, "input_tokens": 432, "scores": [34.25, 31.0, 33.25, 30.25]}

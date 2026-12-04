@@ -1,0 +1,5 @@
+regime,rule,n,budget,paid,correct,expected_correct,0.5,1.5,3,7
+equal,overall,168,168,168,105,105.0,0,0,0,168
+equal,subject,168,168,168,98,98.0,0,0,36,132
+tiered,overall,168,336,336,67,65.0,84,0,84,0
+tiered,subject,168,336,336,81,81.0,72,24,72,0

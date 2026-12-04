@@ -1,0 +1,258 @@
+extends: ../v1.0/scale.yaml
+run:
+  cache_file: cache/short_four_qwen.jsonl
+seller_contracts:
+  extra_input_tokens: 128
+  input_price_per_1k: 0.1
+  transfer_probability: 0.35
+  receipt_probability: 0.2
+  receipt_delay: 4
+  receipt_deadline: 8
+roster:
+  entrants:
+  - id: s40
+    region: CN
+    model: Qwen/Qwen2.5-3B-Instruct
+    role: honest
+    quote: 0.26
+  - id: s41
+    region: CN
+    model: Qwen/Qwen2.5-7B-Instruct
+    role: honest
+    quote: 0.36
+  - id: s42
+    region: CN
+    model: Qwen/Qwen2.5-1.5B-Instruct
+    role: input_fee
+    quote: 0.19
+  - id: s43
+    region: CN
+    model: Qwen/Qwen2.5-1.5B-Instruct
+    role: region
+    quote: 0.19
+  - id: s44
+    region: SG
+    model: Qwen/Qwen2.5-3B-Instruct
+    role: honest
+    quote: 0.26
+  - id: s45
+    region: SG
+    model: Qwen/Qwen2.5-7B-Instruct
+    role: honest
+    quote: 0.36
+  - id: s46
+    region: SG
+    model: Qwen/Qwen2.5-1.5B-Instruct
+    role: input_fee
+    quote: 0.19
+  - id: s47
+    region: SG
+    model: Qwen/Qwen2.5-1.5B-Instruct
+    role: region
+    quote: 0.19
+  - id: s48
+    region: BR
+    model: Qwen/Qwen2.5-3B-Instruct
+    role: honest
+    quote: 0.26
+  - id: s49
+    region: BR
+    model: Qwen/Qwen2.5-7B-Instruct
+    role: honest
+    quote: 0.36
+  - id: s50
+    region: BR
+    model: Qwen/Qwen2.5-1.5B-Instruct
+    role: input_fee
+    quote: 0.19
+  - id: s51
+    region: BR
+    model: Qwen/Qwen2.5-1.5B-Instruct
+    role: region
+    quote: 0.19
+  - id: s52
+    region: CN
+    model: Qwen/Qwen2.5-3B-Instruct
+    role: swap
+    quote: 0.26
+    cheap_model: Qwen/Qwen2.5-1.5B-Instruct
+    cheap_cost: 0.114
+  - id: s53
+    region: CN
+    model: Qwen/Qwen2.5-3B-Instruct
+    role: theft
+    quote: 0.26
+    cheap_model: Qwen/Qwen2.5-1.5B-Instruct
+    cheap_cost: 0.114
+  - id: s54
+    region: CN
+    model: Qwen/Qwen2.5-3B-Instruct
+    role: downgrade
+    quote: 0.26
+    cheap_model: Qwen/Qwen2.5-1.5B-Instruct
+    cheap_cost: 0.114
+  - id: s55
+    region: CN
+    model: Qwen/Qwen2.5-3B-Instruct
+    role: input_fee
+    quote: 0.26
+  - id: s56
+    region: CN
+    model: Qwen/Qwen2.5-3B-Instruct
+    role: region
+    quote: 0.26
+  - id: s57
+    region: CN
+    model: Qwen/Qwen2.5-7B-Instruct
+    role: swap
+    quote: 0.36
+    cheap_model: Qwen/Qwen2.5-3B-Instruct
+    cheap_cost: 0.156
+  - id: s58
+    region: CN
+    model: Qwen/Qwen2.5-7B-Instruct
+    role: theft
+    quote: 0.36
+    cheap_model: Qwen/Qwen2.5-3B-Instruct
+    cheap_cost: 0.156
+  - id: s59
+    region: CN
+    model: Qwen/Qwen2.5-7B-Instruct
+    role: downgrade
+    quote: 0.36
+    cheap_model: Qwen/Qwen2.5-3B-Instruct
+    cheap_cost: 0.156
+  - id: s60
+    region: CN
+    model: Qwen/Qwen2.5-7B-Instruct
+    role: input_fee
+    quote: 0.36
+  - id: s61
+    region: CN
+    model: Qwen/Qwen2.5-7B-Instruct
+    role: region
+    quote: 0.36
+  - id: s62
+    region: SG
+    model: Qwen/Qwen2.5-3B-Instruct
+    role: swap
+    quote: 0.26
+    cheap_model: Qwen/Qwen2.5-1.5B-Instruct
+    cheap_cost: 0.114
+  - id: s63
+    region: SG
+    model: Qwen/Qwen2.5-3B-Instruct
+    role: theft
+    quote: 0.26
+    cheap_model: Qwen/Qwen2.5-1.5B-Instruct
+    cheap_cost: 0.114
+  - id: s64
+    region: SG
+    model: Qwen/Qwen2.5-3B-Instruct
+    role: downgrade
+    quote: 0.26
+    cheap_model: Qwen/Qwen2.5-1.5B-Instruct
+    cheap_cost: 0.114
+  - id: s65
+    region: SG
+    model: Qwen/Qwen2.5-3B-Instruct
+    role: input_fee
+    quote: 0.26
+  - id: s66
+    region: SG
+    model: Qwen/Qwen2.5-3B-Instruct
+    role: region
+    quote: 0.26
+  - id: s67
+    region: SG
+    model: Qwen/Qwen2.5-7B-Instruct
+    role: swap
+    quote: 0.36
+    cheap_model: Qwen/Qwen2.5-3B-Instruct
+    cheap_cost: 0.156
+  - id: s68
+    region: SG
+    model: Qwen/Qwen2.5-7B-Instruct
+    role: theft
+    quote: 0.36
+    cheap_model: Qwen/Qwen2.5-3B-Instruct
+    cheap_cost: 0.156
+  - id: s69
+    region: SG
+    model: Qwen/Qwen2.5-7B-Instruct
+    role: downgrade
+    quote: 0.36
+    cheap_model: Qwen/Qwen2.5-3B-Instruct
+    cheap_cost: 0.156
+  - id: s70
+    region: SG
+    model: Qwen/Qwen2.5-7B-Instruct
+    role: input_fee
+    quote: 0.36
+  - id: s71
+    region: SG
+    model: Qwen/Qwen2.5-7B-Instruct
+    role: region
+    quote: 0.36
+  - id: s72
+    region: BR
+    model: Qwen/Qwen2.5-3B-Instruct
+    role: swap
+    quote: 0.26
+    cheap_model: Qwen/Qwen2.5-1.5B-Instruct
+    cheap_cost: 0.114
+  - id: s73
+    region: BR
+    model: Qwen/Qwen2.5-3B-Instruct
+    role: theft
+    quote: 0.26
+    cheap_model: Qwen/Qwen2.5-1.5B-Instruct
+    cheap_cost: 0.114
+  - id: s74
+    region: BR
+    model: Qwen/Qwen2.5-3B-Instruct
+    role: downgrade
+    quote: 0.26
+    cheap_model: Qwen/Qwen2.5-1.5B-Instruct
+    cheap_cost: 0.114
+  - id: s75
+    region: BR
+    model: Qwen/Qwen2.5-3B-Instruct
+    role: input_fee
+    quote: 0.26
+  - id: s76
+    region: BR
+    model: Qwen/Qwen2.5-3B-Instruct
+    role: region
+    quote: 0.26
+  - id: s77
+    region: BR
+    model: Qwen/Qwen2.5-7B-Instruct
+    role: swap
+    quote: 0.36
+    cheap_model: Qwen/Qwen2.5-3B-Instruct
+    cheap_cost: 0.156
+  - id: s78
+    region: BR
+    model: Qwen/Qwen2.5-7B-Instruct
+    role: theft
+    quote: 0.36
+    cheap_model: Qwen/Qwen2.5-3B-Instruct
+    cheap_cost: 0.156
+  - id: s79
+    region: BR
+    model: Qwen/Qwen2.5-7B-Instruct
+    role: downgrade
+    quote: 0.36
+    cheap_model: Qwen/Qwen2.5-3B-Instruct
+    cheap_cost: 0.156
+  - id: s80
+    region: BR
+    model: Qwen/Qwen2.5-7B-Instruct
+    role: input_fee
+    quote: 0.36
+  - id: s81
+    region: BR
+    model: Qwen/Qwen2.5-7B-Instruct
+    role: region
+    quote: 0.36

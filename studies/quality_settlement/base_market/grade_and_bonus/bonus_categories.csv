@@ -1,0 +1,10 @@
+scenario,category,n,bonus,changed,clean_B,clean_C
+budgeted,already_compliant_paid,1065,16.298306700006652,0,1065,1065
+budgeted,breach_paid,119,1.8211253495781772,0,43,0
+budgeted,changed_paid,39,0.5968394002819255,39,0,39
+budgeted,no_same_seller_comparison_paid,996,15.242360068738591,0,663,996
+budgeted,unpaid,7381,0.0,13,1383,1099
+fixed,already_compliant_paid,6538,100.05476920622412,0,6538,6538
+fixed,breach_paid,219,3.351482786198508,0,0,0
+fixed,changed_paid,282,4.3156079712693085,282,0,282
+fixed,unpaid,2561,0.0,61,0,0

@@ -1,0 +1,5 @@
+price,rule,paid,n,correct
+equal,subject,168,168,98
+equal,fine,168,168,98
+tiered,subject,336,168,81
+tiered,fine,336,168,81

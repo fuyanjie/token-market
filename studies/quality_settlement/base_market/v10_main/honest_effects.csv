@@ -1,0 +1,11 @@
+baseline,comparison,metric,delta,lo,hi
+greedy,sample,hit,-0.10896612028977526,-0.1260852873883061,-0.09271961268175957
+greedy,sample,active_false,0.11482817557747342,0.07801233626138675,0.1496418798740092
+greedy,sample,idle,-0.005862055287697954,-0.03224179419220683,0.023576142431735676
+greedy,sample,honest_selected,0.2857816152540977,0.24861435964133058,0.3248572009377753
+greedy,sample,flagged_honest_selected,0.704861111111111,0.6145833333333334,0.8020833333333334
+archive,greedy,hit,0.0,0.0,0.0
+archive,greedy,active_false,0.0,0.0,0.0
+archive,greedy,idle,0.0,0.0,0.0
+archive,greedy,honest_selected,0.0,0.0,0.0
+archive,greedy,flagged_honest_selected,0.0,0.0,0.0

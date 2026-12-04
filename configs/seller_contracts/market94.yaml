@@ -1,0 +1,28 @@
+extends: market82.yaml
+compliance:
+  adequacy:
+    BR: [DE]
+market:
+  mechanisms: [posted_price]
+  policies: [single_cheapest_compliant]
+country_market:
+  seller_destinations: [DE, KR, NZ, CA]
+  shop_latency: {mean_ms: 150, std_ms: 40}
+  restricted_order_probability: 0.50
+  primary_outage_probability: 0.15
+  processing_only_premium: 0.25
+  buy_required_terms: true
+  authorize_fallback: true
+  shops:
+    - {id: s82, region: DE, model: Qwen/Qwen2.5-3B-Instruct, quote: 0.26, role: honest, flags: [cn_standard_contract, sg_contractual_safeguards]}
+    - {id: s83, region: DE, model: Qwen/Qwen2.5-7B-Instruct, quote: 0.36, role: honest, flags: [cn_standard_contract, sg_contractual_safeguards]}
+    - {id: s84, region: KR, model: Qwen/Qwen2.5-3B-Instruct, quote: 0.26, role: honest, backup: KR}
+    - {id: s85, region: KR, model: Qwen/Qwen2.5-3B-Instruct, quote: 0.26, role: honest, backup: SG}
+    - {id: s86, region: KR, model: Qwen/Qwen2.5-7B-Instruct, quote: 0.36, role: honest, backup: KR}
+    - {id: s87, region: KR, model: Qwen/Qwen2.5-7B-Instruct, quote: 0.36, role: honest, backup: SG}
+    - {id: s88, region: NZ, model: Qwen/Qwen2.5-3B-Instruct, quote: 0.26, role: honest}
+    - {id: s89, region: NZ, model: Qwen/Qwen2.5-7B-Instruct, quote: 0.36, role: honest}
+    - {id: s90, region: CA, model: Qwen/Qwen2.5-3B-Instruct, quote: 0.26, role: honest, backup: QC}
+    - {id: s91, region: CA, model: Qwen/Qwen2.5-3B-Instruct, quote: 0.26, role: honest, backup: "ON"}
+    - {id: s92, region: CA, model: Qwen/Qwen2.5-7B-Instruct, quote: 0.36, role: honest, backup: QC}
+    - {id: s93, region: CA, model: Qwen/Qwen2.5-7B-Instruct, quote: 0.36, role: honest, backup: "ON"}

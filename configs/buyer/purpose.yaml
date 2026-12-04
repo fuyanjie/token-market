@@ -1,0 +1,8 @@
+extends: ../v1.0/scale.yaml
+buyer_purpose:
+  high_stakes_probability: 0.5
+  wrong_loss_share: 1.0
+  fallback_time_cost_share: 0.15
+  acceptance_value_share: 0.75
+  extra_correct_value_share: 0.10
+  history_prior_count: 5

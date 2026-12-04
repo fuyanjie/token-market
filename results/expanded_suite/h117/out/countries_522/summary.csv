@@ -1,0 +1,7 @@
+arm,requests,filled,correct,qualified,paid,terms_breach,location_breach,stopped,correct_country_breach
+base82,480,432,337,250,13.411796721000004,0,0,0,0
+listing,480,435,356,279,13.543184873,3,1,0,4
+terms,480,433,354,280,13.556280029000002,0,1,0,1
+path,480,434,355,279,13.520936873000002,3,0,1,3
+both,480,432,353,280,13.534032029,0,0,1,0
+both_without_de_admission,480,432,352,279,13.554308829000002,0,0,1,0

@@ -81,7 +81,13 @@ class Reputation:
 
     def __init__(self, models: Dict, measured: Optional[Dict[str, Dict]] = None):
         self.models = models
-        self.measured = measured or {}
+        self.measured = dict(measured or {})
+        for model, profile in models.items():
+            reference = profile.get("listing_reference")
+            if reference:
+                self.measured.pop(model, None)
+                if reference in self.measured:
+                    self.measured[model] = self.measured[reference]
 
     def accuracy(self, model: str, difficulty: int) -> float:
         m = self.measured.get(model)
@@ -98,4 +104,6 @@ class Reputation:
         return float(p.get("advertised_tokens", p["tokens_mean"]))
 
     def source(self, model: str) -> str:
+        if self.models[model].get("listing_reference"):
+            return "reference_listing"
         return "measured" if model in self.measured else "config_prior"

@@ -139,8 +139,9 @@ def check_out(path: str) -> None:
     ap = os.path.abspath(path)
     res = os.path.join(ROOT, "results") + os.sep
     if ap.startswith(res) and not (ap.startswith(os.path.join(ROOT, "results", "v1.0") + os.sep)
+                                   or ap.startswith(os.path.join(ROOT, "results", "v10") + os.sep)
                                    or ap.startswith(os.path.join(ROOT, "results", "_smoke") + os.sep)):
-        raise SystemExit(f"refusing to write {path}: only results/v1.0/ or results/_smoke/ inside results/")
+        raise SystemExit(f"refusing to write {path}: only results/v1.0/, results/v10/ or results/_smoke/ inside results/")
 
 
 def _fmt(v):
@@ -190,7 +191,7 @@ def main(argv=None):
     ap.add_argument("--out", required=True, help="output directory (results/v1.0/... or results/_smoke/...)")
     ap.add_argument("--jobs", type=int, default=1)
     ap.add_argument("--backend-override", default=None, help="e.g. mock (smoke / CI without the LLM cache)")
-    ap.add_argument("--cache-file", default=os.path.join(ROOT, "cache", "llm_outputs.jsonl"))
+    ap.add_argument("--cache-file", default=None)
     ap.add_argument("--n-tasks", type=int, default=None, help="override run.n_tasks (smoke only)")
     ap.add_argument("--n-rounds", type=int, default=None, help="override run.n_rounds (smoke only)")
     ap.add_argument("--learner", default=None, choices=["egreedy", "hedge", "exp3", "fictitious_play"],
@@ -208,6 +209,8 @@ def main(argv=None):
         check_out(os.path.join(args.log_dir, "x"))
         os.makedirs(args.log_dir, exist_ok=True)
     base = load_config(args.config)
+    if args.cache_file is None:
+        args.cache_file = os.path.join(ROOT, base["run"].get("cache_file", "cache/llm_outputs.jsonl"))
     if args.feedback_rule is not None:
         base.setdefault("market", {}).setdefault("feedback", {})["rule"] = args.feedback_rule
     if args.feedback_delay is not None:
@@ -251,7 +254,8 @@ def main(argv=None):
     meta = {"config": os.path.relpath(args.config, ROOT), "seeds": seeds, "pi_grid": pis, "methods": methods,
             "labels": {m: resolve(m).label for m in methods}, "policies": {m: resolve(m).policy for m in methods},
             "learner": args.learner or base["fraud"].get("learning", {}).get("learner", "egreedy"),
-            "compliance_filter": not args.no_compliance_filter, "resample_roster": args.resample_roster,
+            "compliance_filter": not args.no_compliance_filter,
+            "resample_roster": args.resample_roster or bool(base.get("roster", {}).get("resample_per_seed")),
             "backend_override": args.backend_override, "n_tasks": base["run"]["n_tasks"],
             "n_rounds": base["run"]["n_rounds"], "n_rows": len(rows), "elapsed_s": round(time.time() - t0, 2),
             "argv": sys.argv[1:] if argv is None else list(argv)}

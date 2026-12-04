@@ -1,0 +1,35 @@
+82-shop buyer strategies: 140 seed/arm rows
+Seven-country benchmark: six aggregate rows
+seller_contracts82/buyer_trials.csv
+seller_contracts82/orders.csv.gz
+seller_contracts82/premium_buyer_trials.csv
+seller_contracts82/premium_screen_trials.csv
+seller_contracts82/prices.csv
+seller_contracts82/screen_trials.csv
+seller_contracts82/summary.csv
+tier_contracts/delivery.csv
+tier_contracts/fixed_audits.csv
+tier_contracts/market94_orders.csv
+tier_contracts/market94_runs.csv
+tier_contracts/market94_summary.csv
+tier_contracts/order_audits.csv
+tier_contracts/orders.csv
+subjects/code_delivery/pairs.csv
+subjects/code_orders/ledger.csv
+subjects/code_orders/paired.csv
+subjects/code_orders/totals.csv
+subjects/effects.csv
+subjects/evidence_detail/pairs.csv
+subjects/historical_estimates.csv
+subjects/levels.csv
+subjects/orders.csv
+subjects/paired_history/orders.csv
+subjects/paired_history/replay.csv
+subjects/routing.csv
+subjects/stance_swap/pairs.csv
+subjects/subjects.csv
+subjects/subtle_swap/pairs.csv
+subjects/visible_history.csv
+buyer_receipts/summary.csv
+buyer_purpose/summary.csv
+buyer_budget_cross/summary.csv

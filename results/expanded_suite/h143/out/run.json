@@ -1,0 +1,68 @@
+{
+  "host": "14.3",
+  "host_label": "14.3",
+  "seeds": [
+    536,
+    537,
+    538,
+    539
+  ],
+  "cores": 255,
+  "initial_cpu_idle": 0.9988259848682494,
+  "worker_limit": 216,
+  "completed": [
+    {
+      "job": "buyers82_539",
+      "seconds": 5.663
+    },
+    {
+      "job": "buyers82_536",
+      "seconds": 5.696
+    },
+    {
+      "job": "buyers82_537",
+      "seconds": 5.71
+    },
+    {
+      "job": "buyers82_538",
+      "seconds": 5.718
+    },
+    {
+      "job": "buyers94_537",
+      "seconds": 6.092
+    },
+    {
+      "job": "buyers94_536",
+      "seconds": 6.122
+    },
+    {
+      "job": "buyers94_539",
+      "seconds": 6.128
+    },
+    {
+      "job": "buyers94_538",
+      "seconds": 6.139
+    },
+    {
+      "job": "subjects_and_deliverables",
+      "seconds": 7.949
+    },
+    {
+      "job": "countries_536",
+      "seconds": 8.311
+    },
+    {
+      "job": "countries_539",
+      "seconds": 8.31
+    },
+    {
+      "job": "countries_538",
+      "seconds": 8.319
+    },
+    {
+      "job": "countries_537",
+      "seconds": 8.793
+    }
+  ],
+  "failures": {}
+}

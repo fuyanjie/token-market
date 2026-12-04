@@ -1,0 +1,19 @@
+{
+  "deadline_ms": 1423.2689003592852,
+  "calibration": [
+    500,
+    504
+  ],
+  "evaluation": [
+    520,
+    539
+  ],
+  "parameters": {
+    "high_stakes_probability": 0.5,
+    "wrong_loss_share": 1.0,
+    "fallback_time_cost_share": 0.15,
+    "acceptance_value_share": 0.75,
+    "extra_correct_value_share": 0.1,
+    "history_prior_count": 5
+  }
+}

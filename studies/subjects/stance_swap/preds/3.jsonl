@@ -1,0 +1,8 @@
+{"id": "republic/1", "pred": 0, "input_tokens": 169, "scores": [49.5, 47.5, 32.5, 38.5]}
+{"id": "republic/2", "pred": 1, "input_tokens": 171, "scores": [28.0, 47.75, 27.75, 30.75]}
+{"id": "equality/1", "pred": 1, "input_tokens": 171, "scores": [32.25, 48.5, 29.375, 28.25]}
+{"id": "equality/2", "pred": 2, "input_tokens": 173, "scores": [27.375, 32.25, 47.75, 31.625]}
+{"id": "munich/2", "pred": 0, "input_tokens": 173, "scores": [50.0, 39.5, 31.875, 35.5]}
+{"id": "munich/1", "pred": 3, "input_tokens": 175, "scores": [35.25, 30.875, 28.875, 49.0]}
+{"id": "league/1", "pred": 2, "input_tokens": 185, "scores": [30.375, 29.25, 49.75, 32.0]}
+{"id": "league/2", "pred": 3, "input_tokens": 194, "scores": [31.875, 32.25, 32.75, 48.75]}

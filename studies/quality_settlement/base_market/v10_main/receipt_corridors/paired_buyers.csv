@@ -1,0 +1,7 @@
+buyer,old_clean,new_clean,gained,lost,switch,same,gained_orders,lost_orders,switch_orders,same_orders,neither_orders
+buyer_br_1,928,929,18,-29,12,0,30,36,368,880,286
+buyer_br_2,932,919,25,-29,-9,0,34,38,378,864,286
+buyer_cn_1,970,970,23,-28,6,-1,30,34,359,901,276
+buyer_cn_2,1006,992,28,-25,-17,0,32,35,341,915,277
+buyer_sg_1,894,897,24,-28,7,0,32,37,373,879,279
+buyer_sg_2,927,935,21,-29,16,0,29,48,329,890,304

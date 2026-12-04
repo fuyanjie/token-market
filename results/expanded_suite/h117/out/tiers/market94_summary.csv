@@ -1,0 +1,4 @@
+policy,down_orders,correct,correct_and_as_contracted,audited,selected_down,selected_lost,selected_honest,selected_wrong
+random,24.1,65.3,51.15,19.0,4.771667,0.678333,14.228333,6.018333
+alert,24.1,65.3,51.15,19.0,8.393333,2.410833,10.606667,9.516111
+mixed,24.1,65.3,51.15,19.0,7.073889,1.803426,11.926111,8.155926

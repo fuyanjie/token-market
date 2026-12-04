@@ -1,0 +1,32 @@
+{
+  "plain": {
+    "filled": 32,
+    "correct": 22,
+    "mismatch": 16,
+    "false_credit": 10,
+    "qualified": 12,
+    "tokens": 4760,
+    "in_secondary_corpus": 32,
+    "paid": 32.0
+  },
+  "terms": {
+    "filled": 28,
+    "correct": 20,
+    "mismatch": 0,
+    "false_credit": 0,
+    "qualified": 20,
+    "tokens": 3917,
+    "in_secondary_corpus": 15,
+    "paid": 31.25
+  },
+  "all_private": {
+    "filled": 25,
+    "correct": 18,
+    "mismatch": 0,
+    "false_credit": 0,
+    "qualified": 18,
+    "tokens": 3499,
+    "in_secondary_corpus": 0,
+    "paid": 31.25
+  }
+}

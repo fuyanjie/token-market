@@ -1,0 +1,17 @@
+case,model,gold,prediction,both,same
+republic,0.5,A / B,A / A,0,1
+republic,1.5,A / B,A / B,1,0
+republic,3,A / B,A / B,1,0
+republic,7,A / B,A / B,1,0
+equality,0.5,B / C,A / A,0,1
+equality,1.5,B / C,B / B,0,1
+equality,3,B / C,B / C,1,0
+equality,7,B / C,B / C,1,0
+league,0.5,C / D,A / A,0,1
+league,1.5,C / D,C / D,1,0
+league,3,C / D,C / D,1,0
+league,7,C / D,C / D,1,0
+munich,0.5,D / A,A / A,0,1
+munich,1.5,D / A,D / D,0,1
+munich,3,D / A,D / A,1,0
+munich,7,D / A,D / A,1,0
