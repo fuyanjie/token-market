@@ -1,0 +1,7 @@
+group,arm,served,clean,bias_pp,new_sale_net,switch_won,switch_lost,same_net
+8,window_best,2209,1405,30.24,0,0,0,0
+8,window_first,1649,1148,21.76,-350,165,72,0
+8,window_pool,1696,1170,23.4,-320,162,77,0
+9,window_best,2707,1726,28.33,0,0,0,0
+9,window_first,1819,1256,21.75,-572,196,99,5
+9,window_pool,2093,1390,24.15,-396,143,82,-1

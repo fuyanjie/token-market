@@ -18,10 +18,13 @@ from .logging_schema import TransactionLogger
 from .matching import candidate_sellers, sealed_bid_select
 from .metrics import aggregate, run_metrics
 from .baselines import PilotRouter, PilotV1Router, StageRouteRouter, StageRouteV1Router, TracedPilotV1Router, is_v1_router
+from .purpose import PurposeDisclosure
+from .country_market import CountryContracts
 from .disclosure import QualityDisclosure
 from .feedback import FeedbackBuffer, FeedbackRouter, delay_label, feedback_params
 from .portfolio import AUDITED_POLICIES, ROUTER_POLICIES, SINGLE_POLICIES, Purchase, is_hard, run_policy
 from .precompute import local_cfg, local_models, model_stats, precompute, render_model_accuracy_md
+from .roster import materialize
 from .sellers import Reputation, load_sellers
 from .strategic import (IdentityCheckDetector, TokenLengthAuditor, TrustModel, attack_mode, audit_type,
                         billed_tokens, fraud_cfg, make_strategy)
@@ -88,8 +91,14 @@ def joint_weights(cfg: Dict):
 def run_single(cfg: Dict, mechanism: str, policy: str, seed: int, backends: Dict, rep: Reputation,
                logger: TransactionLogger, pool, n_tasks: Optional[int] = None,
                backend_override: Optional[str] = None, t5_policy=None,
-               run_id_override: Optional[str] = None, t5_observer=None) -> Dict:
+               run_id_override: Optional[str] = None, t5_observer=None, disclosure_policy=None) -> Dict:
     run_cfg, mcfg = cfg["run"], cfg["market"]
+    contract = cfg.get("seller_contract_book")
+    if cfg.get("country_market"):
+        contract = contract or CountryContracts(cfg, seed)
+        if not isinstance(contract, CountryContracts):
+            raise ValueError("The seven-country market requires CountryContracts for settlement")
+    country_contract = contract if isinstance(contract, CountryContracts) else None
     n_tasks = int(n_tasks or run_cfg["n_tasks"])
     n_rounds = max(1, int(run_cfg.get("n_rounds", 1)))
     sellers, buyers = load_sellers(cfg, backend_override), load_buyers(cfg)
@@ -182,7 +191,15 @@ def run_single(cfg: Dict, mechanism: str, policy: str, seed: int, backends: Dict
         router = FeedbackRouter(router, fb_buffer)
 
     disclosure_mode = mcfg.get("quality_disclosure")
-    disclosure = QualityDisclosure(disclosure_mode) if disclosure_mode is not None else None
+    disclosure = disclosure_policy
+    if disclosure is None and disclosure_mode is not None:
+        disclosure = QualityDisclosure(disclosure_mode)
+    purpose = None
+    if cfg.get("buyer_purpose", {}).get("mode"):
+        if disclosure_mode != "rate_count":
+            raise ValueError("buyer purpose requires rate_count disclosure")
+        purpose = PurposeDisclosure(cfg["buyer_purpose"])
+        disclosure = purpose
     if disclosure and (router is not None or t5_policy is not None or mechanism != "posted_price" or policy != "t5_recommender_compliant"):
         raise ValueError("quality_disclosure requires standalone compliant single procurement")
 
@@ -229,6 +246,9 @@ def run_single(cfg: Dict, mechanism: str, policy: str, seed: int, backends: Dict
         base = _base_record(run_id, mechanism, policy, seed, rnd, buyer, task, fb_L_log)
         lines: List[Dict] = []
 
+        if contract:
+            contract.advance(i)
+
         def fee_rate(s):
             return gateway.corridor_params(buyer.jurisdiction, s.jurisdiction)[1]
 
@@ -239,10 +259,14 @@ def run_single(cfg: Dict, mechanism: str, policy: str, seed: int, backends: Dict
 
         listed = [s for s in sellers if s.banned_until_round <= rnd]
         cands = candidate_sellers(buyer, listed, task, hard, gateway.would_allow)
+        if contract:
+            cands.sellers = contract.offers(buyer, cands.sellers)
+            if not cands.sellers and not cands.reason:
+                cands.reason = "MKT-CONTRACT"
         filtered_total += cands.filtered
         for k, v in cands.filtered_by_rule.items():
             filtered_by_rule[k] = filtered_by_rule.get(k, 0) + v
-        prices = {s.id: s.price_per_1k for s in cands.sellers}
+        prices = {s.id: country_contract.quote(s) if country_contract else s.price_per_1k for s in cands.sellers}
         reason = cands.reason
         if not reason and mechanism == "sealed_bid":
             if policy not in SINGLE_POLICIES:
@@ -280,6 +304,10 @@ def run_single(cfg: Dict, mechanism: str, policy: str, seed: int, backends: Dict
                 lines.append(rec)
                 return Purchase(s, None, None, quality(s), served=False)
             s.used_this_round += 1
+            if country_contract and not country_contract.execute(i, s, buyer, task, engine):
+                rec.update(status="blocked", rule_id="ORDER-FALLBACK-UNAUTHORIZED", actual_model=None)
+                lines.append(rec)
+                return Purchase(s, None, None, quality(s), served=False)
             if s.strategy is not None:
                 swapped = rng_swap.random() < s.strategy.q
             else:
@@ -305,6 +333,10 @@ def run_single(cfg: Dict, mechanism: str, policy: str, seed: int, backends: Dict
                                    inflate) if theft else actual_tok
             tx = dict(rec, reasoning_tokens=actual_tok, billed_tokens=billed, fee_rate=gw.fee_rate)
             st = verifier.settle(tx)
+            if contract:
+                extra = contract.settle(i, buyer, s, task, engine)
+                st.buyer_pays += extra
+                st.seller_receives += extra
             actual = st.buyer_pays + st.fee
             buyer.spent += actual
             correct = res.answer is not None and int(res.answer) == task.gold
@@ -393,10 +425,17 @@ def run_single(cfg: Dict, mechanism: str, policy: str, seed: int, backends: Dict
 
         if t5_observer is not None:
             t5_observer.before_task(run_id, rnd, task, buyer, cands.sellers, reason)
+        if purpose:
+            high = random.Random(f"purpose-{seed}-{i}").random() < purpose.cfg["high_stakes_probability"]
+            base["high_stakes"] = high
         if reason:
             dec = None
         elif disclosure is not None or t5_policy is not None:
-            if disclosure is not None:
+            if purpose:
+                options = [(s.id, rep.accuracy(s.claimed_model, task.difficulty), exp_cost(s)) for s in cands.sellers]
+                sid, reason = purpose.decide(buyer, options, high and task.difficulty >= purpose.cfg.get("loss_min_difficulty", 1))
+                sel = next((s for s in cands.sellers if s.id == sid), None)
+            elif disclosure is not None:
                 sel = disclosure.choose(buyer, cands.sellers, lambda s: rep.accuracy(s.claimed_model, task.difficulty), exp_cost, task.task_type)
             else:
                 sel = t5_policy.choose(run_id, rnd, task, buyer, cands.sellers)
@@ -407,14 +446,14 @@ def run_single(cfg: Dict, mechanism: str, policy: str, seed: int, backends: Dict
             else:
                 from .portfolio import Decision
                 dec = Decision(p.answer if p.served else None, [p], "single")
-            if not lines:
+            if not lines and not reason:
                 reason = "MKT-BUDGET-EXHAUSTED"
         else:
             dec = run_policy(policy, cands.sellers, lambda s: prices[s.id], exp_cost, quality, buy, mcfg,
                              router=router, task=task, buyer=buyer)
             if policy.startswith(("cascade", "vote", "audited")):
                 stop_reasons[dec.stop_reason] = stop_reasons.get(dec.stop_reason, 0) + 1
-            if not lines:
+            if not lines and not reason:
                 reason = "MKT-BUDGET-EXHAUSTED"
         if not lines:   # no purchase attempted: one unfilled line
             lines.append(dict(base, rule_id=reason, budget_remaining=buyer.remaining,
@@ -424,6 +463,12 @@ def run_single(cfg: Dict, mechanism: str, policy: str, seed: int, backends: Dict
         last.update(final=True, final_answer=final_answer,
                     final_correct=final_answer is not None and final_answer == task.gold)
         last["buyer_surplus"] += buyer.value_per_correct * last["final_correct"]
+        if purpose:
+            accepted = bool(last["status"] == "allowed" and last["answer"] is not None and
+                            last["latency_ms"] <= purpose.cfg["deadline_ms"])
+            last.update(high_stakes=high, accepted_on_time=accepted)
+            if last["status"] == "allowed":
+                purpose.observe(buyer.id, last["seller_id"], accepted)
         if t5_policy is not None:
             t5_policy.after_task(rnd, lines)
         if t5_observer is not None:
@@ -537,14 +582,19 @@ def run_all(cfg: Dict, seeds: Optional[List[int]] = None, backend_name: Optional
     results_dir = results_dir or cfg["run"].get("results_dir", "results")
     os.makedirs(results_dir, exist_ok=True)
     t0 = time.time()
-    pool, cache, stats, pre_report = prepare(cfg, backend_name, cache_path, runner_factory, log)
+    configs = {seed: materialize(cfg, seed) for seed in seeds}
+    cfg = next(iter(configs.values()), cfg)
+    prep_cfg = cfg
+    if cfg.get("roster"):
+        prep_cfg = dict(cfg, sellers=[s for c in configs.values() for s in c["sellers"]])
+    pool, cache, stats, pre_report = prepare(prep_cfg, backend_name, cache_path, runner_factory, log)
     t_pre = time.time() - t0
     model_md = write_model_accuracy(results_dir, stats)
     if precompute_only:
         return {"precompute": pre_report, "model_stats": stats, "precompute_s": round(t_pre, 2)}
 
     rep = Reputation(cfg["models"], stats)
-    seller_backends = {backend_name} if backend_name else {s.get("backend", "mock") for s in cfg["sellers"]}
+    seller_backends = {backend_name} if backend_name else {s.get("backend", "mock") for s in prep_cfg["sellers"]}
     backends = build_backends(cfg, seller_backends, cache)
     log_path = os.path.join(results_dir, cfg["run"].get("log_file", "transactions.jsonl"))
     mcfg = cfg["market"]
@@ -556,7 +606,7 @@ def run_all(cfg: Dict, seeds: Optional[List[int]] = None, backend_name: Optional
     combos = {}
     with TransactionLogger(log_path, mode="w") as logger:
         for mech, pol in combos_plan:
-            per_seed = [run_single(cfg, mech, pol, seed, backends, rep, logger, pool, n_tasks, backend_name)
+            per_seed = [run_single(configs[seed], mech, pol, seed, backends, rep, logger, pool, n_tasks, backend_name)
                         for seed in seeds]
             gw = [m.pop("gateway") for m in per_seed]
             combos[f"{mech}/{pol}"] = {"mechanism": mech, "policy": pol, "aggregate": aggregate(per_seed),
@@ -583,6 +633,9 @@ def run_all(cfg: Dict, seeds: Optional[List[int]] = None, backend_name: Optional
         "model_stats": stats,
         "combos": combos,
     }
+    if cfg.get("roster", {}).get("resample_per_seed"):
+        summary["seller_backends_by_seed"] = {seed: {s["id"]: backend_name or s.get("backend", "mock")
+                                                     for s in c["sellers"]} for seed, c in configs.items()}
     with open(os.path.join(results_dir, "summary.json"), "w", encoding="utf-8") as fh:
         json.dump(summary, fh, indent=2, ensure_ascii=False, default=str)
     with open(os.path.join(results_dir, "summary.md"), "w", encoding="utf-8") as fh:
@@ -592,7 +645,7 @@ def run_all(cfg: Dict, seeds: Optional[List[int]] = None, backend_name: Optional
 
 REAL_VS_SIM = [
     "## What is real vs simulated", "",
-    "- **Real**: Qwen2.5-1.5B / 0.5B-Instruct outputs (local CPU inference, cached), their correctness against gold, "
+    "- **Real**: Configured Qwen services' outputs (local CPU inference, cached), their correctness against gold, "
     "reasoning-token counts and measured generation times on CPU; the GSM8K / MATH-500 long-task problems and golds. "
     "v4 token theft truncates these REAL cached outputs (character-proportional cut, answer re-parsed) - no new "
     "generation is run; the optional length-audit reference cross-check compares against the REAL cached greedy "

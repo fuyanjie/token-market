@@ -1,0 +1,9 @@
+entry,past,errors,identity_errors
+identity,previous_swap,0.14491126598879356,0.5277777777777778
+negative_score,no_previous_swap,0.0,0.0
+negative_score,previous_swap,0.0,0.0
+neutral_no_receipt,no_previous_swap,5.560956895031293,4.5993722594097255
+neutral_no_receipt,previous_swap,0.5521282354311797,0.46270314596815154
+neutral_with_receipts,no_previous_swap,0.021411733140964305,0.01754666158428897
+positive_score,no_previous_swap,0.8715277777777778,0.8715277777777778
+positive_score,previous_swap,0.041666666666666664,0.041666666666666664

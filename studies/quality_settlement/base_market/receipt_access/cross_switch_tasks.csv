@@ -1,0 +1,81 @@
+kind,pool,question,switches,gains,losses,net
+arithmetic,p000,Compute 12 + 10 * 7.,17,7,2,5
+arithmetic,p004,Compute (10 + 28) * 4 - 9.,11,0,0,0
+arithmetic,p008,Compute ((11 * 5) - 19) * 15 + 12 * 11.,8,2,3,-1
+arithmetic,p012,Compute 5 + 12 * 11.,17,5,5,0
+arithmetic,p016,Compute (7 + 23) * 5 - 2.,9,3,1,2
+arithmetic,p020,Compute ((5 * 12) - 17) * 13 + 2 * 5.,15,2,0,2
+arithmetic,p024,Compute 3 + 2 * 8.,18,3,2,1
+arithmetic,p028,Compute (17 + 26) * 4 - 7.,12,2,0,2
+arithmetic,p032,Compute ((2 * 10) - 15) * 6 + 17 * 2.,13,4,2,2
+arithmetic,p036,Compute 9 + 9 * 11.,14,3,1,2
+arithmetic,p040,Compute (23 + 4) * 4 - 15.,12,3,4,-1
+arithmetic,p044,Compute ((20 * 20) - 2) * 8 + 11 * 20.,11,3,6,-3
+arithmetic,p048,Compute 28 + 3 * 5.,17,3,2,1
+arithmetic,p052,Compute (10 + 20) * 7 - 36.,15,1,3,-2
+arithmetic,p056,Compute ((12 * 17) - 17) * 5 + 7 * 12.,13,0,2,-2
+arithmetic,p060,Compute 17 + 9 * 4.,10,1,1,0
+arithmetic,p064,Compute (28 + 3) * 2 - 44.,19,1,2,-1
+arithmetic,p068,Compute ((10 * 12) - 6) * 14 + 7 * 10.,11,0,3,-3
+arithmetic,p072,Compute 3 + 9 * 6.,14,4,2,2
+arithmetic,p076,Compute (5 + 6) * 3 - 16.,9,0,3,-3
+logic,p003,B is 9 years old. A is 6 years older than B. How old is A?,16,2,4,-2
+logic,p007,C is 3 years old. B is 2 times as old as C. A is 10 years older than B. How old is A?,19,2,6,-4
+logic,p011,C is 14 years old. B is 2 times as old as C. A is 2 years older than B. D is 1 years younger than the sum of A and C. How old is D?,12,0,4,-4
+logic,p015,B is 11 years old. A is 6 years older than B. How old is A?,19,3,4,-1
+logic,p019,C is 9 years old. B is 3 times as old as C. A is 2 years older than B. How old is A?,12,4,3,1
+logic,p023,C is 6 years old. B is 2 times as old as C. A is 4 years older than B. D is 4 years younger than the sum of A and C. How old is D?,14,1,2,-1
+logic,p027,B is 13 years old. A is 9 years older than B. How old is A?,17,3,3,0
+logic,p031,C is 3 years old. B is 3 times as old as C. A is 1 years older than B. How old is A?,9,2,1,1
+logic,p035,C is 9 years old. B is 3 times as old as C. A is 4 years older than B. D is 5 years younger than the sum of A and C. How old is D?,14,3,4,-1
+logic,p039,B is 12 years old. A is 9 years older than B. How old is A?,11,1,2,-1
+logic,p043,C is 12 years old. B is 3 times as old as C. A is 9 years older than B. How old is A?,19,3,3,0
+logic,p047,C is 4 years old. B is 2 times as old as C. A is 9 years older than B. D is 5 years younger than the sum of A and C. How old is D?,13,1,5,-4
+logic,p051,B is 15 years old. A is 10 years older than B. How old is A?,18,2,2,0
+logic,p055,C is 9 years old. B is 2 times as old as C. A is 9 years older than B. How old is A?,14,1,2,-1
+logic,p059,C is 14 years old. B is 2 times as old as C. A is 10 years older than B. D is 3 years younger than the sum of A and C. How old is D?,8,2,0,2
+logic,p063,B is 7 years old. A is 8 years older than B. How old is A?,12,2,2,0
+logic,p067,C is 12 years old. B is 3 times as old as C. A is 7 years older than B. How old is A?,10,0,4,-4
+logic,p071,C is 13 years old. B is 3 times as old as C. A is 8 years older than B. D is 4 years younger than the sum of A and C. How old is D?,10,3,1,2
+logic,p075,B is 6 years old. A is 1 years older than B. How old is A?,17,4,2,2
+logic,p079,C is 4 years old. B is 2 times as old as C. A is 9 years older than B. How old is A?,15,1,2,-1
+sequence,p002,"What is the next number: 11, 19, 27, 35, 43, ?",13,2,1,1
+sequence,p006,"What is the next number: 4, 12, 36, 108, 324, ?",15,1,3,-2
+sequence,p010,"What is the next number: 12, 24, 42, 66, 96, ?",11,1,0,1
+sequence,p014,"What is the next number: 12, 15, 18, 21, 24, ?",13,3,2,1
+sequence,p018,"What is the next number: 4, 8, 16, 32, 64, ?",14,1,3,-2
+sequence,p022,"What is the next number: 13, 25, 43, 67, 97, ?",12,2,4,-2
+sequence,p026,"What is the next number: 16, 19, 22, 25, 28, ?",10,1,4,-3
+sequence,p030,"What is the next number: 2, 6, 18, 54, 162, ?",11,3,0,3
+sequence,p034,"What is the next number: 8, 11, 16, 23, 32, ?",13,2,2,0
+sequence,p038,"What is the next number: 17, 19, 21, 23, 25, ?",14,2,4,-2
+sequence,p042,"What is the next number: 5, 15, 45, 135, 405, ?",13,2,2,0
+sequence,p046,"What is the next number: 11, 22, 39, 62, 91, ?",16,2,1,1
+sequence,p050,"What is the next number: 13, 21, 29, 37, 45, ?",17,3,3,0
+sequence,p054,"What is the next number: 4, 8, 16, 32, 64, ?",15,2,5,-3
+sequence,p058,"What is the next number: 12, 23, 40, 63, 92, ?",12,4,0,4
+sequence,p062,"What is the next number: 11, 19, 27, 35, 43, ?",17,1,4,-3
+sequence,p066,"What is the next number: 4, 12, 36, 108, 324, ?",11,2,2,0
+sequence,p070,"What is the next number: 5, 13, 25, 41, 61, ?",8,2,2,0
+sequence,p074,"What is the next number: 13, 17, 21, 25, 29, ?",10,2,2,0
+sequence,p078,"What is the next number: 1, 2, 4, 8, 16, ?",10,1,4,-3
+word_problem,p001,Chen Jun has 23 tickets and buys 4 more. How many tickets does Chen Jun have?,24,1,7,-6
+word_problem,p005,"Ana Souza has 6 boxes, buys 6 packs of 12 boxes, then gives away 4. How many boxes remain?",12,3,1,2
+word_problem,p009,"Li Wei has 37 boxes, buys 3 packs of 12, gives away 4, and then the remaining stock is multiplied by 3 at a second store. How many boxes are there in total?",12,1,3,-2
+word_problem,p013,Lim Hui has 20 apples and buys 2 more. How many apples does Lim Hui have?,10,3,1,2
+word_problem,p017,"Chen Jun has 29 apples, buys 6 packs of 3 apples, then gives away 13. How many apples remain?",11,0,1,-1
+word_problem,p021,"Li Wei has 27 boxes, buys 3 packs of 8, gives away 4, and then the remaining stock is multiplied by 4 at a second store. How many boxes are there in total?",12,3,1,2
+word_problem,p025,Tan Mei has 39 batteries and buys 6 more. How many batteries does Tan Mei have?,11,2,2,0
+word_problem,p029,"Ana Souza has 13 batteries, buys 9 packs of 2 batteries, then gives away 7. How many batteries remain?",10,2,4,-2
+word_problem,p033,"Li Wei has 40 apples, buys 6 packs of 6, gives away 32, and then the remaining stock is multiplied by 2 at a second store. How many apples are there in total?",17,1,3,-2
+word_problem,p037,Li Wei has 27 tickets and buys 9 more. How many tickets does Li Wei have?,15,4,1,3
+word_problem,p041,"Ana Souza has 13 boxes, buys 5 packs of 3 boxes, then gives away 9. How many boxes remain?",19,1,2,-1
+word_problem,p045,"Tan Mei has 5 batteries, buys 6 packs of 8, gives away 3, and then the remaining stock is multiplied by 4 at a second store. How many batteries are there in total?",11,0,5,-5
+word_problem,p049,Chen Jun has 10 books and buys 5 more. How many books does Chen Jun have?,11,1,2,-1
+word_problem,p053,"Joao Silva has 9 coins, buys 4 packs of 7 coins, then gives away 1. How many coins remain?",12,3,2,1
+word_problem,p057,"Chen Jun has 5 coins, buys 2 packs of 5, gives away 2, and then the remaining stock is multiplied by 4 at a second store. How many coins are there in total?",14,6,2,4
+word_problem,p061,Lim Hui has 33 boxes and buys 2 more. How many boxes does Lim Hui have?,15,0,4,-4
+word_problem,p065,"Li Wei has 32 books, buys 8 packs of 12 books, then gives away 17. How many books remain?",14,1,6,-5
+word_problem,p069,"Chen Jun has 18 tickets, buys 2 packs of 11, gives away 6, and then the remaining stock is multiplied by 2 at a second store. How many tickets are there in total?",10,0,6,-6
+word_problem,p073,Tan Mei has 8 boxes and buys 6 more. How many boxes does Tan Mei have?,8,4,0,4
+word_problem,p077,"Li Wei has 21 apples, buys 8 packs of 6 apples, then gives away 8. How many apples remain?",18,2,5,-3

@@ -1,0 +1,66 @@
+[
+  {
+    "task_id": 4,
+    "prompt": "Write a function to find the n largest integers from a given list of numbers, returned in descending order."
+  },
+  {
+    "task_id": 6,
+    "prompt": "Write a python function to check whether the two numbers differ at one bit position only or not."
+  },
+  {
+    "task_id": 8,
+    "prompt": "Write a function to find squares of individual elements in a list."
+  },
+  {
+    "task_id": 9,
+    "prompt": "Write a python function to find the minimum number of rotations (greater than 0) required to get the same string."
+  },
+  {
+    "task_id": 11,
+    "prompt": "Write a python function to remove first and last occurrence of a given character from the string."
+  },
+  {
+    "task_id": 12,
+    "prompt": "Write a function to sort a given matrix in ascending order according to the sum of its rows."
+  },
+  {
+    "task_id": 58,
+    "prompt": "Write a python function to check whether the given two integers have opposite sign or not."
+  },
+  {
+    "task_id": 61,
+    "prompt": "Write a python function to count the number of substrings with the sum of digits equal to their length."
+  },
+  {
+    "task_id": 66,
+    "prompt": "Write a python function to count the number of positive numbers in a list."
+  },
+  {
+    "task_id": 68,
+    "prompt": "Write a python function to check whether the given array is monotonic or not."
+  },
+  {
+    "task_id": 72,
+    "prompt": "Write a python function to check whether the given number can be represented as the difference of two squares or not."
+  },
+  {
+    "task_id": 94,
+    "prompt": "Given a list of tuples, write a function that returns the first value of the tuple with the smallest second value."
+  },
+  {
+    "task_id": 96,
+    "prompt": "Write a python function to find the number of divisors of a given integer."
+  },
+  {
+    "task_id": 99,
+    "prompt": "Write a function to convert the given decimal number to its binary equivalent, represented as a string with no leading zeros."
+  },
+  {
+    "task_id": 100,
+    "prompt": "Write a function to find the next smallest palindrome of a specified integer, returned as an integer."
+  },
+  {
+    "task_id": 113,
+    "prompt": "Write a function to check if a string represents an integer or not."
+  }
+]

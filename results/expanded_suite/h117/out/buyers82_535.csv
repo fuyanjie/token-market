@@ -1,0 +1,8 @@
+seed,budget_multiplier,rule,requests,filled,correct,qualified,correct_attack,correct_input_charge,correct_region_breach,correct_gateway_violation,purchase,paid_verifications,verification_fee,timely_correct
+535,0.5,acceptance,480,466,299,299,0,0,0,0,3.4403024930000026,,,
+535,0.5,loss,480,442,347,322,14,2,9,0,7.458459802000005,,,
+535,2.0,acceptance,480,480,308,308,0,0,0,0,3.528523613000003,,,
+535,2.0,loss,480,480,378,353,14,2,9,0,7.817992190000004,,,
+535,1.0,private,480,480,338,330,5,1,2,0,5.563455815,46,0.03519,19
+535,1.0,shared,480,480,317,308,9,0,0,0,4.673403128000004,45,0.034425,27
+535,1.0,fund,480,480,319,313,3,0,3,0,4.655616501000005,47,0.035955,33

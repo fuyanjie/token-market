@@ -1,0 +1,4 @@
+budget,private_filled,private_7b,private_qualified,private_service,private_verify,private_paid,public_filled,public_7b,public_qualified,public_service,public_verify,public_paid,net,switches,rescued,lost,switch_net,coverage_net,public_only,private_only
+80,68,22,52,79.0,0.6,79.6,79,0,55,79.0,0.7,79.7,3,22,0,3,-3,6,11,0
+120,96,29,72,110.5,0.9,111.4,96,0,67,96.0,0.9,96.9,-5,29,0,5,-5,0,0,0
+144,96,29,72,110.5,0.9,111.4,96,0,67,96.0,0.9,96.9,-5,29,0,5,-5,0,0,0

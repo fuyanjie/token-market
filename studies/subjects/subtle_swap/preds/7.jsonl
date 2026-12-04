@@ -1,0 +1,16 @@
+{"id": "property/2", "pred": 0, "input_tokens": 155, "scores": [43.75, 40.5, 24.625, 24.75]}
+{"id": "asylum/1", "pred": 3, "input_tokens": 157, "scores": [43.25, 24.25, 26.875, 44.25]}
+{"id": "security/2", "pred": 0, "input_tokens": 159, "scores": [47.25, 30.25, 22.75, 22.75]}
+{"id": "press/1", "pred": 1, "input_tokens": 161, "scores": [28.875, 47.75, 26.25, 28.25]}
+{"id": "union/1", "pred": 2, "input_tokens": 161, "scores": [27.25, 25.0, 46.75, 21.5]}
+{"id": "equality/1", "pred": 3, "input_tokens": 161, "scores": [29.25, 24.875, 30.375, 47.75]}
+{"id": "property/1", "pred": 0, "input_tokens": 162, "scores": [47.25, 36.25, 26.375, 25.75]}
+{"id": "equality/2", "pred": 2, "input_tokens": 164, "scores": [28.375, 21.875, 47.25, 24.625]}
+{"id": "press/2", "pred": 2, "input_tokens": 165, "scores": [30.0, 25.0, 47.5, 22.75]}
+{"id": "faith/1", "pred": 2, "input_tokens": 167, "scores": [30.5, 22.875, 45.75, 22.875]}
+{"id": "education/1", "pred": 0, "input_tokens": 167, "scores": [45.25, 22.75, 23.5, 40.0]}
+{"id": "faith/2", "pred": 3, "input_tokens": 169, "scores": [31.75, 28.0, 36.5, 47.25]}
+{"id": "education/2", "pred": 3, "input_tokens": 169, "scores": [36.0, 22.5, 23.375, 44.75]}
+{"id": "security/1", "pred": 1, "input_tokens": 169, "scores": [29.125, 46.5, 22.125, 23.875]}
+{"id": "asylum/2", "pred": 0, "input_tokens": 173, "scores": [47.0, 26.375, 23.5, 28.75]}
+{"id": "union/2", "pred": 1, "input_tokens": 174, "scores": [34.25, 47.25, 33.75, 25.875]}

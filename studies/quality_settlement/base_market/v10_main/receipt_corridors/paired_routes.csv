@@ -1,0 +1,10 @@
+origin,destination,switch_route_delta,gained,lost,switch_wins,switch_losses,switch,same
+BR,BR,-26,24,-32,64,66,-2,0
+BR,CN,29,9,-14,30,24,6,0
+BR,SG,0,10,-12,35,36,-1,0
+CN,BR,11,12,-7,15,20,-5,0
+CN,CN,-29,32,-29,52,75,-23,-1
+CN,SG,7,7,-17,38,21,17,0
+SG,BR,9,14,-26,55,45,10,0
+SG,CN,-20,2,-2,9,17,-8,0
+SG,SG,34,29,-29,82,61,21,0

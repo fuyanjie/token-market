@@ -1,0 +1,13 @@
+budget,policy,served,correct,premium,upgrade_wins,upgrade_losses,spent
+80,basic,80,56,0,0,0,80
+80,premium,53,43,53,5,0,79.5
+80,overall,80,56,0,0,0,80
+80,by_source,80,56,0,0,0,80
+120,basic,96,67,0,0,0,96
+120,premium,80,63,80,8,1,120.0
+120,overall,96,67,0,0,0,96
+120,by_source,96,67,0,0,0,96
+144,basic,96,67,0,0,0,96
+144,premium,96,74,96,9,2,144.0
+144,overall,96,67,0,0,0,96
+144,by_source,96,67,0,0,0,96

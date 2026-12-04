@@ -1,0 +1,10 @@
+# Synthetic directional receipt scenario. Delays start when a batch of ten trades closes.
+extends: scale.yaml
+procurement_panel:
+  receipt_corridors:
+    CN->SG: {return_rate: 0.35, delay: 1}
+    CN->BR: {return_rate: 0.05, delay: 7}
+    SG->CN: {return_rate: 0.30, delay: 2}
+    SG->BR: {return_rate: 0.10, delay: 6}
+    BR->CN: {return_rate: 0.15, delay: 5}
+    BR->SG: {return_rate: 0.25, delay: 3}

@@ -1,0 +1,6 @@
+category,requests,old_clean,expanded_clean,delta
+same_store,6215,4563,4565,2
+switched_store,1324,968,973,5
+expanded_only,166,0,119,119
+neither,1781,0,0,0
+old_only,114,80,0,-80

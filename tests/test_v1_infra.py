@@ -522,3 +522,24 @@ def test_v01_numbers_unchanged(over, policy, seed, J, fs, cost):
     be = build_backends(cfg, {s.get("backend", "mock") for s in cfg["sellers"]}, cache)
     m = run_single(cfg, "posted_price", policy, seed, be, Reputation(cfg["models"], stats), _Log(), pool, None, None)
     assert m["joint_objective"] == J and m["fraud_share"] == fs and m["total_cost"] == cost
+
+
+def test_four_service_roster_preserves_stores_and_freezes_new_listings(scale_cfg):
+    config = load_config(os.path.join(ROOT, "configs", "v10", "scale.yaml"))
+    seed = 720
+    original = materialize(deep_merge(scale_cfg, {"roster":{"resample_per_seed":True}}), seed)
+    expanded = materialize(config, seed)
+    source = config["roster"]["additional_services"]["reference"]
+    upgrades = config["roster"]["additional_services"]["models"]
+    assert len(expanded["sellers"]) == 46
+    assert expanded["sellers"][:40] == original["sellers"]
+    assert strategic_ids(expanded) == strategic_ids(original)
+    assert len({s["id"] for s in expanded["sellers"]}) == 46
+    entrants = expanded["sellers"][40:]
+    for model in upgrades:
+        assert sorted(s["jurisdiction"] for s in entrants if s["claimed_model"] == s["actual_model"] == model) == ["BR", "CN", "SG"]
+    assert all(s["capacity_per_round"] == 2 and .17 <= s["price_per_1k"] <= .24 for s in entrants)
+    stats = {source: {"tokens_mean": 62, "by_difficulty": {1: {"accuracy": .65}}}}
+    stats.update({m: {"tokens_mean": 15, "by_difficulty": {1: {"accuracy": 1.}}} for m in upgrades})
+    listing = Reputation(expanded["models"], stats)
+    assert all(listing.tokens_mean(m) == 62 and listing.accuracy(m, 1) == .65 for m in upgrades)

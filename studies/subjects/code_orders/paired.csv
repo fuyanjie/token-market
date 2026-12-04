@@ -1,0 +1,17 @@
+id,title,family,selected,accepted3,accepted7,tested,passed3,passed7,detail3,detail7
+6,单比特差异,representation,7,1,0,25,25,19,ok,"failed tests 2,6,8,13,18,25"
+12,按行和排序,collection,3,1,1,4,4,4,ok,ok
+61,等和数字子串,algorithm,3,1,1,8,8,8,ok,ok
+58,异号判断,representation,7,1,1,12,12,12,ok,ok
+8,列表逐项平方,count,3,1,1,4,4,4,ok,ok
+9,最小回转周期,algorithm,3,0,1,7,0,7,"failed tests 1,2,3,4,5,6,7",ok
+99,整数转二进制,representation,7,1,1,7,7,7,ok,ok
+11,移除首尾匹配,collection,3,0,0,7,2,6,"failed tests 3,4,5,6,7",failed tests 7
+68,单调数组,representation,7,1,1,7,7,7,ok,ok
+66,正数计数,count,3,1,1,5,5,5,ok,ok
+100,下一个回文整数,algorithm,3,1,1,9,9,9,ok,ok
+72,平方差表示,representation,7,0,0,20,15,15,"failed tests 7,11,13,17,20","failed tests 7,11,13,17,20"
+94,最小次键的首值,collection,3,0,1,4,3,4,failed tests 2,ok
+96,因数计数,count,3,1,1,8,8,8,ok,ok
+113,整数字符串,representation,7,0,0,10,9,7,failed tests 10,"failed tests 3,4,5"
+4,前 n 大,collection,3,1,1,5,5,5,ok,ok

@@ -1,0 +1,14 @@
+# Add one independent 3B and one 7B shop in each original jurisdiction.
+extends: ../v1.0/scale.yaml
+run:
+  cache_file: cache/short_four_qwen.jsonl
+  seeds: [720, 721, 722, 723, 724, 725, 726, 727, 728, 729, 730, 731, 732, 733, 734, 735, 736, 737, 738, 739]
+procurement_panel:
+  quality_disclosure: tier
+  paired_disclosure_schedule: true
+  t5_fixed_audit: true
+roster:
+  resample_per_seed: true
+  additional_services:
+    reference: Qwen/Qwen2.5-1.5B-Instruct
+    models: [Qwen/Qwen2.5-3B-Instruct, Qwen/Qwen2.5-7B-Instruct]

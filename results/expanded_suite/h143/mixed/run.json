@@ -1,0 +1,14 @@
+{
+  "seeds": [
+    536,
+    537,
+    538,
+    539
+  ],
+  "arms": 12,
+  "requests_per_arm_seed": 280,
+  "jobs": 48,
+  "cpu_cores": 255,
+  "initial_idle": 0.9953033268101761,
+  "workers": 36
+}

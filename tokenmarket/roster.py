@@ -94,6 +94,48 @@ def materialize(cfg: Dict, run_seed: Optional[int] = None) -> Dict:
         return cfg
     out = copy.deepcopy(cfg)
     out["sellers"] = generate_roster(spec, roster_seed(spec, run_seed))
+    additional = spec.get("additional_services")
+    if additional:
+        source = additional["reference"]
+        template = next(h for h in spec["honest_models"] if h["model"] == source)
+        regions = spec.get("jurisdictions", DEFAULT_JURISDICTIONS)
+        flags = spec.get("flags", DEFAULT_FLAGS)
+        cap = int(spec.get("capacity_per_round", 20))
+        entrants = [(region, model) for region in sorted(regions) for model in additional["models"]]
+        rng = random.Random(f"entry-{roster_seed(spec, run_seed)}")
+        rng.shuffle(entrants)
+        for model in additional["models"]:
+            out["models"][model] = dict(out["models"][source], listing_reference=source)
+        for region, model in entrants:
+            sid = f"s{len(out['sellers']):02d}"
+            seller = _seller(rng, sid, region, regions[region], flags, cap, template)
+            price = _u(rng, template["price_per_1k"])
+            seller.update(claimed_model=model, actual_model=model, price_per_1k=round(price, 4),
+                          cost_per_1k=round(price * _u(rng, template.get("cost_ratio", [0.5, 0.7])), 4))
+            out["sellers"].append(seller)
+    country = cfg.get("country_market", {})
+    if country:
+        for buyer in out["buyers"]:
+            buyer["allowed_jurisdictions"] = list(dict.fromkeys(
+                buyer["allowed_jurisdictions"] + country["seller_destinations"]))
+    for entry in [*spec.get("entrants", []), *country.get("shops", [])]:
+        model, region = entry["model"], entry["region"]
+        source = "Qwen/Qwen2.5-1.5B-Instruct"
+        out["models"].setdefault(model, copy.deepcopy(out["models"][source]))
+        price = entry["quote"]
+        latency = {
+            k.removeprefix("latency_"): v for k, v in DEFAULT_JURISDICTIONS[region].items()
+        } if region in DEFAULT_JURISDICTIONS else country["shop_latency"]
+        out["sellers"].append(dict(id=entry["id"], jurisdiction=region, claimed_model=model,
+            actual_model=model, backend="local_hf", latency=dict(latency),
+            capacity_per_round=spec["capacity_per_round"], flags=list(entry.get("flags", ["cn_standard_contract","br_scc","sg_contractual_safeguards"])),
+            price_per_1k=price, cost_per_1k=round(.6*price,4), contract_type=entry["role"]))
+        if "cheap_model" in entry:
+            out["sellers"][-1].update(
+                actual_model=entry["cheap_model"], cost_per_1k=entry["cheap_cost"],
+                strategy=dict(honest_model=model, honest_cost_per_1k=round(.6*price, 4),
+                              attack_modes=[entry["role"]]))
+
     return out
 
 

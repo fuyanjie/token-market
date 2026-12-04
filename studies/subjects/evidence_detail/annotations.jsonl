@@ -1,0 +1,104 @@
+{"id": "high_school_world_history:96", "split": "history", "domain": "history", "level": "high_school_world_history", "evidence": "context"}
+{"id": "high_school_world_history:24", "split": "history", "domain": "history", "level": "high_school_world_history", "evidence": "context"}
+{"id": "high_school_world_history:36", "split": "history", "domain": "history", "level": "high_school_world_history", "evidence": "direct"}
+{"id": "high_school_world_history:69", "split": "calibration", "domain": "history", "level": "high_school_world_history", "evidence": "direct"}
+{"id": "high_school_world_history:83", "split": "history", "domain": "history", "level": "high_school_world_history", "evidence": "context"}
+{"id": "high_school_world_history:99", "split": "history", "domain": "history", "level": "high_school_world_history", "evidence": "direct"}
+{"id": "high_school_world_history:91", "split": "calibration", "domain": "history", "level": "high_school_world_history", "evidence": "direct"}
+{"id": "high_school_world_history:19", "split": "calibration", "domain": "history", "level": "high_school_world_history", "evidence": "context"}
+{"id": "high_school_world_history:95", "split": "history", "domain": "history", "level": "high_school_world_history", "evidence": "context"}
+{"id": "high_school_world_history:4", "split": "history", "domain": "history", "level": "high_school_world_history", "evidence": "context"}
+{"id": "high_school_world_history:12", "split": "history", "domain": "history", "level": "high_school_world_history", "evidence": "context"}
+{"id": "high_school_world_history:71", "split": "calibration", "domain": "history", "level": "high_school_world_history", "evidence": "external_comparison"}
+{"id": "high_school_world_history:92", "split": "test", "domain": "history", "level": "high_school_world_history", "evidence": "external_comparison"}
+{"id": "high_school_world_history:50", "split": "calibration", "domain": "history", "level": "high_school_world_history", "evidence": "context"}
+{"id": "high_school_world_history:63", "split": "test", "domain": "history", "level": "high_school_world_history", "evidence": "context"}
+{"id": "high_school_world_history:62", "split": "calibration", "domain": "history", "level": "high_school_world_history", "evidence": "context"}
+{"id": "high_school_world_history:64", "split": "test", "domain": "history", "level": "high_school_world_history", "evidence": "context"}
+{"id": "high_school_world_history:97", "split": "test", "domain": "history", "level": "high_school_world_history", "evidence": "direct"}
+{"id": "high_school_world_history:77", "split": "test", "domain": "history", "level": "high_school_world_history", "evidence": "direct"}
+{"id": "high_school_world_history:68", "split": "test", "domain": "history", "level": "high_school_world_history", "evidence": "context"}
+{"id": "high_school_world_history:30", "split": "test", "domain": "history", "level": "high_school_world_history", "evidence": "context"}
+{"id": "high_school_world_history:66", "split": "test", "domain": "history", "level": "high_school_world_history", "evidence": "external_comparison"}
+{"id": "high_school_world_history:10", "split": "test", "domain": "history", "level": "high_school_world_history", "evidence": "direct"}
+{"id": "high_school_world_history:41", "split": "test", "domain": "history", "level": "high_school_world_history", "evidence": "direct"}
+{"id": "high_school_world_history:51", "split": "test", "domain": "history", "level": "high_school_world_history", "evidence": "two_sources"}
+{"id": "high_school_world_history:55", "split": "test", "domain": "history", "level": "high_school_world_history", "evidence": "external_comparison"}
+{"id": "CME/2017/page_89.pdf-4", "split": "calibration", "domain": "finance", "level": "ops_3", "data_rows": [2], "evidence": "one_row", "steps": 3}
+{"id": "HWM/2015/page_173.pdf-2", "split": "calibration", "domain": "finance", "level": "ops_3", "data_rows": [4, 5], "evidence": "multiple_rows", "steps": 5}
+{"id": "GRMN/2008/page_85.pdf-2", "split": "calibration", "domain": "finance", "level": "ops_3", "data_rows": [1, 8], "evidence": "multiple_rows", "steps": 5}
+{"id": "SNA/2007/page_69.pdf-3", "split": "calibration", "domain": "finance", "level": "ops_3", "data_rows": [1, 3], "evidence": "multiple_rows", "steps": 3}
+{"id": "ETR/2008/page_442.pdf-2", "split": "calibration", "domain": "finance", "level": "ops_3", "data_rows": [1, 2, 3], "evidence": "multiple_rows", "steps": 3}
+{"id": "FIS/2016/page_31.pdf-2", "split": "calibration", "domain": "finance", "level": "ops_3", "data_rows": [1, 2], "evidence": "multiple_rows", "steps": 5}
+{"id": "CDNS/2015/page_30.pdf-3", "split": "history", "domain": "finance", "level": "ops_3", "data_rows": [1, 2], "evidence": "multiple_rows", "steps": 5}
+{"id": "ETR/2011/page_301.pdf-3", "split": "history", "domain": "finance", "level": "ops_3", "data_rows": [2], "evidence": "one_row", "steps": 5}
+{"id": "DRE/2007/page_56.pdf-3", "split": "history", "domain": "finance", "level": "ops_3", "data_rows": [1], "evidence": "one_row", "steps": 3}
+{"id": "HII/2015/page_121.pdf-3", "split": "history", "domain": "finance", "level": "ops_3", "data_rows": [1], "evidence": "one_row", "steps": 3}
+{"id": "GS/2013/page_220.pdf-2", "split": "history", "domain": "finance", "level": "ops_3", "data_rows": [1, 2], "evidence": "multiple_rows", "steps": 5}
+{"id": "UPS/2012/page_32.pdf-2", "split": "history", "domain": "finance", "level": "ops_3", "data_rows": [1, 3], "evidence": "multiple_rows", "steps": 5}
+{"id": "LMT/2014/page_77.pdf-1", "split": "history", "domain": "finance", "level": "ops_3", "data_rows": [3], "evidence": "one_row", "steps": 3}
+{"id": "GPN/2010/page_87.pdf-2", "split": "history", "domain": "finance", "level": "ops_3", "data_rows": [1, 2], "evidence": "multiple_rows", "steps": 4}
+{"id": "AMAT/2013/page_37.pdf-1", "split": "test", "domain": "finance", "level": "ops_3", "data_rows": [1], "evidence": "one_row", "steps": 3}
+{"id": "ETR/2017/page_372.pdf-1", "split": "test", "domain": "finance", "level": "ops_3", "data_rows": [1, 5], "evidence": "multiple_rows", "steps": 3}
+{"id": "BKNG/2016/page_33.pdf-3", "split": "test", "domain": "finance", "level": "ops_3", "data_rows": [1, 6], "evidence": "multiple_rows", "steps": 5}
+{"id": "GPN/2013/page_87.pdf-3", "split": "test", "domain": "finance", "level": "ops_3", "data_rows": [5, 9], "evidence": "multiple_rows", "steps": 3}
+{"id": "BLK/2015/page_124.pdf-3", "split": "test", "domain": "finance", "level": "ops_3", "data_rows": [1, 2, 3, 7], "evidence": "multiple_rows", "steps": 3}
+{"id": "HUM/2017/page_118.pdf-3", "split": "test", "domain": "finance", "level": "ops_3", "data_rows": [2, 3, 4, 5, 6], "evidence": "multiple_rows", "steps": 5}
+{"id": "BLK/2012/page_145.pdf-3", "split": "test", "domain": "finance", "level": "ops_3", "data_rows": [1, 2, 3, 8], "evidence": "multiple_rows", "steps": 3}
+{"id": "JPM/2008/page_117.pdf-1", "split": "test", "domain": "finance", "level": "ops_3", "data_rows": [1, 2], "evidence": "multiple_rows", "steps": 3}
+{"id": "AON/2015/page_96.pdf-2", "split": "test", "domain": "finance", "level": "ops_3", "data_rows": [1], "evidence": "one_row", "steps": 5}
+{"id": "MSI/2007/page_70.pdf-1", "split": "test", "domain": "finance", "level": "ops_3", "data_rows": [1], "evidence": "one_row", "steps": 3}
+{"id": "DRE/2008/page_46.pdf-3", "split": "test", "domain": "finance", "level": "ops_3", "data_rows": [1], "evidence": "one_row", "steps": 4}
+{"id": "AOS/2010/page_18.pdf-1", "split": "test", "domain": "finance", "level": "ops_3", "data_rows": [1, 2], "evidence": "multiple_rows", "steps": 5}
+{"id": "RSG/2009/page_140.pdf-1", "split": "calibration", "domain": "finance", "level": "ops_2", "data_rows": [3], "evidence": "one_row", "steps": 2}
+{"id": "MO/2016/page_19.pdf-4", "split": "calibration", "domain": "finance", "level": "ops_2", "data_rows": [1, 2, 3], "evidence": "multiple_rows", "steps": 2}
+{"id": "ETFC/2012/page_43.pdf-2", "split": "calibration", "domain": "finance", "level": "ops_2", "data_rows": [1], "evidence": "one_row", "steps": 2}
+{"id": "BLL/2010/page_37.pdf-1", "split": "calibration", "domain": "finance", "level": "ops_2", "data_rows": [1], "evidence": "one_row", "steps": 2}
+{"id": "ABMD/2012/page_41.pdf-3", "split": "calibration", "domain": "finance", "level": "ops_2", "data_rows": [1], "evidence": "one_row", "steps": 2}
+{"id": "CB/2008/page_229.pdf-1", "split": "calibration", "domain": "finance", "level": "ops_2", "data_rows": [2], "evidence": "one_row", "steps": 2}
+{"id": "STT/2007/page_111.pdf-3", "split": "history", "domain": "finance", "level": "ops_2", "data_rows": [4], "evidence": "one_row", "steps": 2}
+{"id": "K/2013/page_23.pdf-1", "split": "history", "domain": "finance", "level": "ops_2", "data_rows": [12], "evidence": "one_row", "steps": 2}
+{"id": "INTC/2013/page_31.pdf-4", "split": "history", "domain": "finance", "level": "ops_2", "data_rows": [2], "evidence": "one_row", "steps": 2}
+{"id": "AWK/2014/page_121.pdf-3", "split": "history", "domain": "finance", "level": "ops_2", "data_rows": [3, 6], "evidence": "multiple_rows", "steps": 2}
+{"id": "AWK/2017/page_148.pdf-1", "split": "history", "domain": "finance", "level": "ops_2", "data_rows": [1], "evidence": "one_row", "steps": 2}
+{"id": "UAA/2016/page_42.pdf-4", "split": "history", "domain": "finance", "level": "ops_2", "data_rows": [2], "evidence": "one_row", "steps": 2}
+{"id": "ABMD/2005/page_29.pdf-4", "split": "history", "domain": "finance", "level": "ops_2", "data_rows": [1], "evidence": "one_row", "steps": 2}
+{"id": "AMT/2003/page_102.pdf-2", "split": "history", "domain": "finance", "level": "ops_2", "data_rows": [1], "evidence": "one_row", "steps": 2}
+{"id": "LMT/2015/page_89.pdf-2", "split": "test", "domain": "finance", "level": "ops_2", "data_rows": [2], "evidence": "one_row", "steps": 2}
+{"id": "MRO/2004/page_125.pdf-2", "split": "test", "domain": "finance", "level": "ops_2", "data_rows": [4], "evidence": "one_row", "steps": 2}
+{"id": "JPM/2005/page_80.pdf-1", "split": "test", "domain": "finance", "level": "ops_2", "data_rows": [1], "evidence": "one_row", "steps": 2}
+{"id": "TFX/2017/page_78.pdf-2", "split": "test", "domain": "finance", "level": "ops_2", "data_rows": [1], "evidence": "one_row", "steps": 2}
+{"id": "ETR/2016/page_23.pdf-3", "split": "test", "domain": "finance", "level": "ops_2", "data_rows": [2, 3, 8], "evidence": "multiple_rows", "steps": 2}
+{"id": "AON/2007/page_175.pdf-1", "split": "test", "domain": "finance", "level": "ops_2", "data_rows": [9, 10, 11], "evidence": "multiple_rows", "steps": 2}
+{"id": "LMT/2012/page_73.pdf-2", "split": "test", "domain": "finance", "level": "ops_2", "data_rows": [3], "evidence": "one_row", "steps": 2}
+{"id": "UNP/2007/page_25.pdf-2", "split": "test", "domain": "finance", "level": "ops_2", "data_rows": [1], "evidence": "one_row", "steps": 2}
+{"id": "DRE/2012/page_40.pdf-1", "split": "test", "domain": "finance", "level": "ops_2", "data_rows": [1], "evidence": "one_row", "steps": 2}
+{"id": "UPS/2010/page_52.pdf-4", "split": "test", "domain": "finance", "level": "ops_2", "data_rows": [3, 4, 8], "evidence": "multiple_rows", "steps": 2}
+{"id": "UPS/2007/page_49.pdf-4", "split": "test", "domain": "finance", "level": "ops_2", "data_rows": [7], "evidence": "one_row", "steps": 2}
+{"id": "MO/2014/page_62.pdf-4", "split": "test", "domain": "finance", "level": "ops_2", "data_rows": [1], "evidence": "one_row", "steps": 2}
+{"id": "ECL/2016/page_52.pdf-3", "split": "calibration", "domain": "finance", "level": "ops_1", "data_rows": [7], "evidence": "one_row", "steps": 1}
+{"id": "MRO/2011/page_108.pdf-2", "split": "calibration", "domain": "finance", "level": "ops_1", "data_rows": [4], "evidence": "one_row", "steps": 1}
+{"id": "AES/2001/page_85.pdf-1", "split": "calibration", "domain": "finance", "level": "ops_1", "data_rows": [6], "evidence": "one_row", "steps": 1}
+{"id": "HOLX/2009/page_151.pdf-2", "split": "calibration", "domain": "finance", "level": "ops_1", "data_rows": [1], "evidence": "one_row", "steps": 1}
+{"id": "APD/2016/page_40.pdf-2", "split": "calibration", "domain": "finance", "level": "ops_1", "data_rows": [2], "evidence": "one_row", "steps": 1}
+{"id": "ANSS/2016/page_47.pdf-1", "split": "calibration", "domain": "finance", "level": "ops_1", "data_rows": [1, 6], "evidence": "multiple_rows", "steps": 1}
+{"id": "GS/2014/page_165.pdf-3", "split": "history", "domain": "finance", "level": "ops_1", "data_rows": [1], "evidence": "one_row", "steps": 1}
+{"id": "MRO/2008/page_45.pdf-3", "split": "history", "domain": "finance", "level": "ops_1", "data_rows": [1, 3], "evidence": "multiple_rows", "steps": 1}
+{"id": "BLL/2006/page_67.pdf-3", "split": "history", "domain": "finance", "level": "ops_1", "data_rows": [3, 7], "evidence": "multiple_rows", "steps": 1}
+{"id": "CMCSA/2015/page_112.pdf-1", "split": "history", "domain": "finance", "level": "ops_1", "data_rows": [8], "evidence": "one_row", "steps": 1}
+{"id": "C/2009/page_63.pdf-4", "split": "history", "domain": "finance", "level": "ops_1", "data_rows": [1, 5], "evidence": "multiple_rows", "steps": 1}
+{"id": "HST/2018/page_135.pdf-1", "split": "history", "domain": "finance", "level": "ops_1", "data_rows": [2], "evidence": "one_row", "steps": 1}
+{"id": "UNP/2006/page_15.pdf-2", "split": "history", "domain": "finance", "level": "ops_1", "data_rows": [1, 4], "evidence": "multiple_rows", "steps": 1}
+{"id": "JPM/2009/page_175.pdf-3", "split": "history", "domain": "finance", "level": "ops_1", "data_rows": [2, 4], "evidence": "multiple_rows", "steps": 1}
+{"id": "HOLX/2006/page_71.pdf-1", "split": "test", "domain": "finance", "level": "ops_1", "data_rows": [3], "evidence": "one_row", "steps": 1}
+{"id": "LMT/2016/page_49.pdf-3", "split": "test", "domain": "finance", "level": "ops_1", "data_rows": [1], "evidence": "one_row", "steps": 1}
+{"id": "CDW/2017/page_38.pdf-1", "split": "test", "domain": "finance", "level": "ops_1", "data_rows": [1, 2], "evidence": "multiple_rows", "steps": 1}
+{"id": "IP/2006/page_35.pdf-2", "split": "test", "domain": "finance", "level": "ops_1", "data_rows": [3, 8], "evidence": "multiple_rows", "steps": 1}
+{"id": "HIG/2004/page_140.pdf-2", "split": "test", "domain": "finance", "level": "ops_1", "data_rows": [2], "evidence": "one_row", "steps": 1}
+{"id": "ADBE/1999/page_64.pdf-3", "split": "test", "domain": "finance", "level": "ops_1", "data_rows": [1], "evidence": "one_row", "steps": 1}
+{"id": "ETFC/2007/page_18.pdf-1", "split": "test", "domain": "finance", "level": "ops_1", "data_rows": [1, 4], "evidence": "multiple_rows", "steps": 1}
+{"id": "V/2008/page_180.pdf-1", "split": "test", "domain": "finance", "level": "ops_1", "data_rows": [1, 7], "evidence": "multiple_rows", "steps": 1}
+{"id": "AAL/2016/page_8.pdf-1", "split": "test", "domain": "finance", "level": "ops_1", "data_rows": [1, 7], "evidence": "multiple_rows", "steps": 1}
+{"id": "AMT/2010/page_99.pdf-2", "split": "test", "domain": "finance", "level": "ops_1", "data_rows": [14, 15], "evidence": "multiple_rows", "steps": 1}
+{"id": "CME/2010/page_123.pdf-2", "split": "test", "domain": "finance", "level": "ops_1", "data_rows": [1], "evidence": "one_row", "steps": 1}
+{"id": "RSG/2012/page_93.pdf-1", "split": "test", "domain": "finance", "level": "ops_1", "data_rows": [1, 4], "evidence": "multiple_rows", "steps": 1}

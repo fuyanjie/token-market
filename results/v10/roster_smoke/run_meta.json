@@ -1,0 +1,38 @@
+{
+ "config": "configs/v10/scale.yaml",
+ "seeds": [
+  720
+ ],
+ "pi_grid": [
+  0.2
+ ],
+ "methods": [
+  "cheapest_fixed"
+ ],
+ "labels": {
+  "cheapest_fixed": "cheapest fixed router"
+ },
+ "policies": {
+  "cheapest_fixed": "single_cheapest_compliant"
+ },
+ "learner": "egreedy",
+ "compliance_filter": true,
+ "resample_roster": true,
+ "backend_override": null,
+ "n_tasks": 480,
+ "n_rounds": 48,
+ "n_rows": 1,
+ "elapsed_s": 0.15,
+ "argv": [
+  "--config",
+  "configs/v10/scale.yaml",
+  "--methods",
+  "cheapest_fixed",
+  "--pi-grid",
+  "0.2",
+  "--seeds",
+  "720",
+  "--out",
+  "results/v10/roster_smoke"
+ ]
+}
