@@ -251,14 +251,29 @@ v2 的两个卖方是**真实运行的本地小模型**（Qwen2.5-1.5B / 0.5B-In
 
 ##### 质量、合同及交付后的核查：各专门面板的买方选择
 
-| 买家要决定什么 | 实际比较过的选择 | 在哪里评测 |
-|---|---|---|
-| 依据什么质量信息选店 | 只看挂牌、看历史正确率、看正确率和样本数、看总体质量档、看当前题型质量档。历史窗口另比卖家公布最好一段、平台合并全部三段、预先指定第一段。 | [质量披露](tokenmarket/disclosure.py) · [披露窗口](results/v8/window_summary.csv) |
-| 同档时是否加价换店 | 同档按价格选；保留同档各店自己的题型估计；仅在估计质量提升抵得上差价时换；根据剩余预算和订单数预留资金后再决定。后三项为历史对照，主配置采用原题型分档。 | [五组逐单对照](studies/type_tier/five_arm_orders.csv) |
-| 有身份线索时怎样选店 | 挂牌价优先、按历史质量档选、先避开有身份提示的店再按质量档选。分别在全市场任选、指定买 3B 或 7B 两种订单范围测试。指定型号时，挂牌 → 质量档让合格从 **4,710 → 5,683**，实付 **341.53 → 330.59**。 | [82 店选商](scripts/run_market82_buyers.py) · [指定型号结果](results/seller_contracts82/premium_buyer_trials.csv) |
-| 买哪个模型、是否升级 | 双模型长题比较全买 3B、全买 7B、依总体历史决定是否升级、依题源历史决定是否升级。六科选择题用总体或分科历史，另比细分证据类型；独立代码订单比较全买 3B、全买 7B、按历史代码验收结果留预算升级。 | [长题采购](studies/dual_service/procurement.py) · [六科采购](results/expanded_suite/h143/out/subjects/routing.csv) · [细分证据](results/expanded_suite/h143/out/subjects/paired_history/replay.csv) · [代码采购](results/expanded_suite/h143/out/subjects/code_orders/totals.csv) |
-| 下单时购买什么保护 | 普通采购或预订按期证明保障；按挂牌选店或避开已披露的额外输入费；只看承诺地区或用已到的处理地回执排除违约店。七国面板在可负担报价间固定抽签，分别比较普通采购、只按需买用途保护、只查备用地点授权、两者都做。 | [保障报价](README_v10.md) · [收费与地点回执](tokenmarket/contracts.py) · [七国合同](results/expanded_suite/countries.csv) |
-| 怎样支付质量服务 | 历史结算面板比较按 token 用量付费、另付固定费、回执按期验对才付奖金。国家专项另比较全部买普通条款、逐单按需购买、全部买严格条款；故障重试比较按国家或细到省级授权。 | [结算协议](studies/quality_settlement/base_market/RESULTS.md) · [国家专项](studies/country_contracts/RESULTS.md) |
+- **依据什么质量信息选店？**<br>
+  只看挂牌、看历史正确率、看正确率和样本数、看总体质量档、看当前题型质量档。历史窗口另比卖家公布最好一段、平台合并全部三段、预先指定第一段。<br>
+  [质量披露](tokenmarket/disclosure.py) · [披露窗口](results/v8/window_summary.csv)
+
+- **同档时是否加价换店？**<br>
+  同档按价格选；保留同档各店自己的题型估计；仅在估计质量提升抵得上差价时换；根据剩余预算和订单数预留资金后再决定。后三项为历史对照，主配置采用原题型分档。<br>
+  [五组逐单对照](studies/type_tier/five_arm_orders.csv)
+
+- **有身份线索时怎样选店？**<br>
+  挂牌价优先、按历史质量档选、先避开有身份提示的店再按质量档选。分别在全市场任选、指定买 3B 或 7B 两种订单范围测试。指定型号时，挂牌 → 质量档让合格从 **4,710 → 5,683**，实付 **341.53 → 330.59**。<br>
+  [82 店选商](scripts/run_market82_buyers.py) · [指定型号结果](results/seller_contracts82/premium_buyer_trials.csv)
+
+- **买哪个模型、是否升级？**<br>
+  双模型长题比较全买 3B、全买 7B、依总体历史决定是否升级、依题源历史决定是否升级。六科选择题用总体或分科历史，另比细分证据类型；独立代码订单比较全买 3B、全买 7B、按历史代码验收结果留预算升级。<br>
+  [长题采购](studies/dual_service/procurement.py) · [六科采购](results/expanded_suite/h143/out/subjects/routing.csv) · [细分证据](results/expanded_suite/h143/out/subjects/paired_history/replay.csv) · [代码采购](results/expanded_suite/h143/out/subjects/code_orders/totals.csv)
+
+- **下单时购买什么保护？**<br>
+  普通采购或预订按期证明保障；按挂牌选店或避开已披露的额外输入费；只看承诺地区或用已到的处理地回执排除违约店。七国面板在可负担报价间固定抽签，分别比较普通采购、只按需买用途保护、只查备用地点授权、两者都做。<br>
+  [保障报价](README_v10.md) · [收费与地点回执](tokenmarket/contracts.py) · [七国合同](results/expanded_suite/countries.csv)
+
+- **怎样支付质量服务？**<br>
+  历史结算面板比较按 token 用量付费、另付固定费、回执按期验对才付奖金。国家专项另比较全部买普通条款、逐单按需购买、全部买严格条款；故障重试比较按国家或细到省级授权。<br>
+  [结算协议](studies/quality_settlement/base_market/RESULTS.md) · [国家专项](studies/country_contracts/RESULTS.md)
 
 ##### 从挂牌到按题型选店
 
@@ -283,12 +298,21 @@ v2 的两个卖方是**真实运行的本地小模型**（Qwen2.5-1.5B / 0.5B-In
 
 #### **3. 检验付费与信息共享**
 
-| 买家要决定什么 | 实际比较过的选择 | 在哪里评测 |
-|---|---|---|
-| 正确性回执送验哪单、给谁用 | 40 店每十笔验两单的面板比较随机、错答风险、同店同题型证据最少、原决策价值优先、按总体质量档与报价估计决策价值。回执另比只用于结算、付款买家私用、公开质量档。94 店标准预算的七组回执规则每满十笔成交最多验一单。 | [验证谁](studies/quality_settlement/base_market/verify_who/RESULTS.md) · [回执用途](studies/quality_settlement/base_market/receipt_access/summary.csv) |
-| T4 查哪些风险订单 | 随机；按挂牌与交易量打分（A）；再加入交易历史、去掉时延（B）；纯风险、80% 风险加 20% 随机、全随机。按同一批订单和核验名额比较命中与覆盖。 | [风险评分 A/B](results/v6/t4/RESULTS.md) · [混合抽审](results/v7/audit_replay.csv) |
-| T4 查哪些卖家 | 正式风险排名比较逻辑回归、梯度提升树和“低报价加计费异常”规则。自然市场另比随机、最近错答、按题型与证据量累计错答；有身份线索的市场再比随机、只看错答、身份提示加错答。48 场压力市场比较只查有证据的店、随机补查一家、补查两家、查满十家。 | [T4 正式评分](scripts/run_t4_eval.py) · [82 店逐场结果](results/seller_contracts82/premium_screen_trials.csv) · [自然与压力市场](README_v10.md) |
-| 长题服务是否降档，有限名额先查谁 | 随机查；优先查交付文本触发报警的订单；报警优先加随机名额。买家先选送验对象，评测端再核对实际输出档位。 | [94 店档位抽查](results/expanded_suite/h117/out/tiers/market94_summary.csv) |
+- **正确性回执送验哪单、给谁用？**<br>
+  40 店每十笔验两单的面板比较随机、错答风险、同店同题型证据最少、原决策价值优先、按总体质量档与报价估计决策价值。回执另比只用于结算、付款买家私用、公开质量档。94 店标准预算的七组回执规则每满十笔成交最多验一单。<br>
+  [验证谁](studies/quality_settlement/base_market/verify_who/RESULTS.md) · [回执用途](studies/quality_settlement/base_market/receipt_access/summary.csv)
+
+- **T4 查哪些风险订单？**<br>
+  随机；按挂牌与交易量打分（A）；再加入交易历史、去掉时延（B）；纯风险、80% 风险加 20% 随机、全随机。按同一批订单和核验名额比较命中与覆盖。<br>
+  [风险评分 A/B](results/v6/t4/RESULTS.md) · [混合抽审](results/v7/audit_replay.csv)
+
+- **T4 查哪些卖家？**<br>
+  正式风险排名比较逻辑回归、梯度提升树和“低报价加计费异常”规则。自然市场另比随机、最近错答、按题型与证据量累计错答；有身份线索的市场再比随机、只看错答、身份提示加错答。48 场压力市场比较只查有证据的店、随机补查一家、补查两家、查满十家。<br>
+  [T4 正式评分](scripts/run_t4_eval.py) · [82 店逐场结果](results/seller_contracts82/premium_screen_trials.csv) · [自然与压力市场](README_v10.md)
+
+- **长题服务是否降档，有限名额先查谁？**<br>
+  随机查；优先查交付文本触发报警的订单；报警优先加随机名额。买家先选送验对象，评测端再核对实际输出档位。<br>
+  [94 店档位抽查](results/expanded_suite/h117/out/tiers/market94_summary.csv)
 
 **两类回执用途不同。** 正确性回执说明答案是否答对，可用于声誉更新或按期奖金结算。履约审计回执提示模型身份、输出长度是否异常。未收到回执、收到但未发现异常、收到异常警告单独记录。没有异常提示不能保证履约。
 
