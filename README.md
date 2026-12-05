@@ -41,8 +41,6 @@ python -m pip install -r requirements.txt
 python studies/tier_choice/buyer_board/board.py
 ```
 
-这条命令运行[下游任务 1 · 固定预算下的买方采购](#1-固定预算下的买方采购)。每场 48 道数学长题，每题最多买一单。七国 94 店中，3B 和 7B 各有 24 家店参与。五种策略在 20 组市场、两档预算和两种反馈条件下分别计分。
-
 - **查看结果**　[开发榜](#单次采购开发榜)按每百个原始任务中答对且足档的份数排名。运行后可查看[汇总成绩](studies/tier_choice/buyer_board/summary.csv)、[逐场成绩](studies/tier_choice/buyer_board/markets.csv)和[逐任务记录](studies/tier_choice/buyer_board/orders.csv)。
 - **测试自己的策略**　按[接口示例](studies/tier_choice/buyer_board/README.md)在 `board.py` 同目录创建 `mybuyer.py`。实现 `select(view)`，返回一个可见报价或 `None`。在仓库根目录运行 `python studies/tier_choice/buyer_board/board.py --policy mybuyer:select`。结果另存为 `custom_*.csv`。
 - **了解其他任务**　买家推荐和失信卖家检测计划后续接入，见[下游任务](#下游任务)。
