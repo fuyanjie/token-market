@@ -8,6 +8,7 @@ def run(seed):
     old, pool, backends, settings = prepare_panel()
     new = panel.materialize(panel.load_config(str(ROOT/'configs/seller_contracts/market94.yaml')))
     new['model_type_history'] = old['model_type_history']
+    new['market'].pop('short_tier_cache', None)
     targets = {s['id'] for s in new['sellers'] if s.get('contract_type')=='tier'}
     assert len(targets)==9 and len(new['sellers'])==94
     summary, ledger = [], []

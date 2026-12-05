@@ -93,6 +93,13 @@ def run_single(cfg: Dict, mechanism: str, policy: str, seed: int, backends: Dict
                backend_override: Optional[str] = None, t5_policy=None,
                run_id_override: Optional[str] = None, t5_observer=None, disclosure_policy=None) -> Dict:
     run_cfg, mcfg = cfg["run"], cfg["market"]
+    tier_backend = None
+    if mcfg.get("short_tier_cache"):
+        from pathlib import Path
+        from .backends import CachedLocalBackend
+        from .cache import OutputCache
+        path = Path(__file__).resolve().parents[1] / mcfg["short_tier_cache"]
+        tier_backend = CachedLocalBackend(OutputCache(str(path)), 128)
     type_history = cfg.get("model_type_history", {})
 
     def disclosed_accuracy(seller, task):
@@ -342,7 +349,10 @@ def run_single(cfg: Dict, mechanism: str, policy: str, seed: int, backends: Dict
                 from .backends import task_max_new_tokens
                 limits = cfg["backends"]["local_hf"]
                 cap = task_max_new_tokens(task, limits["max_new_tokens"], limits["long_max_new_tokens"])
-                res = be.truncate(res, task, cap // 2, rng_theft)
+                if tier_backend is not None and cap == 256:
+                    res = tier_backend.solve(task, served, models[served], s.reasoning_effort, rng_backend)
+                else:
+                    res = be.truncate(res, task, cap // 2, rng_theft)
             if theft:   # v4 token theft: stop early, bill the claimed (or inflated) long generation
                 res = be.truncate(res, task, theft_tmax, rng_theft)
             actual_tok = int(res.reasoning_tokens)
