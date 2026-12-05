@@ -107,7 +107,7 @@ def main():
     args = parser.parse_args()
     folder = ROOT/"configs/seller_contracts"
     original = load_config(str(folder/"market82.yaml"))
-    expanded = load_config(str(folder/"market94.yaml"))
+    expanded = load_config(str(folder/"market94_legacy.yaml"))
     roster = materialize(expanded)
     assert roster["sellers"][:82] == materialize(original)["sellers"]
     assert len(set(s["id"] for s in roster["sellers"])) == len(roster["sellers"]) == 94

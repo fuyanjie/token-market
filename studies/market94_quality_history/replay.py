@@ -28,7 +28,7 @@ def write_csv(path, records):
 
 def disclose(directory):
     tasks = {t.task_id: t for t in questions()}
-    cfg = panel.load_config(str(ROOT / "configs/seller_contracts/market94.yaml"))
+    cfg = panel.load_config(str(ROOT / "configs/seller_contracts/market94_legacy.yaml"))
     test_questions = {t.question for t in build_synthetic_pool(cfg)}
     rows = []
     for short in MODELS:
@@ -54,7 +54,7 @@ def disclose(directory):
 
 def seed_run(job):
     seed, out, evidence, version = job
-    full = panel.materialize(panel.load_config(str(ROOT / "configs/seller_contracts/market94.yaml")))
+    full = panel.materialize(panel.load_config(str(ROOT / "configs/seller_contracts/market94_legacy.yaml")))
     pool, cache, _, _ = panel.prepare(full, cache_path=str(ROOT / full["run"]["cache_file"]),log=lambda *_:None)
     backends = panel.build_backends(full, {"mock", "local_hf"}, cache)
     settings = panel.load_config(str(ROOT / "configs/buyer/purpose.yaml"))["buyer_purpose"]

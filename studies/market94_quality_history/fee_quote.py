@@ -19,7 +19,7 @@ def read_risk(path):
 
 
 def prepare_panel():
-    cfg = panel.materialize(panel.load_config(str(ROOT/"configs/seller_contracts/market94.yaml")))
+    cfg = panel.materialize(panel.load_config(str(ROOT/"configs/seller_contracts/market94_legacy.yaml")))
     history = {}
     with (HERE/"history/public_counts.csv").open() as f:
         for r in csv.DictReader(f):
