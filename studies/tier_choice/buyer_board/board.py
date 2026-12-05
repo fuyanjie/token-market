@@ -1,0 +1,146 @@
+"""Local single-purchase benchmark. Run with --policy module:function for a custom buyer."""
+import argparse, csv, importlib, itertools, random, sys
+from collections import Counter, defaultdict
+from pathlib import Path
+from typing import NamedTuple
+
+D = Path(__file__).resolve().parent
+sys.path.insert(0, str(D.parents[2]))
+from scripts.run_tier_contracts import (ROOT, load_long_tasks, read_panel, materialize, load_config,
+    load_buyers, load_sellers, ComplianceEngine, CrossBorderGateway, candidate_sellers, write_csv)
+
+class Offer(NamedTuple):
+    shop: str
+    country: str
+    model: str
+    cap: int
+    price: float
+    prior: float
+    pooled: float
+
+class Receipt(NamedTuple):
+    order: int
+    due: int
+    shop: str
+    difficulty: int
+    cap: int
+    correct: int
+    breach: int
+
+class View(NamedTuple):
+    step: int
+    buyer: str
+    country: str
+    question: str
+    difficulty: int
+    balance: float
+    offers: tuple
+    receipts: tuple
+
+def choose(view, rule):
+    def rank(o):
+        if rule == 'price':
+            value = 1
+        elif rule == 'fixed':
+            value = o.pooled
+        else:
+            shop = [r for r in view.receipts if r.shop == o.shop]
+            similar = [r for r in shop if r.difficulty == view.difficulty and r.cap == o.cap]
+            value = (5*o.prior + sum(r.correct for r in similar))/(5+len(similar))
+            if rule in ('reputation','paced') and o.cap > 256:
+                exposed = [r for r in shop if r.cap > 256]
+                value *= 1-sum(r.breach for r in exposed)/(5+len(exposed))
+        if rule == 'paced':
+            return (-value, o.price, o.shop, o.cap)
+        return (-value/o.price, o.price, o.shop, o.cap)
+    if rule == 'paced' and view.offers:
+        remaining = 8 - view.step//6
+        ceiling = max(round(view.balance*400)//remaining,
+                      min(round(o.price*400) for o in view.offers))
+        return min((o for o in view.offers if round(o.price*400)<=ceiling),key=rank)
+    return min(view.offers,key=rank,default=None)
+
+def score(rows):
+    good = sum(r['filled'] and r['correct'] and not r['breach'] for r in rows)
+    return dict(requests=len(rows),filled=sum(r['filled'] for r in rows),
+        seven=sum(r['model']=='7B' for r in rows),spent=sum(r['units'] for r in rows)/400, breach=sum(r['breach'] for r in rows),
+        good=good, per100=100*good/len(rows))
+
+def main(custom=None):
+    rates={(int(r['difficulty']),r['model'],int(r['tier'])):int(r['success'])/int(r['total'])
+           for r in csv.DictReader(open(D.parent/'real_rates.csv'))}
+    base={(m,k):a*v for m,a in [('3B',1),('7B',2)] for k,v in [(256,2),(512,3),(1024,4)]}
+    def reference(efficient):
+        return sum(24*100*base[max(base,key=lambda o:(rates[(d,*o)]/(base[o] if efficient else 1),-base[o]))] for d in (4,5))
+    budgets={'tight':reference(True)*3//4,'wide':reference(False)}
+    print({k:v/400 for k,v in budgets.items()})
+    cfg=materialize(load_config(str(ROOT/'configs/seller_contracts/market94.yaml')))
+    buyers=load_buyers(cfg)
+    gate=CrossBorderGateway(ComplianceEngine.from_config(cfg),cfg)
+    tasks=load_long_tasks(str(ROOT/'data/long_tasks.jsonl'))
+    truth={(r['task'],r['model'],r['delivered']):int(r['correct']) for r in read_panel(tasks)}
+    assert len(truth)==288 and len(buyers)==6
+    rules=['price','fixed','quality','reputation','paced'] if not custom else ['custom']
+    ledger=[]; markets=[]; groups=defaultdict(list)
+    for seed,budget,feedback,rule in itertools.product(range(520,540),budgets,['timely','sparse'],rules):
+        if custom:
+            mod,func=custom.split(':')
+            buyer=getattr(importlib.reload(importlib.import_module(mod)),func)
+        shops=load_sellers(cfg); bills={}; bad=set(); model={}
+        rng=random.Random(f'tier-sellers-{seed}')
+        for m in ('3B','7B'):
+            pool=[s for s in shops if s.claimed_model==f'Qwen/Qwen2.5-{m}-Instruct']
+            assert len(pool)==24
+            bad.update(rng.sample([s.id for s in pool],6))
+            for s,f in zip(pool,random.Random(f'price-{seed}-{m}').sample(range(88,112),24)):
+                model[s.id]=m
+                for k in (256,512,1024):bills[s.id,k]=base[m,k]*f
+        active={s.id:s for s in shops if s.id in model}
+        wallet={b.id:budgets[budget]//6 for b in buyers}
+        checks=set(random.Random(f'audit-{seed}').sample(range(48),19))
+        pending=defaultdict(list);visible=[];rows=[]
+        context=dict(seed=seed,budget=budget,feedback=feedback,rule=rule)
+        for j,t in enumerate(tasks):
+            if j%10==0:
+                for s in shops:s.reset_round()
+            visible.extend(pending.pop(j,[]))
+            b=buyers[j%6];offers=[]
+            for s in candidate_sellers(b,list(active.values()),t,True,gate.would_allow).sellers:
+                m=model[s.id]
+                for k in (256,512,1024):
+                    units=bills[s.id,k]
+                    if units<=wallet[b.id]:
+                        offers.append(Offer(s.id,s.jurisdiction,m,k,units/400,rates[t.difficulty,m,k],
+                                            (rates[4,m,k]+rates[5,m,k])/2))
+            view=View(j,b.id,b.jurisdiction,t.question,t.difficulty,wallet[b.id]/400,tuple(offers),tuple(visible))
+            o=buyer(view) if custom else choose(view,rule)
+            row=dict(**context,step=j,item=t.task_id,buyer=b.id,visible=len(visible),filled=0,shop='',model='',cap=0,actual=0,units=0,correct=0,breach=0,due='')
+            if o is not None:
+                if o not in offers:raise ValueError('ineligible offer')
+                active[o.shop].used_this_round+=1
+                units=bills[o.shop,o.cap];wallet[b.id]-=units
+                actual=max(256,o.cap//2) if o.shop in bad else o.cap
+                correct=truth[t.task_id,o.model,actual];breach=int(actual!=o.cap)
+                row.update(filled=1,shop=o.shop,model=o.model,cap=o.cap,actual=actual,units=units,correct=correct,breach=breach)
+                slow=feedback=='sparse' and o.country!=b.jurisdiction
+                if j in checks and (not slow or random.Random(f'audit-return-{seed}-{j}').random()<.2):
+                    due=j+(4 if slow else 1)
+                    row['due']=due
+                    pending[due].append(Receipt(j,due,o.shop,t.difficulty,o.cap,correct,breach))
+            rows.append(row)
+        assert min(wallet.values())>=0 and len(rows)==48
+        assert all(r['visible']==sum(x['due']!='' and x['due']<=r['step'] for x in rows) for r in rows)
+        ledger.extend(rows);markets.append(dict(**context,**score(rows)))
+        groups[budget,feedback,rule].extend(rows)
+    summary=[]
+    for (b,f,r),rows in groups.items():
+        metrics=score(rows)
+        summary.append(dict(budget=b,feedback=f,rule=r,**{k:round(v/(1 if k=='per100' else 20),4) for k,v in metrics.items()}))
+    summary.sort(key=lambda r:(r['budget'],r['feedback'],-r['good']))
+    for name,data in [('orders',ledger),('markets',markets),('summary',summary)]:
+        write_csv(D/(('custom_' if custom else '')+name+'.csv'),data)
+
+if __name__=='__main__':
+    parser=argparse.ArgumentParser()
+    parser.add_argument('--policy')
+    main(parser.parse_args().policy)

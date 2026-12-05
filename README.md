@@ -1,64 +1,18 @@
-## Benchmark release (Datasets & Benchmarks track)
+# Token Market Benchmark
 
-This repository is a **reproducible cross-border reasoning-token market simulator** used as a
-**benchmark generator** (not an order-book / CLOB). The research claim for the Datasets & Benchmarks
-paper is the **platform + evaluation protocol**; deterrence methods stay in a separate methods paper.
+## 📖 概述
 
-### Five platform layers ↔ code
+Token Market 是一个可复现的**纯虚拟跨境推理服务市场模拟器**（cross-border reasoning-token marketplace），用来生成交易记录，帮助研究者在相同条件下比较买方采购策略。平台采用挂牌报价和任务路由。研究重点是市场设计与评测协议。
 
-| Layer | Code |
-|---|---|
-| 1. Admission / compliance | `tokenmarket/gateway.py`, `compliance.py` |
-| 2. Routing / portfolio procurement (not an order book) | `matching.py`, `portfolio.py`, `buyers.py`, `baselines.py` |
-| 3. Escrow settlement (`locked→settled/slashed`; **default OFF**) | `sim.py`, `audit_v6.py` |
-| 4. Oversight audit (fixed `a`; optional delist / adaptive; **default OFF**) | `strategic.py`, `audit_v6.py` |
-| 5. Feedback & trails | `feedback.py`, `logging_schema.py` |
+**卖方模拟器。** 中国、新加坡和巴西既有买家也有卖家。德国、韩国、新西兰和加拿大只设卖家，用于测试交易准入、数据用途和故障转单时的处理地约束。七国共 94 家虚拟店，其中 82 家提供**真实运行的本地模型** Qwen2.5-Instruct（0.5B、1.5B、3B、7B），评测时复用模型预先生成的答案。其余 12 家使用模拟模型 MockLLM。同一型号可以由多家店以不同价格和合同出售。平台分别记录卖家承诺和实际交付的服务。
 
-### v1 publishable export (five JSONL files)
+**买方评测平台。** 买家在预算内选择店铺、型号和服务档位，也可以放弃采购。下单前能看到题面、可交易报价、合同条款、历史成绩和已送达的核验回执。标准答案、卖家实际使用的型号和档位只供平台事后评分。评测覆盖四类推理短题、数学长题、六科选择题和可执行代码。
 
-See field dictionary + samples: [`docs/DATA_SCHEMA.md`](docs/DATA_SCHEMA.md).
+**下游任务 1 · 固定预算下的买方采购。** 单次采购开发榜使用 48 道数学长题，由 24 家 3B 店和 24 家 7B 店提供服务。每家店分别为 256、512 和 1,024 token 的输出上限报价。每题最多买一单，在两档预算和两种反馈条件下比较五种采购策略。主分数是**每百个原始任务中，买家拿到正确且按约提供档位的答案数**。未成交、答错或私下降档均计零，成交、支出和违约单数另列。
 
-| File | Contents |
-|---|---|
-| `sellers.jsonl` | seller catalog |
-| `buyers.jsonl` | buyer demand / compliance profile |
-| `orders.jsonl` | order flow (from `logging_schema`) |
-| `audits.jsonl` | audit events joined by `order_id` |
-| `episodes.jsonl` | protocol + **primary board** metrics |
+**未来更新。** 下游任务 2 为卖家推荐，下游任务 3 为失信卖家检测。
 
-**Primary board** (from `episodes.jsonl`): `active_attack_rate` + `fraud_share`.  
-**Secondary**: `J`, learned q. **Immediate-feedback J is NOT the primary ranking.**  
-No `ledger.jsonl` / `events.jsonl` on disk (derive via `orders ⋈ audits`). Internal caches are not part of the release.
-
-### One-click commands
-
-```bash
-# five-layer JSONL + knobs yaml (mock backend, no GPU)
-/workspace/tmvenv/bin/python scripts/export_benchmark_layers.py \
-  --out exports/latest --seed 0 --n-tasks 48 --learning
-
-# knobs only (a, π, L, reputation_rounds, ...)
-/workspace/tmvenv/bin/python scripts/export_config.py
-
-# standard tasks T1–T3 (fixed seeds)
-/workspace/tmvenv/bin/python scripts/run_benchmark_tasks.py --smoke          # fast
-/workspace/tmvenv/bin/python scripts/run_benchmark_tasks.py --tasks T1 T2 T3
-
-# leaderboard: three tables (attack, fraud, J-secondary)
-/workspace/tmvenv/bin/python scripts/run_leaderboard.py --smoke
-```
-
-Config: `configs/benchmark/default.yaml` (seeds `[0,1,2]`; v6 switches remain off).
-
----
-
-# Token Market v11 · 推理服务市场模拟与买方采购评测
-
-一个**纯虚拟**的跨境推理 token 交易平台（cross-border reasoning-token marketplace）研究沙盒。
-CN / SG / BR 三个司法辖区（jurisdiction）的买方（buyers）向卖方（sellers）购买"推理 token"来解答有标准答案的推理题。
-v2 的两个卖方是**真实运行的本地小模型**（Qwen2.5-1.5B / 0.5B-Instruct，CPU），一个卖方是模拟模型（MockLLM）。
-
-**v11 扩展市场。** 买家仍来自中国（CN）、新加坡（SG）和巴西（BR）。七国配置在这三地的卖家之外，增加德国、韩国、新西兰和加拿大的店铺，共 94 家虚拟店。平台复用本地 Qwen2.5-Instruct 系列 0.5B、1.5B、3B 和 7B 的真实输出，比较六科选择题、数学长题和可执行代码的采购结果。94 家店中，82 家可在混合采购中提供真实同题输出，另 12 家使用 MockLLM。
+平台可导出卖家、买家、订单、审计和场次汇总五类记录，详见[字段说明与示例](docs/DATA_SCHEMA.md)。
 
 > ⚠️ **免责声明（Disclaimer）**：合规规则仅为**简化模拟（simplified simulation）**，条款编号只作标签使用，
 > **不构成法律意见（NOT legal advice）**。价格、预算、通道费均为合成数据（synthetic）。默认不调用任何真实 API，不需要任何 API key。
@@ -67,16 +21,53 @@ v2 的两个卖方是**真实运行的本地小模型**（Qwen2.5-1.5B / 0.5B-In
 
 **卖方**决定卖什么、收多少钱、怎样交付。**买方**在预算和准入限制下选店，决定要不要购买保护或核验。平台分别记录答案是否正确、服务是否履约、证明是否按时返回。
 
-[上一版 V11 完整说明](README_v11.md) · [三批采购对照复现步骤](studies/market94_quality_history/REPLAY.md)
+[更新记录](#-更新记录) · [安装](#-安装) · [快速开始](#-快速开始) · [卖方模拟器](#-卖方模拟器) · [买方评测平台](#-买方评测平台) · [下游任务](#下游任务) · [开发榜成绩](#单次采购开发榜) · [接入自己的策略](studies/tier_choice/buyer_board/README.md)
 
-## 卖方模拟器
+## 📦 安装
+
+在仓库根目录创建虚拟环境并安装依赖。以下命令适用于 macOS 和 Linux，使用仓库依赖说明中的 Python 3.13。
+
+```bash
+python3.13 -m venv .venv
+source .venv/bin/activate
+python -m pip install -r requirements.txt
+```
+
+## 🚀 快速开始
+
+从仓库根目录运行。使用缓存中的真实模型输出，无需下载模型或调用 API。
+
+```bash
+python studies/tier_choice/buyer_board/board.py
+```
+
+这条命令运行[下游任务 1 · 固定预算下的买方采购](#1-固定预算下的买方采购)。每场 48 道数学长题，每题最多买一单。七国 94 店中，3B 和 7B 各有 24 家店参与。五种策略在 20 组市场、两档预算和两种反馈条件下分别计分。
+
+- **查看结果**　[开发榜](#单次采购开发榜)按每百个原始任务中答对且足档的份数排名。运行后可查看[汇总成绩](studies/tier_choice/buyer_board/summary.csv)、[逐场成绩](studies/tier_choice/buyer_board/markets.csv)和[逐任务记录](studies/tier_choice/buyer_board/orders.csv)。
+- **测试自己的策略**　按[接口示例](studies/tier_choice/buyer_board/README.md)在 `board.py` 同目录创建 `mybuyer.py`。实现 `select(view)`，返回一个可见报价或 `None`。在仓库根目录运行 `python studies/tier_choice/buyer_board/board.py --policy mybuyer:select`。结果另存为 `custom_*.csv`。
+- **了解其他任务**　卖家推荐和失信卖家检测计划后续接入，见[下游任务](#下游任务)。
+
+## 📅 更新记录
+
+| 日期 | 主要更新 |
+|---|---|
+| 2026-12-05 | 保留 94 店配比。长题由 3B、7B 各 24 店分三档报价，同档各店价格可不同。每型号分别设 0、1、3、6 家可降档店，比较固定降档、自主履约与声誉恢复。新增五种策略的单次采购开发榜。 |
+| 2026-12-05 | 扩至七国 94 店，新增 Qwen2.5-3B-Instruct 和 Qwen2.5-7B-Instruct 两种规格。评测覆盖六科选择题、可执行代码和同模型服务档位。新增独立题型历史、提前报价、难题选店和审计回执共享。 |
+| 2026-12-04 | 按期证明保障、卖家模型身份核查和自主报价。扩至 46 店，加入六条跨境验证线路。 |
+| 2026-12-03 | 双模型长题与质量结算，随后加入送验选择、回执共享和报价对照。 |
+| 2026-12-01 | 比较卖家自选、平台合并和预先指定的历史披露窗口。 |
+| 2026-11-30 | 题型质量分档、风险优先与随机相结合的抽查、供给冲击和质量指标分母核对。 |
+| 2026-11-29 | 买家反馈、质量披露、失信卖家检测与卖家推荐评测。 |
+| 2026 年 11 月 22 日之前 | 基础市场、本地模型、采购与审计策略、延迟和稀疏反馈。 |
+
+## 🏪 卖方模拟器
 
 ### **1. 店铺设计与国家分工**
 
 | 市场 | 店铺怎样组成 | 可以检验什么 |
 |---|---|---|
-| 40 店基础市场 | 中国、新加坡、巴西共 40 店，31 家诚实店，以及换模、截短多计费、按难度降级各 3 家 | 供给、报价与反馈变化时，买家能买到多少合格答案 |
-| 94 店七国市场（v11） | 新增 4 个卖方国家（德国、韩国、新西兰、加拿大）和 2 个模型规格（Qwen2.5-3B-Instruct、Qwen2.5-7B-Instruct），店铺从 40 家增至 94 家。 | 比较卖家能否被选中，以及下单后实际用途、执行地点和备用地点是否符合约定 |
+| 40 店基础市场 | 中国、新加坡、巴西共 40 店，提供 Qwen2.5-0.5B-Instruct、Qwen2.5-1.5B-Instruct 两种本地模型及模拟模型 MockLLM。诚实店 31 家，换模、截短多计费、按难度降级各 3 家。 | 供给、报价与反馈变化时，买家能买到多少合格答案 |
+| 94 店七国市场 | 新增 4 个卖方国家（德国、韩国、新西兰、加拿大）和 2 个模型规格（Qwen2.5-3B-Instruct、Qwen2.5-7B-Instruct），店铺从 40 家增至 94 家。 | 比较卖家能否被选中，以及下单后实际用途、执行地点和备用地点是否符合约定 |
 
 **为什么增加这四个卖方国家？** 四国都提供 3B 和 7B 服务。买家可以在模型规格相同的条件下，比较哪些店有资格接单、哪些合同值得加钱，以及故障转单后卖家是否仍按约交付。
 
@@ -187,15 +178,41 @@ v2 的两个卖方是**真实运行的本地小模型**（Qwen2.5-1.5B / 0.5B-In
 
 另在 94 店长题抽查中，每场 96 单只有 19 个核验名额。随机、文本报警优先、报警加随机三种规则分别预计抽到 **4.77、8.39、7.07** 单实际降档。这里的命中指被抽中的订单确实降档，报警本身只用于分配核验名额。[三档交付汇总](results/expanded_suite/h117/out/tiers/delivery.csv) · [94 店核验结果](results/expanded_suite/h117/out/tiers/market94_summary.csv)
 
-## 买方评测平台
+### 店铺竞争与履约声誉
 
-### **1. 买家策略与购买目标**
+同一型号、同一档位的店也可以报不同价格。平台把**买家订购的档位**和**卖家实际提供的档位**分别记录。买家下单时看不到实际档位。卖家按高档收费却降低输出上限，即使答案正确，也算违约。
 
-买方在四个时点做决定：接不接这笔订单、向谁买、买什么合同、交付以后花核验费查什么。下单只使用报价、剩余预算、任务特征和已经到达的证据。真实换模名单、当单正误以及未购买模型的同题答案留给评测端计分。
+七国 94 店配置和短题基线保留。长题由其中 24 家 3B 店和 24 家 7B 店竞争。每家店按基础价的 88%–111% 报价，场内固定。同型号、同档位复用同一份真实模型输出，店铺之间的差异来自报价、准入、容量和履约行为。
 
-#### 94 店短题主对照：11 条规则，15 组结果
+| 挂牌型号 | 256 token | 512 token | 1,024 token |
+|---|---:|---:|---:|
+| Qwen2.5-3B-Instruct | 0.50 | 0.75 | 1.00 |
+| Qwen2.5-7B-Instruct | 1.00 | 1.50 | 2.00 |
 
-四种购买目的各跑紧、宽两档预算（0.5 倍、2 倍），另有七条回执规则在标准预算运行（1 倍），共 **4 × 2 + 7 = 15 组**。每组都是同一批 9,600 个请求。采购实付含采购时的审计支出，单独购买正确性回执的验证费另列。购买目的组使用稀疏反馈，该组没有付费回执统计，以“—”表示。
+表内为每单基础价，单位为模拟积分。降档店按约定价格收费，实际降低一档，256 档不再降低。
+
+**卖家少违约了，还是买家换店了？** 独立的经营实验每题买两单，每场 96 单、预算 144 积分。每型号分别设置 0、1、3、6 家可降档店，记录接单前的决定、成交和利润。利润按实收减去实际档位基础价的 60% 计算。
+
+- **固定行为。** 每型号 6 家降档店时，加入履约声誉后，买家每场违约从 26.95 降到 17.55 单，每百采购请求合格交付从 51.46 增至 57.66 份。
+- **自主调整。** 同一批店连续经营 20 场，依据最近 6 轮利润决定是否降档。最后 5 场，加入声誉后每场少违约 7.55 单。按同店同轮拆分，净减少全部来自订单流向变化。
+- **声誉恢复。** 在 240 次先警告、后出具足档证明的压力回放中，旧警告权重减半让目标店赢回 22 单，其中 11 单再次降档。进一步优先抽查恢复首单，全市场合格交付从 13,880 降至 13,867 份，净损失集中在一次回放。
+
+[复现步骤](studies/tier_choice/README.md) · [固定行为](studies/tier_choice/competition/summary.csv) · [连续经营](studies/tier_choice/continuous/summary.csv) · [行为与订单拆分](studies/tier_choice/continuous/parts.csv) · [声誉恢复](studies/tier_choice/decay_summary.csv) · [首单抽查](studies/tier_choice/first_audit_summary.csv)
+
+## 🛒 买方评测平台
+
+**买家事先不知道答案对错。给定一批任务和一笔预算，怎样才能买到更多正确且按约交付的答案？**
+
+平台按交易顺序评测三个决定：**买不买 → 向谁买、买哪档 → 验哪单、谁付费、谁能看结果**。已送达的回执可以影响下一次采购。
+
+| 信息范围 | 包含什么 |
+|---|---|
+| 买家下单前可见 | 当前题面与要求、剩余预算、可交易报价、公开历史，以及按共享规则已送达的回执 |
+| 平台事后评分使用 | 标准答案、实际执行的型号与档位、是否违约。买家看不到未购买服务的答案和未送达的回执。 |
+
+### **1. 购买目标 · 这单买不买？**
+
+94 店短题实验设置四种购买目标。买家面对同一批订单，可以优先考虑完成任务、避免严重错答或按时验收。
 
 | 规则（运行名） | 买家实际做什么 |
 |---|---|
@@ -203,41 +220,31 @@ v2 的两个卖方是**真实运行的本地小模型**（Qwen2.5-1.5B / 0.5B-In
 | 允许放弃（`optional`） | 使用相同估值。如果最佳报价的预计净收益低于或等于放弃订单的收益，就不下单。 |
 | 优先避免严重错答（`loss`） | 对满足高风险条件的任务计入额外错答损失；必要时愿意加价，也可以放弃。 |
 | 优先按时验收（`acceptance`） | 综合这家店以往能否按要求及时交付、预计正确率和报价，决定购买或放弃。 |
-| 不额外送验（`none`） | 按现有信息采购，不花费购买正确性回执。 |
-| 随机送验（`random`） | 每满十笔成交，从中随机查一单。 |
-| 错答风险优先（`risk`） | 综合预计答错概率与回执返回概率，优先验证更可能查出错答的订单。 |
-| 决策价值优先（`value`） | 估计回执返回后，今后换店能带来多少收益，并计入回执能否及时返回。 |
-| 个人自付、回执私用（`private`） | 买家用自己的核验额度，在预计收益超过验证费时购买；只有本人积累这条质量记录。 |
-| 个人自付、回执共享（`shared`） | 仍由原买家承担验证费，已返回的质量记录供所有买家选店。 |
-| 共同基金、回执共享（`fund`） | 从共用额度出资，以多个买家可能获得的决策收益决定送验，结果共享。 |
 
-| 预算倍数 | 规则 | 成交 | 答对 | 合格 | 采购实付 | 送验 | 核验费 | 错答回执 | 按期正确证明 |
-|---:|---|---:|---:|---:|---:|---:|---:|---:|---:|
-| 0.5 | 可负担就买 | 9,158 | 6,111 | 5,815 | 100.20 | — | — | — | — |
-| 0.5 | 允许放弃 | 9,158 | 6,111 | 5,815 | 100.20 | — | — | — | — |
-| 0.5 | 避免严重错答 | 8,759 | 6,542 | 5,751 | 144.65 | — | — | — | — |
-| 0.5 | 按时验收 | 9,393 | 5,851 | 5,851 | 67.67 | — | — | — | — |
-| 2.0 | 可负担就买 | 9,600 | 6,406 | 6,103 | 106.41 | — | — | — | — |
-| 2.0 | 允许放弃 | 9,600 | 6,406 | 6,103 | 106.41 | — | — | — | — |
-| 2.0 | 避免严重错答 | 9,600 | 7,129 | 6,310 | 157.39 | — | — | — | — |
-| 2.0 | 按时验收 | 9,600 | 5,967 | 5,967 | 69.29 | — | — | — | — |
-| 1.0 | 不额外送验 | 9,600 | 6,958 | 6,400 | 135.89 | 0 | 0.0000 | 0 | 0 |
-| 1.0 | 随机送验 | 9,600 | 6,610 | 6,077 | 118.57 | 960 | 0.7344 | 190 | 317 |
-| 1.0 | 错答风险优先 | 9,600 | 6,783 | 6,234 | 127.75 | 960 | 0.7344 | 449 | 373 |
-| 1.0 | 决策价值优先 | 9,600 | 6,538 | 6,133 | 110.68 | 960 | 0.7344 | 242 | 567 |
-| 1.0 | 个人自付私用 | 9,600 | 6,602 | 6,202 | 112.42 | 887 | 0.6786 | 209 | 456 |
-| 1.0 | 个人自付共享 | 9,600 | 6,451 | 6,149 | 106.32 | 879 | 0.6724 | 239 | 511 |
-| 1.0 | 共同基金共享 | 9,600 | 6,232 | 5,915 | 95.57 | 936 | 0.7160 | 264 | 614 |
+### **2. 采购策略 · 向谁买，买哪一档？**
 
-“可负担就买”和“允许放弃”在这两档预算下成交与结果一致。错答风险优先和决策价值优先都送验 960 单，前者查出错答最多（449 份），后者拿到的按期正确证明最多（567 份）。15 组对四个新增地区的成交均为 0。[购买目的实现](tokenmarket/purpose.py) · [核验与出资实现](scripts/run_buyer_receipts.py) · [94 店运行入口](scripts/run_market82_buyer_strategies.py) · [15 组原始结果](results/expanded_suite/buyers94_extended.csv)
+平台先筛去不符合准入要求、容量已满或超出余额的报价。买家再比较可选服务。**型号**决定由哪个模型作答，**档位**决定最多生成多少 token，**店铺**决定报价和履约记录。
 
-### **2. 采购策略与质量披露**
+单次采购开发榜比较五条策略，每题最多成交一次。
 
-#### 选店与组合采购：基础路由及 T5
+| 策略 | 怎样选报价 |
+|---|---|
+| 最低总价 | 选买得起的最低价。 |
+| 固定店铺 | 按总体历史成绩和价格预排店铺与档位，首选不可买时顺延。 |
+| 历史质量 | 用同题源、同档位的历史和已送达回执估计正确率，再除以价格。 |
+| 质量＋履约声誉 | 在上一条评分上乘以店铺预计履约率。 |
+| 余额规划 | 用余额除以剩余任务数设定本单限价，限价内选预计合格率最高的报价。 |
+
+[查看单次采购开发榜](#单次采购开发榜) · [接入自己的选店策略](studies/tier_choice/buyer_board/README.md)
+
+其他实验还允许多店投票、逐次加购、购买合同保护，或让不同科目共用一笔预算。各组有独立的采购规则。
+
+<details>
+<summary>基础路由、组合采购与卖家推荐方法</summary>
 
 | 策略 | 买家怎么做 | 代码名或适用面板 |
 |---|---|---|
-| 最便宜、挂牌最强、随机选一家 | 在候选店里选预计费用最低、预计质量最高，或等概率随机选。另有去掉合规硬筛的最低价基线。 | `single_cheapest_compliant`、`single_best_compliant`、`compliance_unaware_cheapest`；T5 的 `cheapest_eligible`、`strongest_eligible`、`random_eligible` |
+| 最便宜、挂牌最强、随机选一家 | 在候选店里选预计费用最低、预计质量最高，或等概率随机选。另有去掉合规硬筛的最低价基线。 | `single_cheapest_compliant`、`single_best_compliant`、`compliance_unaware_cheapest`；推荐评测的 `cheapest_eligible`、`strongest_eligible`、`random_eligible` |
 | 置信度级联 | 从便宜店开始，答案缺失或置信度不足时，换一家预计质量至少相当的店继续买，直至达标或用完名额、预算。 | `cascade_compliant` |
 | 多店投票 | 向质量排名靠前的最多 K 家店采购，再对答案投票。 | `vote_k_compliant` |
 | 带审计的级联 | 把审计证据用于调整选店时的信任估计。可比较固定抽审率 5%、10%、20%，随机改变抽审强度，以及按卖家风险调整抽审率；另有去掉合规硬筛的对照。 | `audited_compliance_cascade`、`audited_cascade_unfiltered`；D3 为固定 10% 抽审基线的历史别名 |
@@ -245,9 +252,12 @@ v2 的两个卖方是**真实运行的本地小模型**（Qwen2.5-1.5B / 0.5B-In
 | StageRoute | 根据任务、卖家质量估计与成本做路由。协议版同时考虑分阶段部署与逐请求分配。 | 简化版 `stageroute`、`stageroute_compliant`；协议版 `stageroute_v1`、`stageroute_v1_compliant` |
 | 两阶段任务推荐 | 用历史交易训练逻辑回归或梯度提升树，先估计各店交付成功的概率，再从达到阈值的候选中按预计账单选店。 | `t5_logreg`、`t5_gbdt`，经 `t5_recommender_compliant` 接入 |
 
-**T5 正式对照共七种**：两阶段逻辑回归、两阶段梯度提升树、最低预计费用、挂牌最强、随机、PILOT、StageRoute。收集训练日志另用“80% 选最强、20% 随机探索”。PILOT 和 StageRoute 是适配到本市场的已有方法。注册表中的 `cheapest_fixed`、`strongest_fixed` 对应两个固定路由；`pilot`、`stageroute` 在方法注册表指合规协议版，`pilot_v01`、`stageroute_v01` 指合规简化版。[路由入口](tokenmarket/portfolio.py) · [方法名与别名](tokenmarket/registry.py) · [T5 七种方法](scripts/run_t5_eval.py) · [训练行为与选店实现](tokenmarket/t5_models.py)
+**卖家推荐正式对照共七种**：两阶段逻辑回归、两阶段梯度提升树、最低预计费用、挂牌最强、随机、PILOT、StageRoute。收集训练日志另用“80% 选最强、20% 随机探索”。PILOT 和 StageRoute 是适配到本市场的已有方法。注册表中的 `cheapest_fixed`、`strongest_fixed` 对应两个固定路由；`pilot`、`stageroute` 在方法注册表指合规协议版，`pilot_v01`、`stageroute_v01` 指合规简化版。[路由入口](tokenmarket/portfolio.py) · [方法名与别名](tokenmarket/registry.py) · [推荐评测的七种方法](scripts/run_t5_eval.py) · [训练行为与选店实现](tokenmarket/t5_models.py)
 
-#### 质量、合同及交付后的核查：各专门面板的买方选择
+</details>
+
+<details>
+<summary>质量披露、加价换店、型号升级与合同保护</summary>
 
 - **依据什么质量信息选店？**<br>
   只看挂牌、看历史正确率、看正确率和样本数、看总体质量档、看当前题型质量档。历史窗口另比卖家公布最好一段、平台合并全部三段、预先指定第一段。<br>
@@ -269,10 +279,6 @@ v2 的两个卖方是**真实运行的本地小模型**（Qwen2.5-1.5B / 0.5B-In
   普通采购或预订按期证明保障；按挂牌选店或避开已披露的额外输入费；只看承诺地区或用已到的处理地回执排除违约店。七国面板在可负担报价间固定抽签，分别比较普通采购、只按需买用途保护、只查备用地点授权、两者都做。<br>
   [保障报价](README_v10.md) · [收费与地点回执](tokenmarket/contracts.py) · [七国合同](results/expanded_suite/countries.csv)
 
-- **怎样支付质量服务？**<br>
-  历史结算面板比较按 token 用量付费、另付固定费、回执按期验对才付奖金。国家专项另比较全部买普通条款、逐单按需购买、全部买严格条款；故障重试比较按国家或细到省级授权。<br>
-  [结算协议](studies/quality_settlement/base_market/RESULTS.md) · [国家专项](studies/country_contracts/RESULTS.md)
-
 #### 从挂牌到按题型选店
 
 先筛准入、容量和预算，再比较预计正确收益与总价。型号历史给出同题型的核验数和答对数。提前报价把额外输入费纳入预计账单。成交后，正确性回执更新店铺的题型能力，身份与长度异常用于估计全店履约风险。提前披露收费也会改变是否属于未告知收费，合格增量不能全算作答题进步。
@@ -281,7 +287,10 @@ v2 的两个卖方是**真实运行的本地小模型**（Qwen2.5-1.5B / 0.5B-In
 
 [独立历史](studies/market94_quality_history/history/public_counts.csv) · [排序范围](studies/market94_quality_history/results/arithmetic_order/comparison.csv)
 
-#### 联合评测：不同科目和服务档位共用一个钱包
+</details>
+
+<details>
+<summary>多科目共用预算的采购结果</summary>
 
 在 94 店名册中，82 家可提供真实同题输出，另 12 家使用模拟后端。每场六位买家各有 88 积分，每位买家的六科选择题、代码和长题共用自己的钱包。每场 168 笔选择题、16 笔代码和 96 笔长题，20 场共 **5,600 个请求/组**。12 组对照沿用配对订单和相同授权。下表均启用用途保护和备用地点授权。
 
@@ -294,25 +303,80 @@ v2 的两个卖方是**真实运行的本地小模型**（Qwen2.5-1.5B / 0.5B-In
 
 足档时，分科选商每场多拿 13–22 份，20 场合计多 **343 份**，其中阅读多 164 份、物理多 144 份。两组预算上限同为 10,560，分科组多花 **2,069.28**。因此每百积分的合格交付从 **27.39 降到 25.11**。同一分科策略下，部分店从 1,024 降到 512，实付相同、成交相同，答对或代码通过少了 **66** 份，最终合格却少了 **248** 份。后一个数字计入了答对但未按约提供服务档位的订单。[12 组完整结果](results/expanded_suite/mixed.csv) · [逐科目](results/expanded_suite/mixed_by_subject.csv) · [逐场](results/expanded_suite/mixed_by_seed.csv) · [联测协议与脚本入口](results/expanded_suite/REPORT.md)
 
-### **3. 检验付费与信息共享**
+</details>
+
+### **3. 核验与反馈 · 验哪单，谁付费，谁能看？**
+
+**正确性核验**回答“这道题答对了吗”，用于更新答题能力或结算质量奖金。**履约审计**回答“卖家按约提供服务了吗”，可检查型号、输出长度或约定档位。答案正确也可能违约。
+
+**94 店短题的七种正确性回执规则**
+
+| 规则（运行名） | 买家实际做什么 |
+|---|---|
+| 不额外送验（`none`） | 按现有信息采购，不花费购买正确性回执。 |
+| 随机送验（`random`） | 每满十笔成交，从中随机查一单。 |
+| 错答风险优先（`risk`） | 综合预计答错概率与回执返回概率，优先验证更可能查出错答的订单。 |
+| 决策价值优先（`value`） | 估计回执返回后，今后换店能带来多少收益，并计入回执能否及时返回。 |
+| 个人自付、回执私用（`private`） | 买家用自己的核验额度，在预计收益超过验证费时购买；只有本人积累这条质量记录。 |
+| 个人自付、回执共享（`shared`） | 仍由原买家承担验证费，已返回的质量记录供所有买家选店。 |
+| 共同基金、回执共享（`fund`） | 从共用额度出资，以多个买家可能获得的决策收益决定送验，结果共享。 |
+
+**履约审计的三种共享方式**单独比较。买家可以只看自己的记录、查看平台汇总的全部记录，或只接收其他买家的异常警告。尚无回执和查过未发现异常分开记录。
+
+<details>
+<summary>付费结算、风险订单与店铺核查</summary>
+
+- **怎样支付质量服务？**<br>
+  历史结算面板比较按 token 用量付费、另付固定费、回执按期验对才付奖金。国家专项另比较全部买普通条款、逐单按需购买、全部买严格条款；故障重试比较按国家或细到省级授权。<br>
+  [结算协议](studies/quality_settlement/base_market/RESULTS.md) · [国家专项](studies/country_contracts/RESULTS.md)
 
 - **正确性回执送验哪单、给谁用？**<br>
   40 店每十笔验两单的面板比较随机、错答风险、同店同题型证据最少、原决策价值优先、按总体质量档与报价估计决策价值。回执另比只用于结算、付款买家私用、公开质量档。94 店标准预算的七组回执规则每满十笔成交最多验一单。<br>
   [验证谁](studies/quality_settlement/base_market/verify_who/RESULTS.md) · [回执用途](studies/quality_settlement/base_market/receipt_access/summary.csv)
 
-- **T4 查哪些风险订单？**<br>
+- **平台查哪些风险订单？**<br>
   随机；按挂牌与交易量打分（A）；再加入交易历史、去掉时延（B）；纯风险、80% 风险加 20% 随机、全随机。按同一批订单和核验名额比较命中与覆盖。<br>
   [风险评分 A/B](results/v6/t4/RESULTS.md) · [混合抽审](results/v7/audit_replay.csv)
 
-- **T4 查哪些卖家？**<br>
+- **平台查哪些卖家？**<br>
   正式风险排名比较逻辑回归、梯度提升树和“低报价加计费异常”规则。自然市场另比随机、最近错答、按题型与证据量累计错答；有身份线索的市场再比随机、只看错答、身份提示加错答。48 场压力市场比较只查有证据的店、随机补查一家、补查两家、查满十家。<br>
-  [T4 正式评分](scripts/run_t4_eval.py) · [82 店逐场结果](results/seller_contracts82/premium_screen_trials.csv) · [自然与压力市场](README_v10.md)
+  [失信卖家检测评分](scripts/run_t4_eval.py) · [82 店逐场结果](results/seller_contracts82/premium_screen_trials.csv) · [自然与压力市场](README_v10.md)
 
 - **长题服务是否降档，有限名额先查谁？**<br>
   随机查；优先查交付文本触发报警的订单；报警优先加随机名额。买家先选送验对象，评测端再核对实际输出档位。<br>
   [94 店档位抽查](results/expanded_suite/h117/out/tiers/market94_summary.csv)
 
-**两类回执用途不同。** 正确性回执说明答案是否答对，可用于声誉更新或按期奖金结算。履约审计回执提示模型身份、输出长度是否异常。未收到回执、收到但未发现异常、收到异常警告单独记录。没有异常提示不能保证履约。
+</details>
+
+<details>
+<summary>94 店短题的 15 组购买与送验结果</summary>
+
+四种购买目的各跑紧、宽两档预算（0.5 倍、2 倍），另有七条回执规则在标准预算运行（1 倍），共 **4 × 2 + 7 = 15 组**。每组都是同一批 9,600 个请求。采购实付含采购时的审计支出，单独购买正确性回执的验证费另列。购买目的组使用稀疏反馈，该组没有付费回执统计，以“—”表示。
+
+| 预算倍数 | 规则 | 成交 | 答对 | 合格 | 采购实付 | 送验 | 核验费 | 错答回执 | 按期正确证明 |
+|---:|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| 0.5 | 可负担就买 | 9,158 | 6,111 | 5,815 | 100.20 | — | — | — | — |
+| 0.5 | 允许放弃 | 9,158 | 6,111 | 5,815 | 100.20 | — | — | — | — |
+| 0.5 | 避免严重错答 | 8,759 | 6,542 | 5,751 | 144.65 | — | — | — | — |
+| 0.5 | 按时验收 | 9,393 | 5,851 | 5,851 | 67.67 | — | — | — | — |
+| 2.0 | 可负担就买 | 9,600 | 6,406 | 6,103 | 106.41 | — | — | — | — |
+| 2.0 | 允许放弃 | 9,600 | 6,406 | 6,103 | 106.41 | — | — | — | — |
+| 2.0 | 避免严重错答 | 9,600 | 7,129 | 6,310 | 157.39 | — | — | — | — |
+| 2.0 | 按时验收 | 9,600 | 5,967 | 5,967 | 69.29 | — | — | — | — |
+| 1.0 | 不额外送验 | 9,600 | 6,958 | 6,400 | 135.89 | 0 | 0.0000 | 0 | 0 |
+| 1.0 | 随机送验 | 9,600 | 6,610 | 6,077 | 118.57 | 960 | 0.7344 | 190 | 317 |
+| 1.0 | 错答风险优先 | 9,600 | 6,783 | 6,234 | 127.75 | 960 | 0.7344 | 449 | 373 |
+| 1.0 | 决策价值优先 | 9,600 | 6,538 | 6,133 | 110.68 | 960 | 0.7344 | 242 | 567 |
+| 1.0 | 个人自付私用 | 9,600 | 6,602 | 6,202 | 112.42 | 887 | 0.6786 | 209 | 456 |
+| 1.0 | 个人自付共享 | 9,600 | 6,451 | 6,149 | 106.32 | 879 | 0.6724 | 239 | 511 |
+| 1.0 | 共同基金共享 | 9,600 | 6,232 | 5,915 | 95.57 | 936 | 0.7160 | 264 | 614 |
+
+“可负担就买”和“允许放弃”在这两档预算下成交与结果一致。错答风险优先和决策价值优先都送验 960 单，前者查出错答最多（449 份），后者拿到的按期正确证明最多（567 份）。15 组对四个新增地区的成交均为 0。[购买目的实现](tokenmarket/purpose.py) · [核验与出资实现](scripts/run_buyer_receipts.py) · [94 店运行入口](scripts/run_market82_buyer_strategies.py) · [15 组原始结果](results/expanded_suite/buyers94_extended.csv)
+
+</details>
+
+<details>
+<summary>94 店短题的三批履约审计共享结果</summary>
 
 **三批履约审计对照。** 每批 20 场各 480 单，场次分别为 63000–63019、64000–64019、65000–65019。固定报价、预算和错答风险优先送验，每满十笔成交验一单。难逻辑和难算术都开同证据排序。买家承担原有费用，平台转发提示不另收费。境内审计回执下一期送达，跨境以 20% 概率在四期后返回。只使用下单前已送达的信息，正确性记录始终私有。
 
@@ -339,6 +403,77 @@ v2 的两个卖方是**真实运行的本地小模型**（Qwen2.5-1.5B / 0.5B-In
 **默认保留私有评分。** 第三批全市场从全部共享改为仅共享异常，四道逻辑题（p059、p023、p071、p011）换店后丢掉私有版合格答案的订单从 55 降到 5，数列从 1,656 回升至 1,663 份。相对私有，数列仍少 16 份，全市场少 13 份。s28 攻击少 41 单，其他店合计多 46 单。单店风险下降并未带来全市场攻击下降。
 
 [三批完整指标](studies/market94_quality_history/results/warning_order/comparison.csv) · [第三批逐单对照](studies/market94_quality_history/results/warning_order/65000/pairs.csv) · [评分实现](scripts/run_buyer_receipts.py)
+
+</details>
+
+### **怎样读评测结果？**
+
+| 买家关心的问题 | 指标 |
+|---|---|
+| 多少任务买到了服务？ | 成交任务数 ÷ 全部原始任务数 |
+| 买到的服务有多可靠？ | 答对单数、违约单数分别除以成交单数 |
+| 同样的预算解决了多少任务？ | 每百个原始任务最终选中正确且履约答案的份数，同时列实际支出 |
+
+**单次采购榜**每场 48 道长题，平台提供 19 个免费核验位置。**短题策略对照**每组 9,600 次请求，额外购买正确性回执的费用单列。两组分别计分。多单采购还区分“至少买到一份合格答案”和“最终选中合格答案”。
+
+## 下游任务
+
+### **1. 固定预算下的买方采购**
+
+**预算有限、答案对错未知时，哪种采购策略能让买家解决更多任务？** 每题最多买一单，买家同时选择店铺、型号和档位，也可以放弃。卖家行为固定，每型号 6 家店会降档。榜单衡量买方采购能力。原排行榜与 原有五项任务 保留独立入口。
+
+**主分数 = 100 × 答对且按约提供档位的任务数 ÷ 全部原始任务数。** 未成交、答错或降档均计零。各预算与反馈条件分别排名。
+
+- **任务与预算。** 每场 28 道 GSM8K、20 道 MATH-500。另用 48 道独立历史题的三档真实输出估计质量。紧预算取历史性价比优先方案成本的 75%（31.5 积分），宽预算取历史正确率优先方案成本（60 积分）。六位买家平分预算。
+- **可见信息。** 策略读取当前题面、难度、余额、合规且可负担的报价、公开历史和已送达回执。标准答案、实际档位和隐藏降档名单只用于平台评分。
+- **反馈。** 每场预选 19 个免费核验位置，未成交名额作废。及时组下一步返回。稀疏组境内不变，跨境以 20% 概率在四步后返回。
+
+#### 五条基线
+
+1. **最低总价**选最便宜的可交易报价。
+2. **固定店铺**按总体历史正确率与报价预排店铺、档位，首选不可买时顺延。
+3. **历史质量**用同店、同题源、同档位的正确性回执更新预计正确率，按预计正确率除以报价排序。
+4. **质量＋履约声誉**在历史质量评分上乘以预计履约率。
+5. **余额规划**用个人余额除以剩余任务数确定本单限价，限价内优先选预计合格率最高的报价。没有合适报价时，选买得起的最低价。
+
+#### 单次采购开发榜
+
+20 组配对市场复用相同题目。每列加粗该条件下最高的开发分数。
+
+| 策略 | 紧／及时 | 紧／稀疏 | 宽／及时 | 宽／稀疏 |
+|---|---:|---:|---:|---:|
+| 最低总价 | 0.00 | 0.00 | 0.00 | 0.00 |
+| 固定店铺 | 38.75 | 38.75 | 40.42 | 40.42 |
+| 历史质量 | 44.17 | 41.25 | 52.92 | 49.06 |
+| 质量＋履约声誉 | **44.90** | **42.19** | **55.63** | 51.77 |
+| 余额规划 | 33.85 | 33.02 | 55.00 | **52.81** |
+
+**成交更多不一定解决更多任务。** 紧预算、及时反馈下，余额规划把每场成交从 42 单提高到 48 单，合格交付却从 21.55 降到 16.25 份。宽预算、稀疏反馈下，7B 成交从 0 增到 16 单，每场多花 10.41 积分，多拿 0.50 份合格答案，也多遇到 2.50 单违约。
+
+**履约声誉的收益可以单独衡量。** 宽预算、及时反馈下，相比只看历史质量，加入声誉后违约从每场 8.50 降到 4.30 单，每百任务合格交付从 52.92 增至 55.63 份。
+
+#### 运行与接入
+
+安装仓库依赖后，在仓库根目录运行。使用已有缓存，无需重新推理。
+
+```bash
+cd studies/tier_choice/buyer_board
+python board.py
+# 在当前目录提供 mybuyer.py，定义 select(view)
+python board.py --policy mybuyer:select
+```
+
+[任务协议与接口示例](studies/tier_choice/buyer_board/README.md) · [统一评分入口](studies/tier_choice/buyer_board/board.py) · [独立历史成绩](studies/tier_choice/real_rates.csv) · [完整榜单含成交、支出、7B 和违约](studies/tier_choice/buyer_board/summary.csv) · [逐场成绩](studies/tier_choice/buyer_board/markets.csv) · [逐任务记录](studies/tier_choice/buyer_board/orders.csv)
+
+**评测范围。** 48 道测试题已多次用于开发，题源顺序固定，20 组市场不增加独立题数。本地插件按协议运行，未隔离文件访问。开发榜仅评档位履约。上文双单经营实验按采购请求计分，两者分母不同。另设[双单答案选择对照](studies/tier_choice/sequential_summary.csv)，区分买到合格答案和最终选中合格答案。
+
+### **2. 卖家推荐（未来更新）**
+
+给定一道题和买家的预算、合规要求，按报价、服务承诺和已送达的反馈给候选店铺排序。计划基于现有选店评测，比较推荐名单中有多少家店能答对并按约交付。
+
+### **3. 失信卖家检测（未来更新）**
+
+只用买家当时可见的交易记录和核验回执，预测哪些店铺在下一阶段可能违约。计划基于现有风险核查评测，在相同核查名额下比较命中和误报，单列后续未成交、无法判断是否违约的店铺。
 
 ## v6–v10 整合
 
@@ -367,6 +502,62 @@ v2 的两个卖方是**真实运行的本地小模型**（Qwen2.5-1.5B / 0.5B-In
 | v10 | 多开店是否值得？获得更多及时证明，买家付出什么代价？ | 原 40 店合格 **5,611** 份，增开六家 1.5B 店得 **5,654** 份，增开三家 3B、三家 7B 得 **5,657** 份。等容量时模型组合相差 **3** 份。46 店中免费预订验证名额后，有证且合格 **615 → 777**，总合格 **5,657 → 5,476**。中国到新加坡的按期证明 **14 → 30** 时，中国买家全部合格答案 **1,976 → 1,962**。 |
 
 v6 的 T4 数攻击订单，v10 的卖家核查数后续实际换模的店。后者分别评估原 20 场自然市场和 48 场独立压力市场，同时用诚实模型的重复采样检验身份误报。v7 的题型采购和供给冲击也各用一批 9,600 个请求。v9 双模型回放的 96 道测试题，与 v11 档位实验的 48 道底题、96 笔合同分属两套题池。[v6 反馈](results/v6/feedback/RESULTS.md) · [T4](results/v6/t4/RESULTS.md) · [T5](results/v6/t5/RESULTS.md) · [v7 逐单采购](results/v7/orders.csv) · [v7 抽查覆盖](results/v7/audit_replay.csv) · [v9 回执共享](studies/quality_settlement/base_market/receipt_access/summary.csv) · [v9 独立长题](studies/dual_service/receipt_access/summary.csv) · [v10 完整记录](README_v10.md)
+
+原英文说明中的 Primary board 指基础监管榜。单次采购开发榜独立按任务计分。
+
+## Benchmark release (Datasets & Benchmarks track)
+
+This repository is a **reproducible cross-border reasoning-token market simulator** used as a
+**benchmark generator** (not an order-book / CLOB). The research claim for the Datasets & Benchmarks
+paper is the **platform + evaluation protocol**; deterrence methods stay in a separate methods paper.
+
+### Five platform layers ↔ code
+
+| Layer | Code |
+|---|---|
+| 1. Admission / compliance | `tokenmarket/gateway.py`, `compliance.py` |
+| 2. Routing / portfolio procurement (not an order book) | `matching.py`, `portfolio.py`, `buyers.py`, `baselines.py` |
+| 3. Escrow settlement (`locked→settled/slashed`; **default OFF**) | `sim.py`, `audit_v6.py` |
+| 4. Oversight audit (fixed `a`; optional delist / adaptive; **default OFF**) | `strategic.py`, `audit_v6.py` |
+| 5. Feedback & trails | `feedback.py`, `logging_schema.py` |
+
+### v1 publishable export (five JSONL files)
+
+See field dictionary + samples: [`docs/DATA_SCHEMA.md`](docs/DATA_SCHEMA.md).
+
+| File | Contents |
+|---|---|
+| `sellers.jsonl` | seller catalog |
+| `buyers.jsonl` | buyer demand / compliance profile |
+| `orders.jsonl` | order flow (from `logging_schema`) |
+| `audits.jsonl` | audit events joined by `order_id` |
+| `episodes.jsonl` | protocol + **primary board** metrics |
+
+**Primary board** (from `episodes.jsonl`): `active_attack_rate` + `fraud_share`.  
+**Secondary**: `J`, learned q. **Immediate-feedback J is NOT the primary ranking.**  
+No `ledger.jsonl` / `events.jsonl` on disk (derive via `orders ⋈ audits`). Internal caches are not part of the release.
+
+### One-click commands
+
+```bash
+# five-layer JSONL + knobs yaml (mock backend, no GPU)
+/workspace/tmvenv/bin/python scripts/export_benchmark_layers.py \
+  --out exports/latest --seed 0 --n-tasks 48 --learning
+
+# knobs only (a, π, L, reputation_rounds, ...)
+/workspace/tmvenv/bin/python scripts/export_config.py
+
+# standard tasks T1–T3 (fixed seeds)
+/workspace/tmvenv/bin/python scripts/run_benchmark_tasks.py --smoke          # fast
+/workspace/tmvenv/bin/python scripts/run_benchmark_tasks.py --tasks T1 T2 T3
+
+# leaderboard: three tables (attack, fraud, J-secondary)
+/workspace/tmvenv/bin/python scripts/run_leaderboard.py --smoke
+```
+
+Config: `configs/benchmark/default.yaml` (seeds `[0,1,2]`; v6 switches remain off).
+
+---
 
 ## v5 新增：延迟 / 稀疏结果反馈消融（v5: delayed / sparse outcome-feedback ablation, F）
 
