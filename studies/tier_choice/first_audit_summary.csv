@@ -1,0 +1,3 @@
+rule,requests,good,breach,other_unchecked,other_unseen,checked11,returned11,avoided,saved,per100
+random,20640,13880,1029,794,930,2,1,0,0,67.24806201550388
+priority,20640,13867,1043,794,930,2,2,4,3,67.18507751937985
