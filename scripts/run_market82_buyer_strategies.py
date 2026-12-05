@@ -13,7 +13,8 @@ from run_seller_contracts import Contracts, Reputation, build_backends, load_con
 ROOT = Path(__file__).resolve().parents[1]
 
 
-def evaluate(cfg, pool, backends, seed, rule, multiplier, purpose_settings, detailed=False):
+def evaluate(cfg, pool, backends, seed, rule, multiplier, purpose_settings, detailed=False, order_sink=None,
+             *, audit_inbox=None):
     country = bool(cfg.get("country_market"))
     book = CountryContracts(cfg, seed) if country else Contracts(cfg, seed, "checkout", "receipt")
     market = dict(cfg["market"], quality_disclosure="rate_count", paired_disclosure_schedule=True,
@@ -27,7 +28,8 @@ def evaluate(cfg, pool, backends, seed, rule, multiplier, purpose_settings, deta
     if purpose:
         setting["buyer_purpose"] = dict(purpose_settings, mode=rule)
     else:
-        receipts = Market(seed, rule)
+        receipts = Market(seed, rule, risk_receipts_by_type=market.get("risk_receipts_by_type", False),
+                          audit_inbox=audit_inbox)
         receipts.priors = {}
 
     totals = Counter()
@@ -42,7 +44,13 @@ def evaluate(cfg, pool, backends, seed, rule, multiplier, purpose_settings, deta
                     offers = receipts.context[row["buyer_id"]][1]
                     receipts.priors[index] = next(p for sid,p,_ in offers if sid == row["seller_id"])
                 receipts.record(row)
+                if audit_inbox is not None and row["audited"]:
+                    audit_inbox.send(index, row["buyer_id"], row["seller_id"], row["cross_border"],
+                                     row["swap_detected"], row["theft_detected"],
+                                     difficulty=row["difficulty"] if market.get("hard_switch_risk") else None)
             if row["status"] != "allowed":
+                if order_sink:
+                    order_sink(index, row, False)
                 return
             if row["seller_jurisdiction"] in ("DE","KR","NZ","CA"):
                 totals["new_destination_orders"] += 1
@@ -54,6 +62,8 @@ def evaluate(cfg, pool, backends, seed, rule, multiplier, purpose_settings, deta
             if country:
                 path = book.paths[index, row["seller_id"]]
                 qualified = qualified and not (path["terms_breach"] or path["location_breach"])
+            if order_sink:
+                order_sink(index, row, qualified)
             if correct:
                 totals.update(correct_attack=int(attack), correct_input_charge=int(bool(receipt["extra"])),
                               correct_region_breach=int(bool(receipt["contract_breach"])),

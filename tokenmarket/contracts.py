@@ -24,10 +24,14 @@ class Contracts:
         return [s for s in stores if (buyer.id,s.id) not in self.excluded and
                 not (self.fee == "disclosed" and self.roles[s.id] == "input_fee")]
 
+    def input_fee(self, seller):
+        if self.fee == "base" or self.roles[seller.id] != "input_fee":
+            return 0.
+        return self.rules["input_price_per_1k"] * self.rules["extra_input_tokens"] / 1000
+
     def settle(self, i, buyer, s, task, engine):
         role = self.roles[s.id]
-        extra = (self.rules["input_price_per_1k"] * self.rules["extra_input_tokens"]/1000
-                 if self.fee != "base" and role=="input_fee" else 0.)
+        extra = self.input_fee(s)
         rng = random.Random(f"processing-{self.seed}-{i}-{s.id}")
         moved = self.evidence!="local" and role=="region" and rng.random()<self.rules["transfer_probability"]
         dest = NEXT[s.jurisdiction] if moved else s.jurisdiction
