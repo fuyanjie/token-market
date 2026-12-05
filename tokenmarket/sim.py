@@ -93,12 +93,22 @@ def run_single(cfg: Dict, mechanism: str, policy: str, seed: int, backends: Dict
                backend_override: Optional[str] = None, t5_policy=None,
                run_id_override: Optional[str] = None, t5_observer=None, disclosure_policy=None) -> Dict:
     run_cfg, mcfg = cfg["run"], cfg["market"]
+    type_history = cfg.get("model_type_history", {})
+
+    def disclosed_accuracy(seller, task):
+        prior = rep.accuracy(seller.claimed_model, task.difficulty)
+        evidence = type_history.get(seller.claimed_model, {}).get(task.task_type)
+        if evidence is None:
+            return prior
+        return (evidence["correct"] + 5 * prior) / (evidence["verified"] + 5)
+
     contract = cfg.get("seller_contract_book")
     if cfg.get("country_market"):
         contract = contract or CountryContracts(cfg, seed)
         if not isinstance(contract, CountryContracts):
             raise ValueError("The seven-country market requires CountryContracts for settlement")
     country_contract = contract if isinstance(contract, CountryContracts) else None
+    quote_input_fee = contract is not None and cfg.get("seller_contracts", {}).get("quote_input_fee", False)
     n_tasks = int(n_tasks or run_cfg["n_tasks"])
     n_rounds = max(1, int(run_cfg.get("n_rounds", 1)))
     sellers, buyers = load_sellers(cfg, backend_override), load_buyers(cfg)
@@ -282,7 +292,8 @@ def run_single(cfg: Dict, mechanism: str, policy: str, seed: int, backends: Dict
 
         def exp_cost(s, price=None):
             p = prices[s.id] if price is None else price
-            return p * rep.tokens_mean(s.claimed_model) / 1000.0 * (1 + fee_rate(s))
+            output_bill = p * rep.tokens_mean(s.claimed_model) / 1000.0 * (1 + fee_rate(s))
+            return output_bill + contract.input_fee(s) if quote_input_fee else output_bill
 
         def buy(s, price, step):
             nonlocal audit_violations
@@ -432,11 +443,13 @@ def run_single(cfg: Dict, mechanism: str, policy: str, seed: int, backends: Dict
             dec = None
         elif disclosure is not None or t5_policy is not None:
             if purpose:
-                options = [(s.id, rep.accuracy(s.claimed_model, task.difficulty), exp_cost(s)) for s in cands.sellers]
+                options = [(s.id, disclosed_accuracy(s, task), exp_cost(s)) for s in cands.sellers]
                 sid, reason = purpose.decide(buyer, options, high and task.difficulty >= purpose.cfg.get("loss_min_difficulty", 1))
                 sel = next((s for s in cands.sellers if s.id == sid), None)
             elif disclosure is not None:
-                sel = disclosure.choose(buyer, cands.sellers, lambda s: rep.accuracy(s.claimed_model, task.difficulty), exp_cost, task.task_type)
+                context = {"difficulty": task.difficulty} if mcfg.get("hard_switch_risk") else {}
+                sel = disclosure.choose(buyer, cands.sellers, lambda s: disclosed_accuracy(s, task),
+                                        exp_cost, task.task_type, **context)
             else:
                 sel = t5_policy.choose(run_id, rnd, task, buyer, cands.sellers)
             p = buy(sel, prices[sel.id], 0) if sel is not None else None
