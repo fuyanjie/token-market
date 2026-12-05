@@ -4,6 +4,7 @@ compliance:
     BR: [DE]
 market:
   same_model_tiers: true
+  short_tier_cache: cache/short_hard128.jsonl
   mechanisms: [posted_price]
   policies: [single_cheapest_compliant]
 country_market:
