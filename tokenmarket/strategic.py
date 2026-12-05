@@ -454,7 +454,7 @@ def make_strategy(seller_cfg: Dict, cfg: Dict, audit_rate: float, rep=None,
                   audit_checks=("identity",)) -> Optional[AttackStrategy]:
     """AttackStrategy for a fraud-capable seller (claimed != actual), else None. `audit_checks` = the buyers'
     audit regime; the announced detection probability of a check the buyers do not run is 0 (analytic / logit)."""
-    if seller_cfg["claimed_model"] == seller_cfg["actual_model"]:
+    if seller_cfg["claimed_model"] == seller_cfg["actual_model"] and seller_cfg.get("contract_type") != "tier":
         return None
     f = fraud_cfg(cfg)
     st = dict(seller_cfg.get("strategy", {}))

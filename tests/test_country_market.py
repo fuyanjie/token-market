@@ -18,7 +18,17 @@ def market():
 
 def test_country_expansion_preserves_existing_stores(market):
     old = materialize(load_config(str(CONFIGS / "market82.yaml")))
-    assert market["sellers"][:82] == old["sellers"]
+    legacy = materialize(load_config(str(CONFIGS / "market94_legacy.yaml")))
+    assert legacy["sellers"][:82] == old["sellers"]
+    changed = []
+    for current, original in zip(market["sellers"], legacy["sellers"]):
+        if original.get("strategy", {}).get("attack_modes") == ["downgrade"]:
+            assert current == dict(original, contract_type="tier", actual_model=original["claimed_model"],
+                                   cost_per_1k=original["strategy"]["honest_cost_per_1k"])
+            changed.append(current["id"])
+        else:
+            assert current == original
+    assert len(changed) == 9
     assert len({s["id"] for s in market["sellers"]}) == 94
     assert [(b["id"], b["budget"]) for b in market["buyers"]] == [(b["id"], b["budget"]) for b in old["buyers"]]
     assert "CN" not in next(b for b in market["buyers"] if b["id"] == "buyer_sg_2")["allowed_jurisdictions"]

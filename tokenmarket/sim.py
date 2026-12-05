@@ -330,13 +330,19 @@ def run_single(cfg: Dict, mechanism: str, policy: str, seed: int, backends: Dict
                 s.strategy.note_task(task.difficulty)
                 if s.strategy.can_downgrade(task.difficulty):
                     downgraded = rng_downgrade.random() < s.strategy.q_downgrade and not swapped
-            cheap = swapped or downgraded
+            tier = downgraded and s.actual_model == s.claimed_model
+            cheap = swapped or (downgraded and not tier)
             served = s.actual_model if cheap else (s.honest_model or s.actual_model)
             serve_cost = s.cost_per_1k if (cheap or s.strategy is None) else s.honest_cost_per_1k
             rec["actual_model"] = served
             be = backends[s.backend]
             res = be.solve(task, served, models[served], s.reasoning_effort, rng_backend)
             full_tokens = int(res.reasoning_tokens)
+            if tier:
+                from .backends import task_max_new_tokens
+                limits = cfg["backends"]["local_hf"]
+                cap = task_max_new_tokens(task, limits["max_new_tokens"], limits["long_max_new_tokens"])
+                res = be.truncate(res, task, cap // 2, rng_theft)
             if theft:   # v4 token theft: stop early, bill the claimed (or inflated) long generation
                 res = be.truncate(res, task, theft_tmax, rng_theft)
             actual_tok = int(res.reasoning_tokens)
@@ -424,7 +430,7 @@ def run_single(cfg: Dict, mechanism: str, policy: str, seed: int, backends: Dict
                        billed_tokens=int(billed), actual_tokens=actual_tok,
                        token_inflation=billed / actual_tok if actual_tok else 1.0,
                        attack_mode=attack_mode(swapped and served != s.claimed_model, theft,
-                                               downgraded and served != s.claimed_model),
+                                               tier or (downgraded and served != s.claimed_model)),
                        audit_type=audit_type(checks) if audited else "none", theft_detected=t_detected,
                        detect_prob_identity=d_id_log, detect_prob_length=d_len_log,
                        feedback_revealed=fb_revealed, feedback_delivered_at=fb_at,

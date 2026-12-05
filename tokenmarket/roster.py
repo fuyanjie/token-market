@@ -136,8 +136,14 @@ def materialize(cfg: Dict, run_seed: Optional[int] = None) -> Dict:
                 strategy=dict(honest_model=model, honest_cost_per_1k=round(.6*price, 4),
                               attack_modes=[entry["role"]]))
 
+    if cfg.get("market", {}).get("same_model_tiers"):
+        for shop in out["sellers"]:
+            strategy = shop.get("strategy", {})
+            if strategy.get("attack_modes") == ["downgrade"]:
+                shop.update(contract_type="tier", actual_model=shop["claimed_model"],
+                            cost_per_1k=strategy["honest_cost_per_1k"])
     return out
 
 
 def strategic_ids(cfg: Dict) -> List[str]:
-    return [s["id"] for s in cfg["sellers"] if s["claimed_model"] != s["actual_model"]]
+    return [s["id"] for s in cfg["sellers"] if s["claimed_model"] != s["actual_model"] or s.get("contract_type") == "tier"]

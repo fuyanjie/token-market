@@ -3,6 +3,7 @@ compliance:
   adequacy:
     BR: [DE]
 market:
+  same_model_tiers: true
   mechanisms: [posted_price]
   policies: [single_cheapest_compliant]
 country_market:
