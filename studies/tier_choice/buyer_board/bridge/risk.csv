@@ -1,0 +1,13 @@
+budget,feedback,rule,good,delta,low,high,breach,spent,true,added,lost,false,changed,false_switch,missed_good,local_loss
+tight,timely,reputation,554,0.0,0.0,0.0,124,31.18275,35,0,0,0,0,0,0,0
+tight,timely,confirmed,560,0.625,0.167,1.083,115,31.126125,36,1,0,0,9,0,0,0
+tight,timely,combined,545,-0.938,-1.802,-0.073,123,30.8805,38,3,0,61,176,171,103,15
+tight,sparse,reputation,519,0.0,0.0,0.0,169,31.1265,22,0,0,0,0,0,0,0
+tight,sparse,confirmed,521,0.208,-0.092,0.508,167,31.114,22,0,0,0,2,0,0,0
+tight,sparse,combined,517,-0.208,-0.747,0.33,171,31.098375,23,1,0,26,72,71,39,7
+wide,timely,reputation,678,0.0,0.0,0.0,119,37.315375,37,0,0,0,0,0,0,0
+wide,timely,confirmed,678,0.0,0.0,0.0,119,37.315375,37,0,0,0,0,0,0,0
+wide,timely,combined,673,-0.521,-1.144,0.102,128,37.569375,40,3,0,69,206,206,146,12
+wide,sparse,reputation,632,0.0,0.0,0.0,177,37.076,23,0,0,0,0,0,0,0
+wide,sparse,confirmed,632,0.0,0.0,0.0,177,37.076,23,0,0,0,0,0,0,0
+wide,sparse,combined,626,-0.625,-1.406,0.156,185,37.1445,24,1,0,26,93,93,63,10

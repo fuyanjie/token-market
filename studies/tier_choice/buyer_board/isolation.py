@@ -32,9 +32,14 @@ for line in sys.stdin:
 '''
 
 @contextmanager
-def isolated(board,payload,paths):
+def isolated(board,payload,paths, *, risk_source=None):
     source=WORKER+'\n'.join(inspect.getsource(obj) for obj in
                              (board.Offer,board.Receipt,board.View,board.choose))+LOOP
+    if risk_source:
+        source=source.replace('import ctypes, json, sys','import ctypes, json, sys, random\nfrom collections import Counter, defaultdict')
+        source=source[:source.index("for line in sys.stdin:")]+risk_source+LOOP.split("    choice=choose")[0]+"""
+    print(json.dumps(risk_choice(view,rule)),flush=True)
+"""
     with subprocess.Popen([sys.executable,'-I','-S','-c',source],cwd='/',
                           stdin=subprocess.PIPE,stdout=subprocess.PIPE,text=True) as proc:
         def exchange(value):
@@ -45,6 +50,10 @@ def isolated(board,payload,paths):
                 raise RuntimeError('Cannot start isolated buyer')
             def decide(view,rule):
                 index=json.loads(exchange((rule,payload(view))))
+                if risk_source:
+                    pick,shadow,alerts=index
+                    return (view.offers[pick] if pick is not None else None,
+                            view.offers[shadow] if shadow is not None else None,alerts)
                 if index is None:return None
                 if type(index)!=int or not 0<=index<len(view.offers):
                     raise ValueError('Invalid buyer choice')

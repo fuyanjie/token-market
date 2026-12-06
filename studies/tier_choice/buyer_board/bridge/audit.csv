@@ -1,0 +1,9 @@
+budget,feedback,ref,checks,good0,good1,delta,low,high,breach0,breach1,found0,found1,earlier,later,added,lost,displaced,reduced,zero,positive,positive_breach
+tight,timely,confirmed,337,560,549,-1.146,-2.307,0.015,115,129,36,28,0,5,1,9,98,47,23,124,0
+tight,timely,backfill,380,560,549,-1.146,-2.307,0.015,115,129,36,28,0,5,1,9,124,61,28,124,0
+tight,sparse,confirmed,337,521,522,0.104,-0.114,0.322,167,166,22,20,0,0,0,2,48,27,4,70,0
+tight,sparse,backfill,380,521,522,0.104,-0.114,0.322,167,166,23,20,0,0,0,3,67,42,6,70,0
+wide,timely,confirmed,380,678,662,-1.667,-3.5,0.167,119,137,37,28,0,4,1,10,130,64,30,113,0
+wide,timely,backfill,380,678,662,-1.667,-3.5,0.167,119,137,37,28,0,4,1,10,130,64,30,113,0
+wide,sparse,confirmed,380,632,628,-0.417,-1.095,0.262,177,180,23,20,0,0,0,3,75,38,6,69,0
+wide,sparse,backfill,380,632,628,-0.417,-1.095,0.262,177,180,23,20,0,0,0,3,75,38,6,69,0
