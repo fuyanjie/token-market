@@ -1,0 +1,5 @@
+source,ratio,orders,full_cap_correct,good,lost_to_breach
+gsm8k,1.1,560,517,415,102
+gsm8k,1,560,520,405,115
+math500,1.1,400,280,235,45
+math500,1,400,280,217,63
