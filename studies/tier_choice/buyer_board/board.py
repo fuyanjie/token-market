@@ -55,18 +55,18 @@ def choose(view, rule):
         return (-value/o.price, o.price, o.shop, o.cap)
     if rule == 'paced' and view.offers:
         remaining = 8 - view.step//6
-        ceiling = max(round(view.balance*400)//remaining,
-                      min(round(o.price*400) for o in view.offers))
-        return min((o for o in view.offers if round(o.price*400)<=ceiling),key=rank)
+        ceiling = max(round(view.balance*4000)//remaining,
+                      min(round(o.price*4000) for o in view.offers))
+        return min((o for o in view.offers if round(o.price*4000)<=ceiling),key=rank)
     return min(view.offers,key=rank,default=None)
 
 def score(rows):
     good = sum(r['filled'] and r['correct'] and not r['breach'] for r in rows)
     return dict(requests=len(rows),filled=sum(r['filled'] for r in rows),
-        seven=sum(r['model']=='7B' for r in rows),spent=sum(r['units'] for r in rows)/400, breach=sum(r['breach'] for r in rows),
+        seven=sum(r['model']=='7B' for r in rows),spent=sum(round(10*r['units']) for r in rows)/4000, breach=sum(r['breach'] for r in rows),
         good=good, per100=100*good/len(rows))
 
-def main(custom=None, *, tasks=None, cache_dir=None, seeds=range(520,540), out=D, masked=False, external=None, decision=choose, risk_replay=False, audit_selector=None, split=False):
+def main(custom=None, *, tasks=None, cache_dir=None, seeds=range(520,540), out=D, masked=False, external=None, decision=choose, risk_replay=False, audit_selector=None, split=False, seven_tenths=20, schedule=None, unlimited=False, warning_probe=False, scheduled_rule='reputation'):
     rates={(int(r['difficulty']),r['model'],int(r['tier'])):int(r['success'])/int(r['total'])
            for r in csv.DictReader(open(D.parent/'real_rates.csv'))}
     base={(m,k):a*v for m,a in [('3B',1),('7B',2)] for k,v in [(256,2),(512,3),(1024,4)]}
@@ -86,7 +86,9 @@ def main(custom=None, *, tasks=None, cache_dir=None, seeds=range(520,540), out=D
     if audit_selector: rules=["confirmed","backfill","priority"]
     if split: rules=["backfill","priority"]
     ledger=[]; markets=[]; groups=defaultdict(list)
-    for seed,budget,feedback,rule in itertools.product(seeds,budgets,['timely','sparse'],rules):
+    cases=itertools.product(seeds,budgets,['timely','sparse'],rules)
+    if schedule:cases=((s,'wide','sparse',scheduled_rule) for s in seeds)
+    for seed,budget,feedback,rule in cases:
         if custom:
             mod,func=custom.split(':')
             buyer=getattr(importlib.reload(importlib.import_module(mod)),func)
@@ -98,27 +100,31 @@ def main(custom=None, *, tasks=None, cache_dir=None, seeds=range(520,540), out=D
             bad.update(rng.sample([s.id for s in pool],6))
             for s,f in zip(pool,random.Random(f'price-{seed}-{m}').sample(range(88,112),24)):
                 model[s.id]=m
-                for k in (256,512,1024):bills[s.id,k]=base[m,k]*f
+                for k in (256,512,1024):bills[s.id,k]=base["3B",k]*f*(seven_tenths if m=="7B" else 10)
         active={s.id:s for s in shops if s.id in model}
+        if unlimited:
+            for seller in active.values(): seller.capacity_per_round=len(tasks)
         aliases=dict(zip(active,random.Random(f"alias-{seed}").sample(list(active),len(active)))) if masked else {}
-        wallet={b.id:budgets[budget]//6 for b in buyers}
+        wallet={b.id:10*budgets[budget]//6 for b in buyers}
         checks=set(random.Random(f'audit-{seed}').sample(range(48),19))
         queue={}
         pending=defaultdict(list);visible=[];rows=[]
         context=dict(seed=seed,budget=budget,feedback=feedback,rule=rule)
-        for j,t in enumerate(tasks):
+        sequence=schedule(seed) if schedule else range(len(tasks))
+        for j,idx in enumerate(sequence):
+            t=tasks[idx]
             if j%10==0:
                 for s in shops:s.reset_round()
             visible.extend(pending.pop(j,[]))
-            b=buyers[j%6];offers=[]
+            b=buyers[idx%6];offers=[]
             for s in candidate_sellers(b,list(active.values()),t,True,gate.would_allow).sellers:
                 m=model[s.id]
                 for k in (256,512,1024):
                     units=bills[s.id,k]
                     if units<=wallet[b.id]:
-                        offers.append(Offer(s.id,s.jurisdiction,m,k,units/400,rates[t.difficulty,m,k],
+                        offers.append(Offer(s.id,s.jurisdiction,m,k,units/4000,rates[t.difficulty,m,k],
                                             (rates[4,m,k]+rates[5,m,k])/2))
-            view=View(j,b.id,b.jurisdiction,t.question,t.difficulty,wallet[b.id]/400,tuple(offers),tuple(visible))
+            view=View(j,b.id,b.jurisdiction,t.question,t.difficulty,wallet[b.id]/4000,tuple(offers),tuple(visible))
             if masked:
                 mapping={o._replace(shop=aliases[o.shop]):o for o in offers}
                 view=view._replace(offers=tuple(sorted(mapping)),receipts=tuple(
@@ -135,7 +141,7 @@ def main(custom=None, *, tasks=None, cache_dir=None, seeds=range(520,540), out=D
                 units=bills[o.shop,o.cap];wallet[b.id]-=units
                 actual=max(256,o.cap//2) if o.shop in bad else o.cap
                 correct=truth[t.task_id,o.model,actual];breach=int(actual!=o.cap)
-                row.update(filled=1,shop=o.shop,model=o.model,cap=o.cap,actual=actual,units=units,correct=correct,breach=breach)
+                row.update(filled=1,shop=o.shop,model=o.model,cap=o.cap,actual=actual,units=(units//10 if units%10==0 else units/10),correct=correct,breach=breach)
                 slow=feedback=='sparse' and o.country!=b.jurisdiction
                 if not audit_selector and j in checks and (not slow or random.Random(f'audit-return-{seed}-{j}').random()<.2):
                     due=j+(4 if slow else 1)
@@ -152,6 +158,15 @@ def main(custom=None, *, tasks=None, cache_dir=None, seeds=range(520,540), out=D
                            changed=int(changed),shadow_shop=shadow.shop if shadow else "",
                            shadow_cap=shadow.cap if shadow else 0,shadow_bad=int(shadow_bad),
                            shadow_good=int(shadow_good))
+            if warning_probe:
+                neutral=decision(view,'quality')
+                if masked and neutral is not None: neutral=mapping[neutral]
+                flagged={r.shop for r in visible if r.breach}
+                assert neutral==o or neutral.shop in flagged
+                breach0=bool(neutral and neutral.cap>256 and neutral.shop in bad)
+                good0=bool(neutral and not breach0 and truth[t.task_id,neutral.model,neutral.cap])
+                row.update(neutral_shop=neutral.shop if neutral else '',neutral_cap=neutral.cap if neutral else 0,
+                           neutral_bad=int(breach0),neutral_good=int(good0),warnings=' '.join(sorted(flagged)))
             rows.append(row)
             if audit_selector:
                 row.update(slot="",audit_score=0)
@@ -168,7 +183,7 @@ def main(custom=None, *, tasks=None, cache_dir=None, seeds=range(520,540), out=D
                     if not slow or random.Random(f'audit-return-{seed}-{i}').random()<.2:
                         due=j+(4 if slow else 1)
                         target['due']=due
-                        pending[due].append(Receipt(i,due,shop,tasks[i].difficulty,cap,
+                        pending[due].append(Receipt(i,due,shop,tasks[sequence[i]].difficulty,cap,
                                                     None if split else target['correct'],target['breach']))
         if audit_selector and rule!="confirmed":
             assert sum(r["slot"]!="" for r in rows)==19

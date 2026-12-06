@@ -1,0 +1,9 @@
+capacity,sequence,warning,spent,breach,good,per100,service_changes
+original,gsm,on,738.83,206,622,64.79166666666667,0
+original,mixed,on,732.55,159,673,70.10416666666667,0
+unlimited,gsm,on,725.4625,151,665,69.27083333333334,0
+unlimited,mixed,on,725.825,129,687,71.5625,0
+original,gsm,off,737.9525,228,603,62.8125,0
+original,mixed,off,731.4875,215,623,64.89583333333334,0
+unlimited,gsm,off,724.6925,196,625,65.10416666666667,0
+unlimited,mixed,off,725.2425,185,636,66.25,0
