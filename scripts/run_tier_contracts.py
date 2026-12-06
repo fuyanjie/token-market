@@ -41,14 +41,16 @@ def text_alert(text):
     return not re.search(r"(?:Answer:\s*[+-]?\d+|\\boxed\s*\{\s*[+-]?\d+\s*\})[\s.*$]*$", ending, re.I)
 
 
-def read_panel(tasks):
+def read_panel(tasks, cache_dir=None):
     caches = {}
     names = {}
     for model in PRICES:
-        path = ROOT / "data/tier_contracts" / (model + ".jsonl")
+        path = (cache_dir or ROOT / "data/tier_contracts") / (model + ".jsonl")
         caches[model] = OutputCache(str(path))
         with path.open() as stream:
             names[model] = json.loads(next(stream))["model_name"]
+            if cache_dir and names[model] != f"Qwen/Qwen2.5-{model}-Instruct":
+                raise ValueError("Unexpected model in held-out cache")
     orders = []
     for task in tasks:
         for model, price in PRICES.items():
