@@ -24,8 +24,8 @@ class Receipt(NamedTuple):
     shop: str
     difficulty: int
     cap: int
-    correct: int
-    breach: int
+    correct: "int | None"
+    breach: "int | None"
 
 class View(NamedTuple):
     step: int
@@ -45,10 +45,10 @@ def choose(view, rule):
             value = o.pooled
         else:
             shop = [r for r in view.receipts if r.shop == o.shop]
-            similar = [r for r in shop if r.difficulty == view.difficulty and r.cap == o.cap]
+            similar = [r for r in shop if r.correct is not None and r.difficulty == view.difficulty and r.cap == o.cap]
             value = (5*o.prior + sum(r.correct for r in similar))/(5+len(similar))
             if rule in ('reputation','paced') and o.cap > 256:
-                exposed = [r for r in shop if r.cap > 256]
+                exposed = [r for r in shop if r.cap > 256 and r.breach is not None]
                 value *= 1-sum(r.breach for r in exposed)/(5+len(exposed))
         if rule == 'paced':
             return (-value, o.price, o.shop, o.cap)
@@ -66,7 +66,7 @@ def score(rows):
         seven=sum(r['model']=='7B' for r in rows),spent=sum(r['units'] for r in rows)/400, breach=sum(r['breach'] for r in rows),
         good=good, per100=100*good/len(rows))
 
-def main(custom=None, *, tasks=None, cache_dir=None, seeds=range(520,540), out=D, masked=False, external=None, decision=choose):
+def main(custom=None, *, tasks=None, cache_dir=None, seeds=range(520,540), out=D, masked=False, external=None, decision=choose, risk_replay=False, audit_selector=None, split=False):
     rates={(int(r['difficulty']),r['model'],int(r['tier'])):int(r['success'])/int(r['total'])
            for r in csv.DictReader(open(D.parent/'real_rates.csv'))}
     base={(m,k):a*v for m,a in [('3B',1),('7B',2)] for k,v in [(256,2),(512,3),(1024,4)]}
@@ -82,6 +82,9 @@ def main(custom=None, *, tasks=None, cache_dir=None, seeds=range(520,540), out=D
     truth={(r['task'],r['model'],r['delivered']):int(r['correct']) for r in read_panel(tasks,cache_dir)}
     assert len(truth)==288 and len(buyers)==6
     rules=['price','fixed','quality','reputation','paced'] if not (custom or external) else ['custom']
+    if risk_replay: rules=["reputation","confirmed","combined"]
+    if audit_selector: rules=["confirmed","backfill","priority"]
+    if split: rules=["backfill","priority"]
     ledger=[]; markets=[]; groups=defaultdict(list)
     for seed,budget,feedback,rule in itertools.product(seeds,budgets,['timely','sparse'],rules):
         if custom:
@@ -100,6 +103,7 @@ def main(custom=None, *, tasks=None, cache_dir=None, seeds=range(520,540), out=D
         aliases=dict(zip(active,random.Random(f"alias-{seed}").sample(list(active),len(active)))) if masked else {}
         wallet={b.id:budgets[budget]//6 for b in buyers}
         checks=set(random.Random(f'audit-{seed}').sample(range(48),19))
+        queue={}
         pending=defaultdict(list);visible=[];rows=[]
         context=dict(seed=seed,budget=budget,feedback=feedback,rule=rule)
         for j,t in enumerate(tasks):
@@ -120,6 +124,9 @@ def main(custom=None, *, tasks=None, cache_dir=None, seeds=range(520,540), out=D
                 view=view._replace(offers=tuple(sorted(mapping)),receipts=tuple(
                     r._replace(shop=aliases[r.shop]) for r in visible))
             o=external(view) if external else buyer(view) if custom else decision(view,rule)
+            if risk_replay:
+                o, shadow, alerts = o
+                shadow = mapping.get(shadow)
             if masked and o is not None: o=mapping[o]
             row=dict(**context,step=j,item=t.task_id,buyer=b.id,visible=len(visible),filled=0,shop='',model='',cap=0,actual=0,units=0,correct=0,breach=0,due='')
             if o is not None:
@@ -130,13 +137,43 @@ def main(custom=None, *, tasks=None, cache_dir=None, seeds=range(520,540), out=D
                 correct=truth[t.task_id,o.model,actual];breach=int(actual!=o.cap)
                 row.update(filled=1,shop=o.shop,model=o.model,cap=o.cap,actual=actual,units=units,correct=correct,breach=breach)
                 slow=feedback=='sparse' and o.country!=b.jurisdiction
-                if j in checks and (not slow or random.Random(f'audit-return-{seed}-{j}').random()<.2):
+                if not audit_selector and j in checks and (not slow or random.Random(f'audit-return-{seed}-{j}').random()<.2):
                     due=j+(4 if slow else 1)
                     row['due']=due
                     pending[due].append(Receipt(j,due,o.shop,t.difficulty,o.cap,correct,breach))
+            if risk_replay:
+                flagged={s for s in active if aliases[s] in alerts}
+                changed=shadow!=o
+                shadow_bad=bool(shadow and shadow.cap>256 and shadow.shop in bad)
+                shadow_good=bool(shadow and not shadow_bad and truth[t.task_id,shadow.model,shadow.cap])
+                assert not changed or (shadow.shop in flagged and shadow.cap>256)
+                row.update(true_alerts=" ".join(sorted(flagged & bad)),
+                           false_alerts=" ".join(sorted(flagged-bad)),
+                           changed=int(changed),shadow_shop=shadow.shop if shadow else "",
+                           shadow_cap=shadow.cap if shadow else 0,shadow_bad=int(shadow_bad),
+                           shadow_good=int(shadow_good))
             rows.append(row)
+            if audit_selector:
+                row.update(slot="",audit_score=0)
+                if o is not None:
+                    if split:
+                        pending[j+1].append(Receipt(j,j+1,o.shop,t.difficulty,o.cap,correct,None))
+                    queue[j]=(o.shop,o.cap,o.country!=b.jurisdiction)
+                if j in checks and queue and (rule!="confirmed" or j in queue):
+                    i,signal=audit_selector(queue,visible,model,rates,rule,j)
+                    shop,cap,cross=queue.pop(i)
+                    target=rows[i]
+                    target.update(slot=j,audit_score=signal)
+                    slow=feedback=="sparse" and cross
+                    if not slow or random.Random(f'audit-return-{seed}-{i}').random()<.2:
+                        due=j+(4 if slow else 1)
+                        target['due']=due
+                        pending[due].append(Receipt(i,due,shop,tasks[i].difficulty,cap,
+                                                    None if split else target['correct'],target['breach']))
+        if audit_selector and rule!="confirmed":
+            assert sum(r["slot"]!="" for r in rows)==19
         assert min(wallet.values())>=0 and len(rows)==48
-        assert all(r['visible']==sum(x['due']!='' and x['due']<=r['step'] for x in rows) for r in rows)
+        assert all(r['visible']==sum(int(x['due']!='' and x['due']<=r['step'])+int(split and x['filled'] and x['step']<r['step']) for x in rows) for r in rows)
         ledger.extend(rows);markets.append(dict(**context,**score(rows)))
         groups[budget,feedback,rule].extend(rows)
     summary=[]
