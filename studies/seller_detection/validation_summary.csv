@@ -1,0 +1,13 @@
+mode,policy,rescued,proof_rescue,s07,s28,lost,swap_miss,swap_lost,honest_false,false,unknown,previously_unchecked
+full,original,0,0,7,2,0,10,0,61,72,100,9
+full,missing,5,5,8,6,0,10,4,61,80,87,9
+full,wait,5,5,8,6,0,10,4,61,80,87,9
+late,original,0,0,7,2,0,10,0,61,72,100,9
+late,missing,5,5,8,6,0,10,4,61,80,87,9
+late,wait,5,5,8,6,0,10,4,61,80,87,9
+sparse,original,0,0,5,2,0,17,0,62,71,110,9
+sparse,missing,5,5,9,5,0,14,3,62,76,95,9
+sparse,wait,5,5,9,5,0,14,3,62,76,95,9
+both,original,0,0,5,2,0,17,0,62,71,110,9
+both,missing,5,5,9,5,0,14,3,62,76,95,9
+both,wait,5,5,9,5,0,13,2,61,75,95,9

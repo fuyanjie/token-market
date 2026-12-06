@@ -237,6 +237,7 @@ class Market:
             return
         self.paid[wallet]+=1
         self.metrics["sent"]+=1
+        self.last_submission = (i, order)
         self.people[wallet]["fee"]+=FEE
         if random.Random(f"return-{self.seed}-{order}").random() < (.2 if cross else 1.):
             self.pending.append((i+(4 if cross else 1),b,s,order))
