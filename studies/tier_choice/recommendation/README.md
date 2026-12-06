@@ -1,4 +1,4 @@
-# 下游任务 2 · 买家推荐开发榜
+# 下游任务 2 · 买家推荐与停供备选
 
 在仓库根目录运行 `python studies/tier_choice/recommendation/board.py`，生成 [汇总](summary.csv) 和 [逐单名单与评分](orders.csv)。后者含隐藏结果，仅用于评分分析。
 

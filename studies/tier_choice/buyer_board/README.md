@@ -1,4 +1,4 @@
-# 买方单次采购开发榜
+# 下游任务 1 · 固定预算下的连续采购
 
 运行 `python board.py`。自定义策略在同目录写 mybuyer.py，运行 `python board.py --policy mybuyer:select`。自定义结果以 custom_ 开头。示例：
 
