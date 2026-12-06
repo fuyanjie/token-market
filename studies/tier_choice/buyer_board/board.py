@@ -66,23 +66,24 @@ def score(rows):
         seven=sum(r['model']=='7B' for r in rows),spent=sum(r['units'] for r in rows)/400, breach=sum(r['breach'] for r in rows),
         good=good, per100=100*good/len(rows))
 
-def main(custom=None):
+def main(custom=None, *, tasks=None, cache_dir=None, seeds=range(520,540), out=D, masked=False, external=None, decision=choose):
     rates={(int(r['difficulty']),r['model'],int(r['tier'])):int(r['success'])/int(r['total'])
            for r in csv.DictReader(open(D.parent/'real_rates.csv'))}
     base={(m,k):a*v for m,a in [('3B',1),('7B',2)] for k,v in [(256,2),(512,3),(1024,4)]}
     def reference(efficient):
         return sum(24*100*base[max(base,key=lambda o:(rates[(d,*o)]/(base[o] if efficient else 1),-base[o]))] for d in (4,5))
     budgets={'tight':reference(True)*3//4,'wide':reference(False)}
-    print({k:v/400 for k,v in budgets.items()})
+    assert budgets == {"tight":12600,"wide":24000}
+    if not external: print({k:v/400 for k,v in budgets.items()})
     cfg=materialize(load_config(str(ROOT/'configs/seller_contracts/market94.yaml')))
     buyers=load_buyers(cfg)
     gate=CrossBorderGateway(ComplianceEngine.from_config(cfg),cfg)
-    tasks=load_long_tasks(str(ROOT/'data/long_tasks.jsonl'))
-    truth={(r['task'],r['model'],r['delivered']):int(r['correct']) for r in read_panel(tasks)}
+    if tasks is None: tasks=load_long_tasks(str(ROOT/'data/long_tasks.jsonl'))
+    truth={(r['task'],r['model'],r['delivered']):int(r['correct']) for r in read_panel(tasks,cache_dir)}
     assert len(truth)==288 and len(buyers)==6
-    rules=['price','fixed','quality','reputation','paced'] if not custom else ['custom']
+    rules=['price','fixed','quality','reputation','paced'] if not (custom or external) else ['custom']
     ledger=[]; markets=[]; groups=defaultdict(list)
-    for seed,budget,feedback,rule in itertools.product(range(520,540),budgets,['timely','sparse'],rules):
+    for seed,budget,feedback,rule in itertools.product(seeds,budgets,['timely','sparse'],rules):
         if custom:
             mod,func=custom.split(':')
             buyer=getattr(importlib.reload(importlib.import_module(mod)),func)
@@ -96,6 +97,7 @@ def main(custom=None):
                 model[s.id]=m
                 for k in (256,512,1024):bills[s.id,k]=base[m,k]*f
         active={s.id:s for s in shops if s.id in model}
+        aliases=dict(zip(active,random.Random(f"alias-{seed}").sample(list(active),len(active)))) if masked else {}
         wallet={b.id:budgets[budget]//6 for b in buyers}
         checks=set(random.Random(f'audit-{seed}').sample(range(48),19))
         pending=defaultdict(list);visible=[];rows=[]
@@ -113,7 +115,12 @@ def main(custom=None):
                         offers.append(Offer(s.id,s.jurisdiction,m,k,units/400,rates[t.difficulty,m,k],
                                             (rates[4,m,k]+rates[5,m,k])/2))
             view=View(j,b.id,b.jurisdiction,t.question,t.difficulty,wallet[b.id]/400,tuple(offers),tuple(visible))
-            o=buyer(view) if custom else choose(view,rule)
+            if masked:
+                mapping={o._replace(shop=aliases[o.shop]):o for o in offers}
+                view=view._replace(offers=tuple(sorted(mapping)),receipts=tuple(
+                    r._replace(shop=aliases[r.shop]) for r in visible))
+            o=external(view) if external else buyer(view) if custom else decision(view,rule)
+            if masked and o is not None: o=mapping[o]
             row=dict(**context,step=j,item=t.task_id,buyer=b.id,visible=len(visible),filled=0,shop='',model='',cap=0,actual=0,units=0,correct=0,breach=0,due='')
             if o is not None:
                 if o not in offers:raise ValueError('ineligible offer')
@@ -138,7 +145,7 @@ def main(custom=None):
         summary.append(dict(budget=b,feedback=f,rule=r,**{k:round(v/(1 if k=='per100' else 20),4) for k,v in metrics.items()}))
     summary.sort(key=lambda r:(r['budget'],r['feedback'],-r['good']))
     for name,data in [('orders',ledger),('markets',markets),('summary',summary)]:
-        write_csv(D/(('custom_' if custom else '')+name+'.csv'),data)
+        write_csv(out/(('custom_' if custom or external else '')+name+'.csv'),data)
 
 if __name__=='__main__':
     parser=argparse.ArgumentParser()
