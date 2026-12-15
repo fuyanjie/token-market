@@ -1,24 +1,72 @@
 # Token Market Benchmark
 
-**在有限预算下，买家应该把一道复杂问题交给一家店，还是分成几笔订单？如果第一家店没有按约交付，下一笔钱还值得花吗？**
+**在会换模的推理服务市场里，买家应该把钱花在一次作答、分步求解，还是留给下一道题？**
 
-Token Market 模拟一个跨境大模型推理服务市场。买家按输入和输出 token 付费，卖家挂牌承诺模型，平台抽检实际履约。客户交来一道题，买家可以整题购买，也可以先买中间结果，再决定是否换店、追加或停止。每笔钱都从同一个钱包扣除，下一道题只能使用剩下的预算。
+在 Token Market，买家可以先买一次问题改写，再把选出的材料交给另一家店作答。首单实际返回的文字会改变第二单的输入和费用。六位买家各有一笔跨题预算，共享店铺容量。卖家根据成交利润调整履约策略。每道原题分别记录答案是否正确、全部订单是否履约。
 
-[一笔交易](#case) · [三个贡献](#contributions) · [📦 安装](#install) · [🚀 快速开始](#quickstart) · [📅 更新记录](#updates) · [卖方模拟器](#sellers) · [买方评测平台](#buyers) · [下游任务](#tasks)
+[快速开始](#quickstart) · [1,296 题结果](#heldout) · [交易案例](#case) · [三个贡献](#contributions) · [更新记录](#updates) · [三国版机制](#sellers) · [旧版全文](#legacy)
 
-[数学定义](#posg) · [市场运行](#market) · [评测方法](#evaluation) · [试用买家](#example) · [旧版全文](#legacy)
+**三国 82 店 · 第二阶段独立评价**　70 家店使用 Qwen3.5 四档真实推理记录，12 家模拟店不参评。1,080 道 MuSiQue 和 216 道 FinQA 原题独立留出。报价、履约行为与交易均为模拟设定。
 
-> **三国 82 店研究版**　70 家店接入真实推理缓存，12 家模拟店只保留配置。本页的运行命令使用独立研究包。七国 94 店的安装方式、任务程序和成绩见[页末折叠的旧版全文](#legacy)。
+<a id="contributions"></a>
 
-| 下游任务 | 三国版状态 | 当前可以复现什么 |
+## 三个贡献如何共同工作
+
+| 贡献 | 可以改变什么 | 观察什么 |
 |---|---|---|
-| [1. 连续采购](#continuous) | **已实现，开发集已运行** | 六席轮换、买家接入、固定预算下的多策略对照 |
-| [2. 推荐与停供备选](#backup) | **仅设计，未实现** | 可查看下单前报价。暂无前三推荐、停供重放和评分入口 |
-| [3. 失信卖家检测](#detection) | **仅设计，未实现** | 有逐单抽检与损害估计。暂无中场选店和后半场命中评测 |
+| [卖方策略行为模拟器](#sellers) | 固定开场报价，改变哪些店能换模型，让卖家根据利润调整行为 | 同样的低价在不同市场下意味着多大履约风险 |
+| [复杂任务多单采购与基线](#tasks) | 比较一次作答、先改写再收尾、按预算决定是否追加。按实际交付重建后继输入 | 首单偏差怎样改变证据、费用和整题答案 |
+| [买方连续采购评测基准](#buyers) | 每次替换一个买家，轮换六席，其他五人继续竞购 | 同额预算下本人和其他买家各完成多少题、答对多少题、合格多少题 |
+
+<a id="install"></a>
+<a id="quickstart"></a>
+
+## 安装与快速开始
+
+从仓库根目录进入 [studies/procurement1296](studies/procurement1296/README.md)。两个示例只需 Python 3.12 标准库，无需下载模型或配置 API。
+
+```bash
+cd studies/procurement1296
+python3 -I buyer/buyer.py buyer/raw.json --split < buyer/sample.jsonl
+python3 -I reproduce.py
+```
+
+第一条 Python 命令读取两条脱敏观察，依次向 `v58` 购买 4B 改写、向 `v33` 购买 9B 收尾。第二条从三张汇总表复算下方结果。安装 NumPy 后可运行 `python3 -I reproduce.py --intervals` 查看 95% 区间。
+
+| 目的 | 入口 | 范围 |
+|---|---|---|
+| 试写买家、复算第二阶段结果 | [示例和数据说明](studies/procurement1296/README.md) | 两步固定输入与配对汇总表。更改首单动作不会生成新观察 |
+| 让自定义买家参加整场交易 | [三国开发版安装与运行](#development) | 需另备研究包。本目录不含留出题的逐条交付、答案和评分器 |
+| 运行早期市场 | [七国 94 店及旧版说明](#legacy) | 保留原安装、任务和成绩。早期 `market82.yaml` 也使用不同的模型与题库 |
+
+<a id="heldout"></a>
+
+## 1,296 道留出题上，答案正确和订单履约给出了不同判断
+
+**预先指定的主比较。** 买家只看原题和候选材料。多跳题有两种固定买法，一次买 4B 两行作答，或先买 4B 改写、再用实际改写选四段材料交给 9B。财报题都买一次 9B 表格服务。每席 24 题，共用 15,600 模拟微元。
+
+| 市场 | 一次购买的合格数 | 两单采购的合格数 | 合格数差（两单 − 一次） | 答对数差（两单 − 一次） |
+|---|---:|---:|---:|---:|
+| H · 全部按约 | 11.614 | 9.440 | −2.174 | −2.174 |
+| A · 同价，允许 9 店策略换模 | 10.116 | 7.163 | −2.953 | −1.925 |
+| **市场变化对差值的影响（A − H）** | | | **−0.779** | **+0.249** |
+
+合格要求答案正确且这道题的每笔订单都按约。开放策略换模后，两单采购相对一次购买的**合格数差距扩大了 0.779 题**，差值变化的 95% 区间为 [−1.195, −0.411]。只看答对数，差距缩小了 0.249 题。两种市场里一次购买均领先。这个对照同时改变了采购流程和收尾模型。
+
+**买家排序的受控实验。** 两位买家都先买 4B 改写再买 9B 收尾。其中一位看到改写可疑，就在后续题优先避开该店。把可换模角色放到目标地区三家 4B 折扣店中报价最低的一家，比较两种评测方式。
+
+| 评测者如何取得第二单答案 | 避店相对固定策略每 24 题多答对几题 | 同时覆盖 20 项比较的 95% 区间 |
+|---|---:|---:|
+| 用首单实际交付重建检索与请求 | +0.342 | [+0.049, +0.635] |
+| 假设首单按约，套用该路径的后继答案 | −0.088 | [−0.129, −0.047] |
+
+在这个受控条件下，两种评测方式给出了相反的排名。另抽 30 个布局、保留原有角色分配规则时，按实交评测的差值为 +0.167，95% 共同区间 [−0.056, +0.391]，仍无法确定谁更好。[配对设计、复算方法与适用范围](studies/procurement1296/README.md)
 
 <a id="case"></a>
 
 ## 一笔交易，两个答案
+
+这个案例来自三国版开发场，展示同一原题如何产生两条采购路径。
 
 一位巴西买家要回答「Denny Januar Ali 出生地的那场战役在哪一天结束？」这是他接到的第 14 道题，钱包还剩 7,653.33 微元。他向新加坡的 v33 店购买 4B 服务来改写问题，再向巴西的 v40 店购买 9B 服务作答。
 
@@ -38,16 +86,6 @@ Token Market 模拟一个跨境大模型推理服务市场。买家按输入和�
 
 **平台可以在评测结束后比较两条路径。交易中的买家只能看到自己买到的那一条。**
 
-<a id="contributions"></a>
-
-## 三个贡献如何共同工作
-
-| 贡献 | 研究问题 | 传给下一步的信息 |
-|---|---|---|
-| ① 卖方策略行为模拟器 | 节约推理成本和承担违规处罚之间，卖家如何选择？ | 承诺与实际服务决定交付文本、用量、利润和核验记录 |
-| ② 复杂任务多单采购与基线 | 哪些步骤值得单独购买，什么时候应该停止？ | 已购文本决定后继问题、材料、输入长度和可选路线 |
-| ③ 买方采购评测基准 | 面对未知履约和有限反馈，谁能用同一笔预算完成更多原题？ | 买家的选择决定谁获得订单、哪些容量被占用、下一题还剩多少钱 |
-
 ```mermaid
 flowchart TD
     B["③ 买家观察报价、余额和已到反馈"] --> D{"② 选择采购路线"}
@@ -65,90 +103,14 @@ flowchart TD
 
 **题内**，第一笔交付改变后续订单的内容。**跨题**，付过的钱无法再次使用，迟到的反馈只能影响以后的选择。**跨买家**，六个钱包相互独立，但店铺容量共享。一位买家追加订单，另一位买家可能需要换店。
 
-<a id="install"></a>
-
-## 📦 安装
-
-完整回放需要独立研究包 `TokenMarket-DB27-private.zip`。仅有这份 README 或七国版代码时，缺少三国版执行器和交付缓存。以下命令在 Linux、Python 3.12.13 上验证，使用 Bash、unzip 和 Python 的 venv 模块。安装依赖需可用的软件包源或本地缓存。回放只用 CPU，无需模型权重或 API 密钥。
-
-只想看一次下单和续单时，完成解压并进入研究包根目录后，即可跳到[两步买家示例](#example)。该示例只用 Python 标准库。
-
-在服务器上进入存放 `TokenMarket-DB27-private.zip` 的目录，将研究包解压到尚未使用的工作目录。回放会写入该副本的 `results/`，保留原包即可随时查看原始结果。
-
-```bash
-unzip TokenMarket-DB27-private.zip -d market82-run
-cd market82-run/TokenMarket-DB27
-python3.12 -m venv .venv
-source .venv/bin/activate
-python -m pip install -r requirements.txt
-```
-
-研究包根目录包含 `study/`、`assets/`、`work/` 和 `requirements.txt`。其中 `assets/market82_multi_order.yaml` 提供店铺、席位与通道配置，实际启用的行为和预算由 `study/supply.py` 和运行入口指定，`assets/shop_tariffs82.csv` 提供报价，`work/raw/` 与 `work/given/` 保存原题组和给定分解组的交付。后续命令均在这个根目录运行。重新打开终端时，先回到该目录并执行 `source .venv/bin/activate`。
-
-<a id="quickstart"></a>
-
-## 🚀 快速开始
-
-### 1. 检查交付缓存并运行示例买家
-
-```bash
-export PYTHONPATH="$PWD"
-export TOKEN_MARKET_DATA="$PWD/data"
-export OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1 NUMEXPR_NUM_THREADS=1
-python -m study.replay
-```
-
-程序先复算固定路线，再用打乱的基价和均衡题序，在两种信息条件下各检查五条策略。检查时关闭内容回执，翻转隐藏判分并修改未购输出，要求成交记录保持一致。随后在开发场 303 中，让示例买家轮流替换六个席位，每个席位处理 24 道原题。使用随包缓存和默认配置时，终端末尾应包含这两行。
-
-```text
-Matched input and hidden-label checks: 10
-Seats 6 evaluated tasks 144 qualified 34
-```
-
-34 是示例买家在该场合计获得的严格合格题数。该外部买家测试使用原始价目和非均衡随机题序，主要用于确认接口运行正常。多场策略比较见[开发实验](#evaluation)。
-
-### 2. 查看结果
-
-| 文件 | 怎么读 |
-|---|---|
-| `results/replay/paired.csv` | 原题组和给定分解组各 5 行，比较席位 0 的答对数、合格数、支出和两次账单是否一致 |
-| `results/entries/raw_field.csv` | 每个席位一行。correct 为答对数，qualified 为严格合格数，cost 为实付微元，breaches 为至少一单违约的原题数 |
-| `results/offline/development/means.csv` | 离线路线统计。筛选 mu 的 swap00、swap10、swap01、swap11，依次比较按约、只换首单、只换末单和都换。费用按档位中位价估算 |
-
-### 3. 运行任务 1 的四策略对照
-
-```bash
-python -m study.benchmark development quick82 --world react --track raw --first 1901 --order 5901 --methods single4 pair49 single_ucb linucb
-```
-
-在允许策略换模的原题市场中，固定一组供给和任务流，比较单次采购、固定分工，以及关闭和开放拆单的 LinUCB。终端应显示 `markets-by-orders-by-rotations-by-methods 24`。输出文件为 `results/tournament/development/quick82/raw_react_b650_1901_o5901.csv`。24 行来自 4 种方法各轮换 6 席，每行汇总该席 24 题。每种方法都处理相同的 144 道题。
-
-运行名 `quick82` 决定输出目录。更换方法或增加供需流时换一个运行名，避免覆盖同名结果。这里仅运行一个组合，文末 50 × 5 的汇总另见随包结果。
-
-### 4. 接入自己的买家
-
-在第 1 步生成示例成绩后，复制 `study/client.py`，在副本中改写 `decide(view)`。每次从标准输入读取一行 JSON 观察，从 `lots` 选择动作，从 `offers` 选择匹配的店铺。输出一行 JSON，例如 `{"name":"stop","shops":[]}`。并行订单的店铺数须与该动作的 `lengths` 长度一致。每次输出后刷新缓冲区，调试信息写入标准错误。样例进程约定只读公开观察，运行环境未隔离本地文件。
-
-```bash
-cp study/client.py mybuyer.py
-cp results/entries/raw_field.csv results/entries/example_303.csv
-```
-
-编辑并保存 `mybuyer.py` 后，在相同场次和背景买家下运行。
-
-```bash
-python -m study.entry --access raw --seed 303 -- python mybuyer.py
-```
-
-比较 `results/entries/example_303.csv` 和新写入的 `results/entries/raw_field.csv`。同一席位先看合格题数，再对照答对数与支出。未改动示例策略时两份文件应完全相同。输出名仅由 access 和 peers 决定，更换种子或程序前也要另存结果。
-
 <a id="updates"></a>
 
-## 📅 更新记录
+## 📅 研究版更新记录
 
 | 日期 | 主要更新 |
 |:---:|---|
-| 2026&#8209;12&#8209;13 | **三国 82 店研究版（本地预览）**。用部分可观测随机博弈统一描述卖方履约、多单采购与买方评测。补充逐店报价、真实推理案例、六买家连续采购结果，以及停供备选和失信卖家检测协议。 |
+| 2026&#8209;12&#8209;14 | **三国 82 店 · 第二阶段**。完成 1,296 道原题的独立留出评价，提供两步买家示例和三组结果复算。 |
+| 2026&#8209;12&#8209;13 | **三国 82 店研究版**。用部分可观测随机博弈统一描述卖方履约、多单采购与买方评测。补充逐店报价、真实推理案例、六买家连续采购结果，以及停供备选和失信卖家检测协议。 |
 | 2026&#8209;12&#8209;06 | 新增下游任务 2「买家推荐与停供备选」、任务 3「失信卖家检测」，任务 1 加入独立留出与降档核验评测。 |
 | 2026&#8209;12&#8209;05 | 新增下游任务 1「固定预算下的连续采购」和同模型降档模拟。 |
 | 2026&#8209;12&#8209;04 | 扩至七国 94 店，新增多科目评测和三档服务。 |
@@ -157,6 +119,10 @@ python -m study.entry --access raw --seed 303 -- python mybuyer.py
 | 2026&#8209;11&#8209;30 | 新增题型质量分档、混合抽查和供给冲击测试。 |
 | 2026&#8209;11&#8209;29 | 新增买家反馈、质量披露及推荐与检测评测。 |
 | 2026&#8209;11&#8209;22<br>之前 | 搭建基础市场，接入本地模型、采购与审计策略。 |
+
+[卖方模拟器](#sellers) · [买方评测平台](#buyers) · [数学定义](#posg) · [市场运行](#market) · [连续采购及扩展任务](#tasks) · [评测方法](#evaluation) · [开发版安装](#development)
+
+> **版本说明**　下文保留三国版的市场机制、开发实验和扩展协议。开发版四策略对照用 96 道多跳题和 48 道财报题。上方[第二阶段](#heldout)采用另一批 1,296 道原题，每席 20 道多跳题和 4 道财报题。FanOutQA 和财报并行取值仅用于单独诊断。文中的 `study/`、`buyer-kit/` 和开发实验结果路径均相对于独立开发包。
 
 <a id="sellers"></a>
 
@@ -298,7 +264,7 @@ $$
 
 ## 部分可观测随机博弈
 
-研究版在 `study/engine.py` 中通过 `simulate()` 调度交易，买家通过 `select(view)` 返回动作。下面的定义描述这一过程。当前没有独立的 POSG 训练接口或均衡求解器。
+研究版在 `study/engine.py` 中通过 `simulate()` 调度交易，买家通过 `select(view)` 返回动作。下面的定义描述这一过程。此处描述开发包中的逐单模拟，接口不提供通用 POSG 训练或均衡求解。
 
 将一场有固定任务数的市场表示为有限时域、分阶段行动的部分可观测随机博弈（Partially Observable Stochastic Game，POSG）。
 
@@ -403,13 +369,13 @@ $$
 
 <a id="tasks"></a>
 
-## 🎯 下游任务
+## 🎯 连续采购与扩展任务
 
 <a id="continuous"></a>
 
-### 1. 固定预算下的连续采购 · 已实现，开发集已运行
+### 1. 固定预算下的连续采购 · 已完成独立留出评价
 
-[四策略命令](#quickstart)使用 96 道 MuSiQue 和 48 道 FinQA，均衡题序下每席分别处理 16 和 8 道。多跳题可购买改写和收尾。财报题在 raw 和 given 中开放整题与表格路线，不含并行取值。固定策略 `single4` 和 `pair49` 的区别仅作用于多跳题，财报均购买一次 9B 表格服务。
+[第二阶段结果与复算](#heldout)见上文。下方的[开发版四策略命令](#dev-quickstart)使用 96 道 MuSiQue 和 48 道 FinQA，均衡题序下每席分别处理 16 和 8 道。多跳题可购买改写和收尾。财报题在 raw 和 given 中开放整题与表格路线，不含并行取值。固定策略 `single4` 和 `pair49` 的区别仅作用于多跳题，财报均购买一次 9B 表格服务。
 
 **当前这一单值得升级吗？** 每次替换六个席位中的一位，另外五位保持策略不变，但可以对市场变化作出反应。六席轮换后汇总，确保每种方法面对同一组任务、地区限制和初始预算。执行器在内存中逐笔结算。四策略命令写出席位汇总，下面列出可由汇总计算的指标。
 
@@ -430,6 +396,9 @@ $$
 | 650 | 240 | +13 | +1 | +14 | −12 |
 
 紧预算下，升级组后续合计少答对 21 题，仅扣留同额资金的对照组少答对 20 题。两者比较的是合计差额。宽预算下，升级提高了答对总数，合格数却下降。两个指标分别反映内容和合同，不能互相替代。
+
+<details>
+<summary><strong>三国版扩展协议 · 推荐与停供备选、失信卖家检测（两项尚无三国版评分入口）</strong></summary>
 
 <a id="backup"></a>
 
@@ -472,6 +441,8 @@ $$
 
 **另有已运行的损害估计实验**（`results/evidence/audit_errors.csv` 中 posted、shift 的 mae 列）。 同一笔换模发生在首单和末单，内容损害可能不同。60 个开发场中，用稀疏抽检估计重排店铺角色前后六席合计内容损失的变化。在原价目条件下，将两个阶段混合估计的平均绝对误差为 3.56 题，分阶段计权后为 1.97 题。这里测量的是全场损失估计误差，不能当作查店命中率。
 
+</details>
+
 <a id="evaluation"></a>
 
 ## 如何区分模型能力、卖家履约和买家策略
@@ -493,9 +464,9 @@ $$
 
 $I<0$ 表示卖方策略削弱了开放拆单的收益。它不意味着拆单的净收益一定为负。将合格数换成答对数再算一次，可以检验排名变化有多少来自合同扣分。
 
-### 开发实验中的一个现象
+### 开发实验 · 同一个买家获得拆单权限会怎样
 
-每位买家连续处理 24 道题。下表给出同一 LinUCB 买家开放拆单后平均多获得的合格题数。
+这里保持 LinUCB 不变，只改变可购买的路线。上方[独立评价主比较](#heldout)对照两条固定路线，二者衡量的问题不同。每位买家连续处理 24 道题。下表给出同一 LinUCB 买家开放拆单后平均多获得的合格题数。
 
 | 双方可用的信息 | 全按约市场 | 策略市场 | 卖方策略对增量的影响 |
 |---|---:|---:|---:|
@@ -507,6 +478,86 @@ $I<0$ 表示卖方策略削弱了开放拆单的收益。它不意味着拆单�
 各列按未舍入结果分别取三位小数。原始差值见 `results/tournament/development/crossed_streams/summary/sensitivity.csv`，筛选 linucb 相对 single_ucb 的 valid 行。
 
 这组结果来自 96 道 MuSiQue 和 48 道 FinQA，交叉改变 50 个供给流与 5 个任务流。多次回放重复使用同一批原题与回答。价格、成本、抽检与卖方行为是模拟情景，无法用来估计商业平台的违规率。
+
+<a id="development"></a>
+
+<details>
+<summary><strong>三国 82 店开发版安装、四策略实验和接入自己的买家（需另备开发包）</strong></summary>
+
+## 📦 开发包安装
+
+开发实验的完整回放需要独立研究包 `TokenMarket-DB27-private.zip`。研究包中的执行器和交付缓存单独提供。以下命令在 Linux、Python 3.12.13 上验证，使用 Bash、unzip 和 Python 的 venv 模块。安装依赖需可用的软件包源或本地缓存。回放只用 CPU，无需模型权重或 API 密钥。
+
+只想看一次下单和续单时，完成解压并进入研究包根目录后，即可跳到[两步买家示例](#example)。该示例只用 Python 标准库。
+
+在服务器上进入存放 `TokenMarket-DB27-private.zip` 的目录，将研究包解压到尚未使用的工作目录。回放会写入该副本的 `results/`，保留原包即可随时查看原始结果。
+
+```bash
+unzip TokenMarket-DB27-private.zip -d market82-run
+cd market82-run/TokenMarket-DB27
+python3.12 -m venv .venv
+source .venv/bin/activate
+python -m pip install -r requirements.txt
+```
+
+研究包根目录包含 `study/`、`assets/`、`work/` 和 `requirements.txt`。其中 `assets/market82_multi_order.yaml` 提供店铺、席位与通道配置，实际启用的行为和预算由 `study/supply.py` 和运行入口指定，`assets/shop_tariffs82.csv` 提供报价，`work/raw/` 与 `work/given/` 保存原题组和给定分解组的交付。后续命令均在这个根目录运行。重新打开终端时，先回到该目录并执行 `source .venv/bin/activate`。
+
+<a id="dev-quickstart"></a>
+
+## 🚀 开发包快速开始
+
+### 1. 检查交付缓存并运行示例买家
+
+```bash
+export PYTHONPATH="$PWD"
+export TOKEN_MARKET_DATA="$PWD/data"
+export OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1 NUMEXPR_NUM_THREADS=1
+python -m study.replay
+```
+
+程序先复算固定路线，再用打乱的基价和均衡题序，在两种信息条件下各检查五条策略。检查时关闭内容回执，翻转隐藏判分并修改未购输出，要求成交记录保持一致。随后在开发场 303 中，让示例买家轮流替换六个席位，每个席位处理 24 道原题。使用随包缓存和默认配置时，终端末尾应包含这两行。
+
+```text
+Matched input and hidden-label checks: 10
+Seats 6 evaluated tasks 144 qualified 34
+```
+
+34 是示例买家在该场合计获得的严格合格题数。该外部买家测试使用原始价目和非均衡随机题序，主要用于确认接口运行正常。多场策略比较见[开发实验](#evaluation)。
+
+### 2. 查看结果
+
+| 文件 | 怎么读 |
+|---|---|
+| `results/replay/paired.csv` | 原题组和给定分解组各 5 行，比较席位 0 的答对数、合格数、支出和两次账单是否一致 |
+| `results/entries/raw_field.csv` | 每个席位一行。correct 为答对数，qualified 为严格合格数，cost 为实付微元，breaches 为至少一单违约的原题数 |
+| `results/offline/development/means.csv` | 离线路线统计。筛选 mu 的 swap00、swap10、swap01、swap11，依次比较按约、只换首单、只换末单和都换。费用按档位中位价估算 |
+
+### 3. 运行任务 1 的四策略对照
+
+```bash
+python -m study.benchmark development quick82 --world react --track raw --first 1901 --order 5901 --methods single4 pair49 single_ucb linucb
+```
+
+在允许策略换模的原题市场中，固定一组供给和任务流，比较单次采购、固定分工，以及关闭和开放拆单的 LinUCB。终端应显示 `markets-by-orders-by-rotations-by-methods 24`。输出文件为 `results/tournament/development/quick82/raw_react_b650_1901_o5901.csv`。24 行来自 4 种方法各轮换 6 席，每行汇总该席 24 题。每种方法都处理相同的 144 道题。
+
+运行名 `quick82` 决定输出目录。更换方法或增加供需流时换一个运行名，避免覆盖同名结果。这里仅运行一个组合，文末 50 × 5 的汇总另见随包结果。
+
+### 4. 接入自己的买家
+
+在第 1 步生成示例成绩后，复制 `study/client.py`，在副本中改写 `decide(view)`。每次从标准输入读取一行 JSON 观察，从 `lots` 选择动作，从 `offers` 选择匹配的店铺。输出一行 JSON，例如 `{"name":"stop","shops":[]}`。并行订单的店铺数须与该动作的 `lengths` 长度一致。每次输出后刷新缓冲区，调试信息写入标准错误。样例进程约定只读公开观察，运行环境未隔离本地文件。
+
+```bash
+cp study/client.py mybuyer.py
+cp results/entries/raw_field.csv results/entries/example_303.csv
+```
+
+编辑并保存 `mybuyer.py` 后，在相同场次和背景买家下运行。
+
+```bash
+python -m study.entry --access raw --seed 303 -- python mybuyer.py
+```
+
+比较 `results/entries/example_303.csv` 和新写入的 `results/entries/raw_field.csv`。同一席位先看合格题数，再对照答对数与支出。未改动示例策略时两份文件应完全相同。输出名仅由 access 和 peers 决定，更换种子或程序前也要另存结果。
 
 <a id="example"></a>
 
@@ -525,7 +576,9 @@ python3 -I buyer-kit/buyer.py buyer-kit/raw.json < buyer-kit/sample.jsonl
 {"name": "finish3", "shops": ["v29"]}
 ```
 
-第一步向 v20 购买问题改写，第二步向 v29 购买收尾。两条输入已预先保存，不会因更改首单策略而重新生成。若要让首单影响后续问题、费用与余额，请使用[完整市场入口](#quickstart)。
+第一步向 v20 购买问题改写，第二步向 v29 购买收尾。两条输入已预先保存，不会因更改首单策略而重新生成。若要让首单影响后续问题、费用与余额，请使用[完整市场入口](#dev-quickstart)。
+
+</details>
 
 ---
 
