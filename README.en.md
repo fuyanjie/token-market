@@ -2,13 +2,23 @@
 
 [中文](README.md) · **English**　|　[Market rules](docs/market.md) · [Buyer API](docs/buyers.md) · [Results](experiments/b2/README.md) · [Data and licenses](access/README.md)
 
-**One budget, 40 tasks. When is another model call worth buying?**
+**A benchmark for buying LLM inference in dynamic markets**
 
-Token Market evaluates policies that buy LLM inference. You choose a provider, decide whether to split the task, and decide when to stop. Six buyers compete for limited capacity. Each buyer pays for all 40 tasks from one wallet.
+Token Market combines a reproducible cross-border market simulator with a benchmark for buyer policies. Run buyers under matched market conditions to compare how they choose providers, split tasks, verify answers and save money for later tasks.
 
-> **[Walk through a financial report](#three-orders-for-one-report)** · Two stores answer five of six questions. Should you pay a third store to fill the gap? Even a correct reply can cost you the entire task’s credit if the store breaks its contract.
+> **Buyers cannot see the correct answer or fully verify what the seller delivered. How can they spend a fixed budget to get more correct answers from providers that honor their contracts?**
 
-[Evaluation](#buyer-evaluation) · [Six buyers](#six-buyer-seats) · [Market rules](#how-the-market-works) · [Submit a buyer](#evaluate-your-own-buyer)
+![Sellers quote prices and deliver answers. Buyers place and revise orders. The platform settles transactions and audits sellers. The evaluator independently scores each wallet.](assets/market-overview-en.png)
+
+**How does one purchase change the next decision?**
+
+1. **[Strategic seller simulator](#how-the-market-works)**　Stores can offer the same model at different prices and on different terms. Switching providers shifts demand. Delivery costs and the risk of penalties influence whether a seller honors its contract.
+2. **[Multi-order procurement for complex tasks](#multi-order-procurement-example)**　Two stores answer five of six questions about a financial report. The buyer can stop or pay another store to check the missing item. An extra order uses capacity that other buyers compete for and leaves less money for the next task.
+3. **[Buyer evaluation](#buyer-evaluation)**　Each policy takes one of six seats in turn while the other five buyers compete. The platform applies settlement, audit and disclosure rules. The evaluator independently checks answers and fulfillment, then compares scores and spending across 40-task wallets.
+
+The research experiments use real model responses with simulated transactions and oversight. The offline demo below uses synthetic tasks and simulated replies.
+
+[Quick start](#run-the-benchmark-locally) · [Six buyers](#six-buyer-seats) · [Submit a buyer](#evaluate-your-own-buyer) · [Research results](#research-results)
 
 ## Run the benchmark locally
 
@@ -66,9 +76,13 @@ The four baselines above compare procurement methods. The six policies below gen
 
 Tiers 1–4 reflect increasing prices. Quality can vary within and across tiers. Buyers minimize the reservation among feasible offers given tier, access, capacity and funds. Final charges depend on delivery. In the baseline, seat 3 can buy only from Singapore and Brazil. `screen` can detect a missing field without knowing whether a reported number is correct. [Buyer code](market82/buyers.py)
 
-## Three orders for one report
+## Multi-order procurement example
+
+### Three orders for one report
 
 Adapted from [the first table and six questions in the TAT-QA training set](https://github.com/NExTplusplus/TAT-QA/blob/870accc41953dcde885aabeb963d94aabdc0fbc3/dataset_raw/tatqa_dataset_train.json#L1-L142) by Zhu et al. ([CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)). We paraphrase and group the questions below. **The figures and labels come from the source, and prices from the benchmark. Receipts and token counts are illustrative. No model was run for this example.**
+
+![Two parallel orders leave one of six questions unanswered. The buyer can stop or pay a third store to fill the gap.](assets/procurement-example-en.png)
 
 | Item | Requested information | Evaluator reference |
 |---|---|---|
