@@ -35,7 +35,7 @@ Transfer = tn + ts + to. Of its 4,400 tasks across 1,100 clusters, 186 are origi
 
 Run `python3 -I -B examples/check_results.py` in the package directory. Only the Python standard library and aggregate tables are needed. To redraw the wallet figures into a **new** directory, run `python3 -I -B examples/wallet_figure.py --out ../wallet-figures`. The paired intervals are read from the archive. The script checks the data and draws the figure without refitting a buyer or rerunning a market. The `shared` command uses compliant sellers and 12,000 simulated micro-CNY by default. The audited results instead use 7,600, 15,200 or 30,400 per 40 tasks. Fee differences are means per task.
 
-本版本沿用 V12 R3。15 种方法都用全部 4,400 题计算，Dynamic 只展示经济设置。费用按每题模拟微元计算，钱包得分按每 40 题全链履约且答对的数量计算。费用筛选使用已记录的均值。记忆实验的 2,000 道新材料题已包含在开放复验中。[中文方法说明](METHODS.md)
+15 种方法都用全部 4,400 题计算，Dynamic 只展示经济设置。费用按每题模拟微元计算，钱包得分按每 40 题全链履约且答对的数量计算。费用筛选使用已记录的均值。记忆实验的 2,000 道新材料题已包含在开放复验中。[中文方法说明](METHODS.md)
 
 ## Open research arrays
 

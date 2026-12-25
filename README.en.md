@@ -203,7 +203,7 @@ The last three splits contain **4,400 tasks in 1,100 material clusters**, or 30.
 
 **MasRouter has the highest accuracy among the 15 buyers shown. Dynamic spends less.** MasRouter gets 55.29% correct at a mean cost of 318.89 simulated micro-CNY per task. Dynamic gets 54.35% at 226.05. The difference in spending is 92.84 per task, computed before rounding.
 
-In V12 R3, four basic controls, nine literature methods and two proposed buyers share **4,400 open evaluation tasks from 1,100 material clusters**. Each task has 1,000 simulated micro-CNY with stepwise holds, settlement and refunds. We report one setting per method. Dynamic uses the cost-sensitive policy. The literature methods are restricted adaptations. Method names link to their papers. The [method guide](docs/METHODS.en.md) details differences in supervision, menus and missing native steps.
+Four basic controls, nine literature methods and two proposed buyers share **4,400 open evaluation tasks from 1,100 material clusters**. Each task has 1,000 simulated micro-CNY with stepwise holds, settlement and refunds. We report one setting per method. Dynamic uses the cost-sensitive policy. The literature methods are restricted adaptations. Method names link to their papers. The [method guide](docs/METHODS.en.md) details differences in supervision, menus and missing native steps.
 
 ![Accuracy and cost for the 15 displayed methods. Six observed Pareto frontier points are green.](assets/cost-en.png)
 
@@ -253,7 +253,15 @@ In the public shared market, seat 0 runs your buyer. Seats 1, 3 and 5 buy direct
 
 **Public replay and archived research use different conditions.** The public `shared` track defaults to 12,000 micro-CNY per seat with full compliance. The chart uses the archived audited market. Six seats share supply and each handles 40 tasks. The standard wallet is 15,200 micro-CNY per seat. The other budgets are half and twice this amount. All 24 rotations reuse the same tasks.
 
-![Changes in wallet scores and fees for Dynamic versus Solo. The half-budget fee interval crosses zero.](assets/wallet-en.png)
+![Changes in wallet scores and fees for Dynamic versus Solo. The half-budget fee interval crosses zero.](assets/six-seats-en.png)
+
+Dynamic minus Solo, with 95% confidence intervals in brackets. Budgets and fees are in simulated micro-CNY. [Open vector chart](assets/wallet-en.svg)
+
+| Budget per seat | Score difference per 40 tasks | Fee difference per task |
+| ---: | ---: | ---: |
+| 7,600 | +2.77 [+2.37, +3.17] | −1.76 [−5.26, +1.73] |
+| 15,200 | +0.86 [+0.41, +1.31] | −27.50 [−32.33, −22.72] |
+| 30,400 | +0.86 [+0.41, +1.31] | −27.50 [−32.33, −22.72] |
 
 At standard budget, Dynamic gains 0.86 qualified answers per 40 tasks and saves 27.50 micro-CNY per task relative to Solo. At half budget, it gains 2.77 and saves 1.76, with a 95% interval of −5.26 to +1.73 for the fee difference. The standard-budget joint test of quality, spending and safeguards including compliance gives p ≈ 0.058 after adjustment for four exploratory comparisons. This misses the 0.05 threshold. The six additional adaptations were evaluated under fixed service only. [Paired intervals](data/wallet.csv) · [Joint test](data/economic.csv) · [Plot script](examples/wallet_figure.py)
 
@@ -310,7 +318,7 @@ To rerun just the six additional adaptations, use a fresh output directory. The 
 python3 -I -B tm.py train-six --workers 4 --out ../six
 ```
 
-[Six-method protocol](extensions/protocol.json) · [Development selection](data/extra_dev_selection.csv) · [Calls and adoption](data/extra_decisions.csv) · [Reproduction notes](docs/METHODS.en.md) · [Versions and hashes](data/fixed_provenance.json)
+[Six-method protocol](extensions/protocol.json) · [Development selection](data/extra_dev_selection.csv) · [Calls and adoption](data/extra_decisions.csv) · [Reproduction notes](docs/METHODS.en.md) · [Provenance and hashes](data/fixed_provenance.json)
 
 | Command | Purpose |
 |---|---|
