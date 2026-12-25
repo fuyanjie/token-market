@@ -1,0 +1,13 @@
+# Keep checksummed files byte-identical across Git checkouts.
+*.md text eol=lf
+*.py text eol=lf
+*.html text eol=lf
+*.svg text eol=lf
+*.json text eol=lf
+*.txt text eol=lf
+LICENSE text eol=lf
+.gitattributes text eol=lf
+SHA256SUMS text eol=lf
+data/*.csv -text
+open/*.npz binary
+open/*.gz binary

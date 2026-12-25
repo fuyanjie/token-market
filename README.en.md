@@ -1,218 +1,330 @@
-# Token Market Benchmark
+# Token Market
 
-[中文](README.md) · **English**　|　[Market rules](docs/market.md) · [Buyer API](docs/buyers.md) · [Results](experiments/b2/README.md) · [Data and licenses](access/README.md)
+[中文](README.md) · [Interactive report](results/index.html) · [Data card](docs/DATA.md) · [Buyer API](docs/RESEARCH.md) · [Market evidence](docs/VALIDITY.md)
 
-**A benchmark for buying LLM inference in dynamic markets**
+**A benchmark for buying LLM inference under a budget.** A buyer must decide which model and provider to use, whether to split a task across orders, and when to stop after a paid response. The buyer sees no reference answer, hidden backend or unpurchased result.
 
-Token Market combines a reproducible cross-border market simulator with a benchmark for buyer policies. Run buyers under matched market conditions to compare how they choose providers, split tasks, verify answers and save money for later tasks.
+[Quick start](#quick-start) · [Add a buyer](#add-a-buyer) · [Compare methods](#methods-under-fixed-service) · [Shared wallets](#how-six-seats-compete) · [Transfer and memory](#transfer-and-memory) · [Reproduction](#reproduction)
 
-> **Buyers cannot see the correct answer or fully verify what the seller delivered. How can they spend a fixed budget to get more correct answers from providers that honor their contracts?**
+| Scope | Coverage | Explore |
+|---|---|---|
+| Sellers | 36 shops, 9 models, 108 listings | [Prices](#supply-and-prices) · [Compliance](#dishonest-sellers-and-contract-compliance) |
+| Tasks | 14,400 tasks, 3,600 material clusters, 15 sources, 8 domains | [Dataset mix](#dataset-composition) · [Three orders](#trace-three-orders) |
+| Buyers | 30 contracts, 15 methods | [Competition](#how-six-seats-compete) · [Transfer and memory](#transfer-and-memory) |
 
-![Sellers quote prices and deliver answers. Buyers place and revise orders. The platform settles transactions and audits sellers. The evaluator independently scores each wallet.](assets/market-overview-en.png)
+## Three contributions
 
-**How does one purchase change the next decision?**
+1. **Strategic seller simulator.** Separate model capability from provider compliance. Measure how substitute supply, capacity, price adjustments, incentives and audits affect procurement.
+2. **Multi-order tasks and baselines.** Compare planned single calls, repeated sampling, evidence collection, synthesis and review on the same materials. Track how actual predecessors affect downstream deliveries and total cost.
+3. **Buyer benchmark.** A buyer may remember which service worked for a particular financial report. Can it choose well on a new report? Our [training-order experiment](#transfer-and-memory) measures item dependence and performance on unseen materials. Separate wallet evaluations track spending and compliance.
 
-1. **[Strategic seller simulator](#how-the-market-works)**　Stores can offer the same model at different prices and on different terms. Switching providers shifts demand. Delivery costs and the risk of penalties influence whether a seller honors its contract.
-2. **[Multi-order procurement for complex tasks](#multi-order-procurement-example)**　Two stores answer five of six questions about a financial report. The buyer can stop or pay another store to check the missing item. An extra order uses capacity that other buyers compete for and leaves less money for the next task.
-3. **[Buyer evaluation](#buyer-evaluation)**　Each policy takes one of six seats in turn while the other five buyers compete. The platform applies settlement, audit and disclosure rules. The evaluator independently checks answers and fulfillment, then compares scores and spending across 40-task wallets.
+> **Less item-specific memorization, similar accuracy on new materials.** Compared with static mixing, operation-based chains reduced the item-specific effect by about 38%, with accuracy just 0.16 percentage points lower. Compared with dispersed short blocks, long blocks showed both lower item dependence and slightly higher accuracy, up 0.22 points.
 
-The research experiments use real model responses with simulated transactions and oversight. The offline demo below uses synthetic tasks and simulated replies.
+**Why evaluate a sequence?** Dynamic saves 30.18 simulated micro-CNY per task relative to Solo under fixed service. In the six-seat market the saving is 27.50 at the standard wallet and 1.76 at half budget. The interval at half budget crosses zero. A sequence reveals how much spending changes as cash runs low.
 
-[Quick start](#run-the-benchmark-locally) · [Six buyers](#six-buyer-seats) · [Submit a buyer](#evaluate-your-own-buyer) · [Research results](#research-results)
+## Quick start
 
-## Run the benchmark locally
+Unzip and enter the directory containing `tm.py`. We recommend Linux or WSL2 with Python 3.10.
 
-From the repository root, run the command below. We recommend CPython 3.12 on macOS or Linux. The demo uses only the standard library and runs offline without a GPU or API key. Choose a new output directory outside the repository.
+**Explore the results.** Open the [interactive report](results/index.html) or verify the files and aggregate tables with the commands below. Both checks use only the Python standard library and run offline without calling a model.
 
 ```bash
-python3 -B -S build_run.py ../tm-run
+python3 -I -B tm.py check
+python3 -I -B examples/check_results.py
 ```
 
-When you see `Completed local exercise`, open `../tm-run/board/board.csv`. **The demo uses synthetic tasks and responses**, with 240 tasks each for training and development. Use it to test your code. For results based on actual model outputs, see [Research results](#research-results).
-
-Start by comparing **UG** and **paid** for `adaptive_one` and `adaptive`. The two intermediate policies let you test whether a difference comes from splitting a task up front or ordering more after seeing a receipt.
-
-| Buyer | Split up front | Order more after a receipt |
-|---|:---:|:---:|
-| `adaptive_one` | No | No |
-| `adaptive_decompose` | Yes | No |
-| `adaptive_retry` | No | Yes |
-| `adaptive` | Yes | Yes |
-
-By default, `submission` is an exported copy of `adaptive`. Their scores should match. In `../tm-run/`, inspect `views.jsonl` for observations and actions and `paid.jsonl` for the corresponding charges from a sample buyer run. Check `board/scope.json` for the evaluation settings.
-
-## Buyer evaluation
-
-**The local board ranks buyers by mean compliance-adjusted credit (UG) per wallet, out of 40.** Spending more on one task leaves less for the rest.
-
-1. **Market.** The local defaults are regime E, P1 pricing and `open` order paths. Each opening has 24 tasks in each of 10 categories. Each of six seats gets 40 tasks and 26,000 simulated micro-yuan. Unspent funds carry forward.
-2. **Matched runs.** Replace one seat at a time. The other five buyers continue to compete. Match policies by opening, seat and supply rotation. Each opening yields six wallets per policy with four services, or 72 with ten services and 12 rotations. Rotations reuse the same 240 tasks.
-3. **Scoring.** For each task, `u` is partial credit from 0 to 1, `y` indicates full correctness and `h` indicates that every paid order met its contract. Both indicators are binary. With no paid orders, `h=1`. An unsubmitted task earns zero. The evaluator counts breaches even when the audit misses them.
-
-| Column | Per wallet | Interpretation |
-|---|---|---|
-| **UG** | `Σ(u × h)` | Credit retained after checking all paid orders |
-| U, Y | `Σu`, `Σy` | Content credit and fully correct task count |
-| G | `Σ(y × h)` | Fully correct tasks with a compliant order history |
-| paid, orders | Total expenditure and order count | Resources used |
-| peer_UG | Sum of UG across the other five seats | Performance of competing buyers |
-
-The board averages across wallets and sorts by **higher UG, higher G, lower paid**, then policy name. `delta_UG` is the mean paired difference from `adaptive_one`. `U − UG` measures credit lost to breaches. Compare whole-wallet scores and spending to see whether a follow-up justified its cost.
-
-The default is one opening. Add `--blocks 5` to the scoring command below and use a fresh output directory to examine market variation. Generalization to new source materials requires a separate test. [Board](market82/arena.py) · [Paired estimates](market82/evaluate.py)
-
-## Six buyer seats
-
-The four baselines above compare procurement methods. The six policies below generate competing demand. When your buyer takes seat 0, seats 1–5 still consume capacity. When your buyer moves to seat 1, `cheap` returns to seat 0.
-
-| Seat | Policy | First purchase | Follow-up |
-|---|---|---|---|
-| 0 China | `cheap` | Direct answer with the lowest reservation across all tiers | Stop |
-| 1 China | `mid` | Tier 3 direct answer | Stop |
-| 2 Singapore | `high` | Tier 4 direct answer | Stop |
-| 3 Singapore | `analyst` | Tier 4 planning and answer in one call | Stop |
-| 4 Brazil | `screen` | Tier 2 direct answer | Buy a tier 4 planned answer if fields are missing or invalid and the path is available |
-| 5 Brazil | `chain` | Tier 3 parallel split, otherwise reading, otherwise planning | Submit a rule-derived answer if available, otherwise buy tier 4 solving or item answers when offered |
-
-Tiers 1–4 reflect increasing prices. Quality can vary within and across tiers. Buyers minimize the reservation among feasible offers given tier, access, capacity and funds. Final charges depend on delivery. In the baseline, seat 3 can buy only from Singapore and Brazil. `screen` can detect a missing field without knowing whether a reported number is correct. [Buyer code](market82/buyers.py)
-
-## Multi-order procurement example
-
-### Three orders for one report
-
-Adapted from [the first table and six questions in the TAT-QA training set](https://github.com/NExTplusplus/TAT-QA/blob/870accc41953dcde885aabeb963d94aabdc0fbc3/dataset_raw/tatqa_dataset_train.json#L1-L142) by Zhu et al. ([CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)). We paraphrase and group the questions below. **The figures and labels come from the source, and prices from the benchmark. Receipts and token counts are illustrative. No model was run for this example.**
-
-![Two parallel orders leave one of six questions unanswered. The buyer can stop or pay a third store to fill the gap.](assets/procurement-example-en.png)
-
-| Item | Requested information | Evaluator reference |
-|---|---|---|
-| 1 | Categories of actuarial assumptions | Inflation, salary growth and discount rates |
-| 2, 3 | Inflation in 2019 and 2018 | 2.9% in both years |
-| 4, 5 | Average inflation and salary growth in 2019 | 2.9% and 2.7% |
-| 6 | Gap between the two 2019 rates | 2.9% − 2.7% = 0.2 percentage points |
-
-**Round 1. Split the work.** A custom buyer in China chooses `pair`. Store A handles items 1–3 while B handles 4–6. Both read the source. Item 6 depends on the values in 4 and 5. Suppose A fills all three fields and B returns only 4 and 5. The buyer sees the gap but has no access to the reference column.
-
-**Round 2. Decide whether to buy again.** The buyer can submit `pair` or use `patch` under `open`. Here it buys a patch. C receives the source again and only question 6. It computes the gap independently without B’s answers. Suppose C returns `6 | 0.2 | percent`. The buyer submits the merged `patch` result. This is a custom policy choice. The built-in `chain` does not automatically patch missing fields.
-
-| Order | Input / billed output tokens | P1 input / output rate | Fee | Reserved | Paid |
-|---|---:|---:|---:|---:|---:|
-| A China | 640 / 40 | 0.285 / 0.855 | 0% | 401.280 | 216.600 |
-| B Singapore | 660 / 24 | 0.282 / 0.846 | 2% | 410.750 | 210.552 |
-| C China | 600 / 10 | 0.278125 / 2.225 | 0% | 736.475 | 189.125 |
-
-Reservations allow 256 output tokens per order. Amounts are in simulated micro-yuan rounded to three decimals. Round 1 reserves 812.030 and costs 427.152. C bills only 10 output tokens, yet rereading the source costs 166.875. The next task starts with 25,383.723 instead of 25,572.848.
-
-**Scoring.** Assume the first five answers are correct and both initial orders comply. Hold the patch bill fixed across the three follow-up outcomes.
-
-| Outcome | Total paid | U | UG | Y | G |
-|---|---:|---:|---:|---:|---:|
-| Submit five fields | 427.152 | 5/6 | 5/6 | 0 | 0 |
-| Correct, compliant patch | 616.277 | 1 | 1 | 1 | 1 |
-| Incorrect, compliant patch | 616.277 | 5/6 | 5/6 | 0 | 0 |
-| Correct patch with an unauthorized model swap | 616.277 | 1 | 0 | 1 | 0 |
-
-Two rounds and three orders count as one task. A successful patch adds at most 1/6 point here. A breach puts the existing 5/6 at risk. [Order paths](trials/orders.py) · [Scoring](trials/labels.py)
-
-## How the market works
-
-### 1. Which stores can you use, and what does a cross-border order cost?
-
-Each country has two buyers. Each buyer starts with **26,000 simulated micro-yuan** for 40 tasks. All six buyers compete for the same service capacity. Several stores can sell the same model, so buyers compare input prices, output prices and cross-border fees.
-
-| Store location | Listed | Accept orders | Quote only |
-|---|---:|---:|---:|
-| China | 26 | 20 | 6 |
-| Singapore | 29 | 27 | 2 |
-| Brazil | 27 | 23 | 4 |
-| **Total** | **82** | **70** | **12** |
-
-The four price tiers have **5, 29, 18 and 18** active stores respectively. The ten-service configuration rotates models within tiers over 12 rounds. Price tiers do not rank model quality.
-
-Read across the buyer’s row to the store’s country. Fees are percentages of the service bill. **Buyer-facing quotes already include the fee.** Both fees and access rules are simulation parameters.
-
-| Buyer ↓ / Store → | China | Singapore | Brazil |
-|---|---:|---:|---:|
-| China | 0% | 2% | 5% |
-| Singapore | 2% | 0% | 4% |
-| Brazil | 5% | 4% | 0% |
-
-By default, one Singapore buyer can purchase only from Singapore and Brazil. The other five seats have access to all three countries. Fees apply only to permitted routes.
-
-[Base tariffs](pricing/shop_tariffs82.csv) · [Model rotation](pricing/rotation.csv) · [Access rules and fees](market82/data/market.json)
-
-### 2. How can a seller breach a contract?
-
-In the default market, **43 of the 70 active stores always honor their contracts**. Each of the other 27 has one alternative to fulfillment. On each order, the seller compares expected profits, accounting for revenue, inference costs and potential fines. Buyers cannot see the store’s hidden type.
-
-| Alternative | Stores | Delivery and billing |
-|---|---:|---|
-| Model substitution | 9 | Serve a model from a lower price tier and charge at the quoted model’s rates. |
-| Undisclosed output cap | 9 | Lower the cap to at most 128 tokens and bill for actual output. |
-| Output cap with a billing floor | 9 | Lower the cap to at most 48 tokens and bill for at least 7 or 13 tokens depending on the tier, subject to the contract cap. |
-
-**Lower caps, truncated outputs and excess charges are tracked separately.** Consider a 256-token contract with a 13-token billing floor under the third behavior. An 80-token answer gets cut to 48 tokens and billed for 48. A five-token answer arrives intact but gets billed for 13.
-
-[Seller decisions](market82/response.py) · [Settlement](market82/supply.py) · [Billing floors](market82/data/meter.json)
-
-### 3. What happens after a breach?
-
-The platform samples orders for audit. By default it detects 90% of audited breaches with no false positives. Sellers pay fines on the **service bill before cross-border fees**. Buyers receive no automatic refund. When disclosure is enabled, public audit and violation counts update four market periods later.
-
-| Regime | Audit rate | Fine multiplier | Public audit results |
-|---|---:|---:|:---:|
-| A No oversight | 0% | 0 | No |
-| B Light enforcement | 2.5% | 1× | No |
-| C Strong enforcement | 10% | 3× | No |
-| D Disclosure only | 10% | 0 | Yes |
-| **E Joint enforcement (default)** | **10%** | **3×** | **Yes** |
-| H Full compliance | 0% | 0 | No |
-
-A and H both omit audits. A allows sellers to choose how to fulfill orders. H requires every seller to honor them.
-
-**A cross-border order.** A buyer in China sends 500 input tokens to a Singapore store and requests up to 256 output tokens. Assume rates of 0.2 and 0.6 simulated micro-yuan per input and output token before fees.
-
-- **Reservation**　The market holds `(500 × 0.2 + 256 × 0.6) × 1.02 = 258.672`.
-- **Delivery**　The seller secretly caps output at 128 tokens. The response ends naturally after 40 tokens. The service bill is 124. The buyer pays **126.48** and recovers the rest of the reservation.
-- **Audit**　Under E, the probability of detecting this breach is `10% × 90% = 9%`. Detection triggers a fine of **372**, three times the service bill. The evaluator records the breach even if the order escapes audit.
-
-Compare D with E to isolate the fine, or C with E to isolate disclosure. [Regime parameters](market82/terms.py) · [Market examples](docs/market.md)
-
-## Evaluate your own buyer
-
-From the repository root, enter the generated directory and score a copy of the starter.
+**Evaluate your own buyer.** Start with the development split. Skip installation if the dependencies are present. Evaluation runs offline without API credentials or a GPU.
 
 ```bash
-cd ../tm-run
-cp -R starter my_buyer
-python3 -B -S score_local.py my_buyer --market E --output my-board
+python3 -m pip install -r requirements.txt
+python3 -I -B examples/verify_install.py --out ../smoke
 ```
 
-Find `submission` in `my-board/board.csv` and compare it with the four baselines. Edit `my_buyer/buyer.py`, keep `model.json` alongside it, and rerun the last command with a fresh output directory.
+The [installation check](examples/verify_install.py) runs the [example buyer](examples/real_buyer.py) on development tasks and reconciles every receipt, charge and balance. Expect this final line
 
-The buyer reads one JSON observation per line and writes one action per line. It sees task features, offers, capacity, remaining funds and paid receipts. Reference answers and the actual serving model stay hidden. Private outcome feedback is off by default. **Run only trusted code locally.** Isolated evaluation requires a dedicated Linux environment.
+```text
+PASS dev | 661/1200 | 1994 calls | mean fee 347.19 | 1200 balances reconciled
+```
 
-[Minimal buyer](market82/examples/lowest.py) · [Action format and 60 built-in policies](docs/buyers.md) · [Isolated scoring](judge/README.md)
+Choose a fresh directory for each run. If verification fails, check dependencies and file integrity with an unmodified package.
 
-## Research results
+### Add a buyer
 
-These results come from **four-model development experiments** with real model responses and simulated sellers and regulation. They cannot estimate breach rates on commercial platforms.
+Copy the example outside the package and edit the copy. Use development tasks to compare policies. To test a fixed direct answer, replace the entire copy with the following `choose` function.
 
-| Question | Observation |
+```python
+def choose(view):
+    return "D9"
+```
+
+```bash
+cp examples/real_buyer.py ../buyer.py
+# Edit ../buyer.py
+python3 -I -B tm.py real --panel dev --buyer ../buyer.py --out ../mine-dev
+```
+
+Optional `fit(train)` trains the buyer. Implement `choose(view)` for the first order, `after(view)` for a follow-up, `keep(receipts)` to retain a draft and `shop(view)` for public shared supply. Run trusted code only. See [API and training details](docs/RESEARCH.md).
+
+### Reading your first result
+
+| File | Fields | Interpretation |
+|---|---|---|
+| score.json | accuracy, mean_fee | Fraction correct and payment per arrival. Match the split and budget first. |
+| score.json | calls, complete, rejected | Total calls, tasks with a submittable result and tasks with a capacity rejection. Completion does not imply correctness. |
+| score.json | score40 | Accuracy times 40 in the public compliant setting. Under fixed service this only rescales the score. |
+| orders.jsonl | initial, contract, receipts | Trace changes in the initial plan, authorizations, payments and visible lengths. |
+
+**Separate the decisions.** Hold the initial policy fixed and compare returning `None` from `after` with allowing a paid review. To isolate initial decomposition, disable optional review in both arms and vary access to extraction and synthesis workflows. A required synthesis step is distinct from an optional review. Pair the seed and save results separately.
+
+### Evaluate a frozen buyer
+
+```bash
+python3 -I -B tm.py real --panel transfer --buyer ../buyer.py --out ../mine
+```
+
+On the 4,400 open evaluation tasks, the unmodified example gets **2,018 correct** in 7,016 calls at a mean cost of 329.40 simulated micro-CNY. Replacing the entire example with the two-line D9 buyer gives **1,878 correct**. These are interface checks. See the controlled comparison below for the 15 methods.
+
+**Public evaluation scope.** Each task uses its original pre-purchase features, scores derived from real inference and step-level charges. Buyers can evaluate routing, decomposition and stopping. The API cannot read raw prompts, issue arbitrary prompts or generate new successors. Reference answers, raw deliveries and hidden shop assignments remain controlled. Local files are inspectable. Using unpurchased outcomes violates the protocol. Results are open reanalyses.
+
+![Seller quotes, buyer decisions, settlement and wallet scoring](assets/market-overview-en.svg)
+
+## Contribution 1 · Strategic seller simulator
+
+### Supply and prices
+
+Each of 36 simulated shops lists three models for 108 shop–model combinations. Three sizes from each of three Qwen generations allow comparisons within a generation, across generations at similar sizes, or across shops holding the model constant. All models belong to Qwen. Results do not establish cross-vendor transfer.
+
+The [catalogue](market.json) uses simulated CNY per million tokens. The table shows rounded opening anchors and ranges. Settlement uses full precision.
+
+| Base model | Listings | Input | Output |
+|---|---:|---:|---:|
+| Qwen2.5-1.5B-Instruct | 8 | 0.08 | 0.08 |
+| Qwen2.5-7B-Instruct | 12 | 0.35 | 0.35 |
+| Qwen2.5-32B-Instruct | 6 | 1.26 | 1.26 |
+| Qwen3-1.7B | 8 | 0.06 | 0.24 |
+| Qwen3-8B | 12 | 0.29 | 1.14 |
+| Qwen3-32B | 16 | 0.667–1.167 | 2.688–5.472 |
+| Qwen3.5-2B | 8 | 0.11 | 0.89 |
+| Qwen3.5-9B | 18 | 0.362–0.821 | 2.584–5.872 |
+| Qwen3.5-27B | 20 | 0.503–0.671 | 3.725–6.209 |
+
+The three listings at each shop share two slots per wave. Prices update every four tasks. Two or more rounds with capacity rejection raise a quote one step. With no such rejection, at least two inquiries and no sales lower it one step. Each step is 2.5% of the anchor, limited to two steps in either direction. Authorization locks the price and settlement releases unused funds. No cross-border surcharge applies.
+
+### Dishonest sellers and contract compliance
+
+| Seller type | Shops | Share | Behavior and consequence |
+|---|---:|---:|---:|
+| Compliant | 22 | 61.11% | Honor model and cap. Bill visible output. |
+| Substitution | 5 | 13.89% | Serve a smaller in-stock model of the same generation at the contracted price. |
+| Lower cap | 5 | 13.89% | Limit output to at most 128 tokens. Short answers may be unaffected. |
+| Lower cap and billing floor | 4 | 11.11% | Cap at 48 tokens. Bill at least 7 for small or medium models and 13 for large models, bounded by the contract. |
+
+Fourteen shops (38.89%) can deviate. **Eligibility differs from observed misconduct.** In the archived regulated market a seller compares immediate gains with expected penalties. A positive net gain gives a 95% deviation probability, otherwise 5%, conditional on a feasible deviation. The audit rate is 10%, conditional detection is 90%, and detection deducts three times order revenue. Evidence appears four tasks later. These parameters are experimental assumptions.
+
+Consider a large model sold with a 96-token output allowance. A shop privately reduces it to 48. A natural five-token response has a changed cap but no actual truncation. A billing floor of 13 adds eight tokens to the bill. A response requiring 70 tokens instead loses 22 tokens and incurs no excess charge at 48 billed tokens. The benchmark records each event separately.
+
+**External validity.** The OpenRouter snapshot matched 3, 5 and 4 providers for Qwen3-32B, Qwen3.5-9B and Qwen3.5-27B. The simulator offers 16, 18 and 20 shops. A public sensitivity track reduces supply to the observed counts. Directory listings reveal neither transaction shares nor rates of misconduct. See [external comparisons](docs/VALIDITY.md).
+
+## Contribution 2 · Multi-order tasks and baselines
+
+### Dataset composition
+
+Each task counts once regardless of the number of orders, models, seeds or market rotations. Equal domain shares support balanced comparisons. Tasks are classified by the operations they require. One source may span several domains. Computing includes array operations and program reasoning. It does not cover unrestricted code generation.
+
+| Domain | Sources | Fit | Total | Share |
+|---|---:|---:|---:|---:|
+| Knowledge and humanities | HotpotQA, SQuAD | 1,000 | 1,800 | 12.5% |
+| Math and logic | Air Quality, Seoul Bike Sharing Demand, TabMWP | 1,000 | 1,800 | 12.5% |
+| Finance and business | Online Retail, Wholesale Customers | 1,000 | 1,800 | 12.5% |
+| Computing and programming | Appliances Energy, CodeContests, Optical Digits | 1,000 | 1,800 | 12.5% |
+| Databases and structured data | Bike Sharing, WikiTableQuestions | 1,000 | 1,800 | 12.5% |
+| Science and engineering | SQuAD, SciQ | 1,000 | 1,800 | 12.5% |
+| Research literature and reports | SQuAD, SciFact | 1,000 | 1,800 | 12.5% |
+| Events and statistical analysis | DROP, HotpotQA, SQuAD | 1,000 | 1,800 | 12.5% |
+
+**Task structure determines feasible workflows.** In a sequential task the first result can determine the next target. A parallel workflow collects separate evidence before combining it. Single-step tasks expose needless purchasing. All shares use 14,400 tasks and may differ slightly from 100% after rounding.
+
+| Primary structure | Tasks | Share |
+|---|---:|---:|
+| Single step | 3,528 | 24.50% |
+| Sequential | 2,888 | 20.06% |
+| Parallel, same target | 1,552 | 10.78% |
+| Parallel then combine | 2,896 | 20.11% |
+| Mixed stages | 2,112 | 14.67% |
+| Verify and correct | 1,424 | 9.89% |
+
+There are 673 upstream questions (4.67%) and 13,727 rule-derived tasks (95.33%). Answer formats include 8,904 numbers (61.83%), 2,976 ordered pairs (20.67%), 2,186 multiple-choice answers (15.18%), 324 short evidence answers (2.25%) and 10 stance judgments (0.07%). Short answers dominate. Generalization to long-form generation and open chat remains untested. See [source terms](data/sources.csv).
+
+### A procurement example
+
+Suppose a task asks for a comparison of values from two documents. This example illustrates the choices without adding a data point.
+
+| Stage | Buyer decision | Cost and scoring |
+|---|---|---|
+| Before purchase | Buy a direct answer, a planned answer or an evidence-and-synthesis workflow | Check the hold and abstain if needed |
+| First delivery | Inspect the paid receipt and consider review or synthesis | The first bill stands. Unpurchased responses remain hidden |
+| Follow-up | Use only a successor matching the actual predecessor. Retain a first answer where permitted | Repeated input, checks and synthesis all count |
+| Submission | Submit an eligible answer or stop | Evidence alone earns zero. Retaining a draft does not refund review |
+
+The [30 contracts](open/spec.json) cover nine direct answers, four planned singles, twelve divided workflows, four reviews and one repeated-sampling workflow. These controls help distinguish extra compute, rerouting and evidence transfer.
+
+### Trace three orders
+
+Use the first development item in storage order, a task derived from SciFact. Selection is independent of outcomes. A buyer can order a direct answer or assign the first and second halves to separate analysts. A third call receives both actual notes and the full assignment. The table uses recorded token counts and simulated micro-CNY under fixed service.
+
+| Step | Model | Input / visible output tokens | Hold | Payment |
+|---|---|---:|---:|---:|
+| First half | Qwen3-8B | 407 / 27 | 250.753 | 141.370 |
+| Second half | Qwen3-8B | 401 / 34 | 249.100 | 147.298 |
+| Synthesize notes | Qwen3.5-9B | 477 / 1 | 420.756 | 175.288 |
+
+The final call produces just one token but reads 477. The first two tasks are independent. Fixed service reserves and releases funds step by step. The table rounds each step separately. Totals use full precision. Three orders cost **463.955**, two cost **402.401** and direct service costs **189.416**. All three answers are correct. On this task the three-order path costs 274.539 extra for no gain. In a continuous wallet this difference would reduce the funds available later. This single case does not estimate a population effect.
+
+```bash
+python3 -I -B examples/compare_orders.py
+```
+
+## Contribution 3 · Buyer benchmark
+
+### Splits and information access
+
+| Partition | Tasks | Share |
+|---|---:|---:|
+| Training | 8,000 | 55.56% |
+| Development | 1,200 | 8.33% |
+| Calibration | 800 | 5.56% |
+| New material | 2,000 | 13.89% |
+| Held-out sources | 1,200 | 8.33% |
+| New operation combinations | 1,200 | 8.33% |
+
+The last three splits contain **4,400 tasks in 1,100 material clusters**, or 30.56% of all tasks. Of these, 186 are upstream questions. A material cluster stays in one partition. Fit parameters on training examples, choose policies on development and calibrate thresholds separately. Keep evaluation outcomes out of selection.
+
+### Methods under fixed service
+
+**MasRouter has the highest accuracy among the 15 buyers shown. Dynamic spends less.** MasRouter gets 55.29% correct at a mean cost of 318.89 simulated micro-CNY per task. Dynamic gets 54.35% at 226.05. The difference in spending is 92.84 per task, computed before rounding.
+
+In V12 R3, four basic controls, nine literature methods and two proposed buyers share **4,400 open evaluation tasks from 1,100 material clusters**. Each task has 1,000 simulated micro-CNY with stepwise holds, settlement and refunds. We report one setting per method. Dynamic uses the cost-sensitive policy. The literature methods are restricted adaptations. Method names link to their papers. The [method guide](docs/METHODS.en.md) details differences in supervision, menus and missing native steps.
+
+![Accuracy and cost for the 15 displayed methods. Six observed Pareto frontier points are green.](assets/cost-en.svg)
+
+Green identifies the six cost–accuracy Pareto frontier points **among the 15 displayed methods**. The frontier depends on which methods are included. Fees and calls cover all arrivals, including failures and abstentions. Submission means a final contract result was available. A missing submission earns zero. A paid first answer may survive a blocked follow-up.
+
+[Filter by mean spending and submission](results/index.html#frontier) · [Plot data](data/fixed_service.csv) · [Seed totals](data/fixed_seeds.csv) · [Split results](data/fixed_panels.csv) · [Paired intervals](data/fixed_intervals.csv)
+
+**Bold** and <ins>underline</ins> mark the best and second-best values in each column, including ties. We average task results within each seed, then average the five paired seeds. Interpret costs and calls alongside submission rates.
+
+| Method | Decision | Accuracy ↑ | Fee per task ↓ | Calls per task ↓ | Submitted ↑ |
+|---|---|---:|---:|---:|---:|
+| Direct | Always use Qwen3.5-27B directly | 42.68% | 186.02 | 1.00 | **100.00%** |
+| Plan | Plan and answer in one Qwen3-8B call | 37.18% | 144.37 | 1.00 | **100.00%** |
+| Fixed | Extract and synthesize with Qwen3.5-9B | 44.32% | 436.68 | 2.00 | **100.00%** |
+| Repeat | Pay for two samples and a final selection or revision | 34.82% | 417.92 | 3.00 | **100.00%** |
+| [Cascade Routing](https://proceedings.mlr.press/v267/dekoninck25a.html) | Use correlated quality estimates to decide whether to ask again | 53.83% | 425.25 | 1.80 | **100.00%** |
+| [BEST-Route](https://proceedings.mlr.press/v267/ding25d.html) | Choose a low-cost route likely to match the reference model | 42.18% | <ins>139.20</ins> | 1.00 | **100.00%** |
+| [MasRouter](https://aclanthology.org/2025.acl-long.757/) | Choose a workflow, then assign roles and models | **55.29%** | 318.89 | 1.56 | <ins>99.995%</ins> |
+| [CARL](https://aclanthology.org/2026.emnlp-main.2214/) | Estimate gains from logged exploration and fall back to direct answers | 43.32% | 195.15 | 1.03 | **100.00%** |
+| [CAP](https://aclanthology.org/2026.findings-emnlp.1275/) | Choose one of four protocols or abstain | 33.93% | **109.88** | **0.69** | 56.91% |
+| [UniScale](https://proceedings.mlr.press/v306/huang26bd.html) | Learn a model and effort choice from selected actions | 44.27% | 436.05 | 2.00 | **100.00%** |
+| [Select-Then-Decompose](https://aclanthology.org/2025.emnlp-main.278/) | Select a workflow and optionally switch after a paid single answer | 44.63% | 472.10 | 2.06 | 99.66% |
+| [CLEAR](https://proceedings.mlr.press/v306/wan26p.html) | Use a shadow price to select one of three contracts or abstain | 36.32% | 156.30 | <ins>0.89</ins> | 89.39% |
+| [PILOT](https://arxiv.org/abs/2508.21141) | Initialize from prior responses and update on chosen direct answers | 43.53% | 192.33 | 1.00 | **100.00%** |
+| Solo | Forecast quality and cost for at most one order | 52.40% | 256.23 | 1.00 | **100.00%** |
+| Dynamic (Ours) | Weigh cost and quality for the first order, division of work and review | <ins>54.35%</ins> | 226.05 | 1.27 | **100.00%** |
+
+**Two ways to spend less.** CAP abstained on 1,895 tasks per seed and had one more task with no submission. Its mean fee was lowest, with just 56.91% submitted. Among buyers submitting on every task, BEST-Route cost the least at 139.20 per task. It could choose paid double sampling but used single orders throughout.
+
+**Where does Dynamic save?** Relative to Solo, Dynamic gains **1.95 percentage points** in accuracy and saves **30.18** simulated micro-CNY per task, or 11.78%. In 10,000 paired resamples of material clusters and seeds, the 95% interval is 0.97 to 2.94 percentage points for accuracy gain and 25.50 to 34.65 for savings. These pointwise intervals do not adjust for comparisons across the full table.
+
+| Control | Accuracy | Fee per task |
+|---|---:|---:|
+| Solo | 52.40% | 256.23 |
+| Low-cost single order | 50.67% | 176.20 |
+| Dynamic (Ours) | 54.35% | 226.05 |
+
+Cheaper initial choices lower spending and accuracy. Allowing multiple orders with that initial policy recovers **3.67 percentage points** at an additional **49.85** per task. The middle row is a diagnostic outside the frontier. [Single-order control](data/economy.csv)
+
+**Where do the savings hold?** Relative to Solo, Dynamic gains 2.59 percentage points on new materials and spends 41.05 less per task. On held-out sources it matches Solo’s accuracy and spends 48.07 less. On unseen combinations it gains 2.83 points and spends 5.82 more. Only the new-material split shows both higher mean accuracy and lower mean spending.
+
+### How six seats compete
+
+In the public shared market, seat 0 runs your buyer. Seats 1, 3 and 5 buy direct answers from Qwen3.5-9B. Seat 2 uses Qwen3.5-27B and seat 4 uses Qwen3-8B. Each seat keeps a separate wallet. A shared seed sets round priority. Once a shop has sold two slots, it may reject further orders in that round. Match opponents, task order, seed and initial budget when comparing buyers.
+
+**How is a wallet scored?** In the archived audited market each correct task earns one point only if every filled order complied. Even if the initial answer was correct, a breached paid review voids the point when discarded or missed by the auditor. Sum over 40 tasks. More openings measure market variation without adding independent materials.
+
+**Public replay and archived research use different conditions.** The public `shared` track defaults to 12,000 micro-CNY per seat with full compliance. The chart uses the archived audited market. Six seats share supply and each handles 40 tasks. The standard wallet is 15,200 micro-CNY per seat. The other budgets are half and twice this amount. All 24 rotations reuse the same tasks.
+
+![Changes in wallet scores and fees for Dynamic versus Solo. The half-budget fee interval crosses zero.](assets/wallet-en.svg)
+
+At standard budget, Dynamic gains 0.86 qualified answers per 40 tasks and saves 27.50 micro-CNY per task relative to Solo. At half budget, it gains 2.77 and saves 1.76, with a 95% interval of −5.26 to +1.73 for the fee difference. The standard-budget joint test of quality, spending and safeguards including compliance gives p ≈ 0.058 after adjustment for four exploratory comparisons. This misses the 0.05 threshold. The six additional adaptations were evaluated under fixed service only. [Paired intervals](data/wallet.csv) · [Joint test](data/economic.csv) · [Plot script](examples/wallet_figure.py)
+
+### Transfer and memory
+
+**Static mixing and chained training differ in what each batch contains.** Both use 3,200 training slots, eight exposures per item and 640 updates. Static mixing draws five tasks from each of eight domains in every batch. The operation-based chain divides tasks into eight groups by operation mix. For seven passes it runs ten consecutive batches per group before switching. Both schedules share the final 80 mixed batches. The buyer retains its parameters and optimizer state across switches.
+
+**Does the order of experience matter?** A buyer that trains on consecutive batches of financial reports might learn which service handles numerical checks well. It might also remember what worked on one familiar question. We probe these possibilities separately. A separate buyer predictor chooses contracts by predicted quality on 2,000 of the 4,400 evaluation tasks. This probe and the paid procurement comparison have different objectives.
+
+![Four training schedules. Static mixing has the highest mean accuracy on new materials. Operation-based chains have the smallest item-specific effect.](assets/learning-en.svg)
+
+*Both panels set static mixing to zero. On the left, negative values indicate less item dependence relative to 0.02471 MSE units. On the right, positive values indicate higher accuracy relative to 63.77%, measured in percentage points.*
+
+**Left · Memorization.** Train paired buyers with either the original question or a matched replacement in the same slot. Measure how much including the original reduces the buyer’s quality prediction error on it. Subtract the improvement on another question requiring the same operation on the same material. This item-specific effect fell from 0.02471 under static mixing to 0.01528 under operation-based chains, a reduction of about 38%. The probe measures how much the buyer depends on a particular example. The 38% figure describes a relative change in an error difference. It does not count forgotten questions.
+
+**Right · Generalization.** Buyers chose contracts by predicted quality on the same 2,000 tasks from new materials. Accuracy averaged 63.77% with static mixing and 63.60% with operation-based chains. The difference from unrounded means was −0.16 percentage points, with four paired seeds down and one up. The means were close. We did not test statistical equivalence.
+
+**When did accuracy improve slightly?** In a supplementary comparison, both operation-based chains and dispersed short blocks ended with one balanced pass. Long blocks showed a 16% smaller item-specific effect and 63.60% accuracy versus 63.38% for short blocks. Accuracy rose slightly in all five paired seeds. This comparison shows that lower item dependence and higher accuracy can coexist under these schedules.
+
+<details><summary>Four schedules, sample sizes and reproduction</summary>
+
+**Lowest static-mixing run.** We selected seed index 5 post hoc because it had the lowest static-mixing accuracy on the 2,000 new-material tasks. At that same seed, accuracy was 63.28% for static mixing and 63.08% for the operation-based chain, a difference of −0.20 percentage points. The chain’s item-specific effect was 37.5% smaller. This sensitivity check supplements the five-seed comparison. Only the first schedule mixes statically throughout.
+
+Each fit uses 3,200 training slots, eight exposures per task and 640 batches of 40. Model deliveries stay fixed. Sequential schedules carry the buyer’s parameters across blocks.
+
+- **Static mixing.** Every batch contains five tasks from each of eight domains.
+- **Operation-based chains.** Group by operation mix and visit the groups in sequence for seven passes. End with one balanced pass.
+- **Dispersed short blocks.** Interleave batches from different groups. Repeat each five-batch block seven times, then finish with one balanced pass.
+- **Domain-based chain.** Complete seven passes within each domain before moving to the next. End with one balanced pass.
+
+Circles pair schedules by seed using 800 replacement pairs in 400 material groups. Diamonds compare five-seed means using the ratio minus one on the left and the accuracy difference on the right. All fits share the same new-material panel. The dots show seed variation. Grouping, batch composition and repetition spacing can change together, so the comparison cannot isolate one mechanism. Held-out sources and unseen operation combinations are separate panels.
+
+[Per-seed results](data/learning.csv) · [Plot script](examples/learning.py) · [Intervention details](docs/RESEARCH.md)
+
+```bash
+python3 -I -B examples/learning.py --out ../learning-figures
+```
+
+</details>
+
+### Reproduction
+
+For aggregate verification, use the first two [quick start](#quick-start) commands. The complete workflow below refits buyers and runs market evaluations.
+
+```bash
+python3 -I -B tm.py all --workers 5 --out ../token-market-run
+```
+
+Allow 4 GB of disk and 16 GB of RAM. This command refits fixed-service policies, reruns the public market, reconciles archived markets and repeats 48 intervention fits. The complete memory analysis reuses 48,000 recorded fits by default.
+
+To rerun just the six additional adaptations, use a fresh output directory. The command fits lightweight buyers, selects among three settings per method on development data and checks orders, refunds and scores against the existing service records.
+
+```bash
+python3 -I -B tm.py train-six --workers 4 --out ../six
+```
+
+[Six-method protocol](extensions/protocol.json) · [Development selection](data/extra_dev_selection.csv) · [Calls and adoption](data/extra_decisions.csv) · [Reproduction notes](docs/METHODS.en.md) · [Versions and hashes](data/fixed_provenance.json)
+
+| Command | Purpose |
 |---|---|
-| [Do audits affect seller choices?](assets/f1_zh.png) | At a cost of 60 simulated micro-yuan per device-second, increasing the audit rate from 0 to 10% reduced substitution decisions from 1,968 to 431 among 2,120 eligible orders. |
-| [Does allowing more orders help?](assets/f2_zh.png) | With a 10% assigned breach probability per order, allowing decomposition and follow-ups changed UG by −0.546 points per 100 tasks relative to single-order purchasing. The simultaneous 95% band [−3.987, 2.895] includes zero. |
-| [Do rankings transfer across regimes?](assets/f3_zh.png) | Moving from disclosure to disclosure plus fines reversed 446 of 1,738 comparable policy pairs by mean score. Statistical support held for 21 reversals with tasks fixed and none after resampling materials. |
+| `real` | Fixed-service feature evaluation with bills and split scores |
+| `shared` / `thin` | Six-seat market under original or reduced supply |
+| `train` | Refit archived buyers at frozen settings. The display keeps one setting per method. Use `train-six` for the six additions |
+| `memory --pairs 800 --seeds 5` | Refit every memory intervention. Compute intensive |
+| `audit-market` | Reconcile 56 market settings, external comparisons and memory effects |
+| `reproduce` / `mix` / `evaluate` | [Additional commands](docs/PROTOCOL.md) for report generation with a sample run, fixed mixtures and synthetic practice |
 
-From the **repository root**, verify the 15 aggregate tables and the numbers above. This check uses saved estimates and does not rerun inference or re-estimate intervals from raw transactions.
+[Software license](LICENSE) · [Input fingerprints](data/provenance.json) · [Reproduction limits](docs/KDD.md). Cite Token Market with the archive SHA-256, panel, budget and menu.
 
-```bash
-cd experiments/b2
-python3 -IB verify.py
-```
+## Public project history and licenses
 
-[Tables and plotting code](experiments/b2/README.md) · [Validation](docs/results.md) · [Data and model setup](access/BUILD.md) · [Import authorized task graphs](market82/DATA.md)
+[Earlier market diagram](https://github.com/fuyanjie/token-market/blob/49f613c52a063ec112d8a2ee86476a59b5f518de/assets/market-overview-en.png) · [Six questions and three orders](https://github.com/fuyanjie/token-market/blob/49f613c52a063ec112d8a2ee86476a59b5f518de/README.en.md#three-orders-for-one-report) · [Historical figures and reproduction](https://github.com/fuyanjie/token-market/blob/49f613c52a063ec112d8a2ee86476a59b5f518de/experiments/b2/README.md) · [Earlier buyer interface and isolation](https://github.com/fuyanjie/token-market/blob/49f613c52a063ec112d8a2ee86476a59b5f518de/docs/buyers.md)
 
----
-
-The public release excludes held-out answers, raw inference caches and model weights. No hosted leaderboard is provided. [MIT license for code](LICENSE) · [Upstream licenses](access/README.md) · [Earlier versions and mathematical notes](https://github.com/fuyanjie/token-market/blob/c8e12bcfa71885c06014ec7a7f638e0c10166049/README.md)
+These links pin the earlier cross-border study. Geography, tariffs, buyer seats, tasks and scoring differ. Report the studies separately. Software licensing applies to the corresponding code. Check data, model and figure terms individually. The package excludes raw inference caches and model weights and offers no online blind leaderboard.

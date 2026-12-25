@@ -1,0 +1,1406 @@
+<!doctype html><html lang="zh"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Token Market · README</title><style>
+ins{text-decoration:underline;text-underline-offset:3px}td strong{font-weight:800}img{width:100%;height:auto}blockquote{border-left:4px solid #008463;margin:1em 0;padding:8px 18px;background:#edf8f1}body{background:#f6f6f1;color:#173134;font:16px/1.72 system-ui,sans-serif;margin:0}nav{background:#11383a;padding:14px 5%;position:sticky;top:0;display:flex;gap:23px;z-index:1}nav a{color:#dffaf2}nav b{color:white;margin-right:auto}article{max-width:1080px;background:white;margin:auto;padding:2em 5%;scroll-margin-top:56px}h1{font-size:clamp(40px,6vw,66px);letter-spacing:-2px;line-height:1.1;margin:25px 0}h2{border-top:1px solid #bfd4ca;padding-top:26px;margin-top:40px;color:#125b50}h3{margin-top:30px}a{color:#04665c;text-underline-offset:4px}table{border-collapse:collapse;width:100%;font-size:14px;font-variant-numeric:tabular-nums}td,th{padding:9px 13px;border-bottom:1px solid #dce6df}th{background:#e7f1eb;color:#0d594b;white-space:nowrap}td:first-child{white-space:nowrap;font-weight:600}tr:nth-child(even){background:#f8faf9}td:nth-child(2),td:last-child{max-width:430px}td{vertical-align:top}.scroll,pre{overflow:auto}pre{background:#143638;color:#f2fffa;border-radius:10px;padding:18px}code{font:14px/1.8 monospace}#en{display:none}body:has(#en:target) #zh{display:none}body:has(#en :target) #zh{display:none}#en:target,#en:has(:target){display:block}h2,h3{scroll-margin-top:74px}li{margin:9px 0}p{max-width:85ch}@media(max-width:640px){table{min-width:620px}nav{gap:12px;font-size:14px}}
+html{scroll-padding-top:0}nav{align-items:center}
+a:hover{text-decoration-thickness:2px}
+a:focus-visible,summary:focus-visible,.scroll:focus-visible{outline:3px solid #e89636;outline-offset:3px}
+nav a{white-space:nowrap}nav a[href="#zh"],nav a[href="#en"]{text-decoration:none}
+body:has(#en:target) nav a[href="#en"],body:has(#en :target) nav a[href="#en"],body:not(:has(#en:target)):not(:has(#en :target)) nav a[href="#zh"]{text-decoration:underline;font-weight:700}
+#nav-en{display:none}
+body:has(#en:target) #nav-zh,body:has(#en :target) #nav-zh{display:none}
+body:has(#en:target) #nav-en,body:has(#en :target) #nav-en{display:inline}
+article{padding-bottom:60px}article p,article li{overflow-wrap:anywhere}
+article>p:first-of-type{margin-bottom:22px}
+article h2,article h3{line-height:1.36}article h3{color:#143e3a}
+blockquote p{margin:.6em 0}
+pre,article .scroll{max-width:100%}
+article .scroll{margin:16px 0 24px;border-radius:6px;overscroll-behavior-inline:contain}
+article .scroll td[align="right"]{white-space:nowrap;text-align:right}
+article .scroll th{text-align:left}
+article .scroll th[align="right"]{text-align:right}
+article .scroll td:first-child{max-width:340px;white-space:normal;min-width:96px}
+article .scroll td{line-height:1.63}
+article .scroll tbody tr:hover{background:#edf7f2}
+article summary{cursor:pointer;color:#006457;font-weight:650}
+article details{padding:14px 18px;border-radius:9px;border:1px solid #d4e3df}
+details[open] summary{margin-bottom:14px}
+article p code,li code,td code{padding:2px 4px;border-radius:4px;background:#eff5f3;overflow-wrap:anywhere}
+.figure-link{display:block;line-height:0;cursor:zoom-in}
+.figure-link img{border-radius:12px}
+article ul,article ol{padding-left:1.55rem} article pre{tab-size:4;line-height:1.5}
+@media(max-width:680px){article{padding-top:14px}article td,article th{padding:8px 10px}nav{padding:12px 4%;gap:10px}h1{margin:16px 0}
+article h2{font-size:22px}article h3{font-size:19px}body{font-size:15px}
+article .scroll{border-right:1px solid #e6f2ec}
+article .scroll td:first-child{min-width:120px}
+article pre{padding:14px}article code{font-size:13px}article p{line-height:1.76}
+article>p a{display:inline-block}
+article .scroll table:not(:has(thead th:nth-child(4))){min-width:0}
+article .scroll table:not(:has(thead th:nth-child(4))) td:first-child{min-width:0}
+article .scroll table:not(:has(thead th:nth-child(4))) :is(th,td){padding:7px;font-size:13px;white-space:normal}
+article .scroll:first-of-type table{table-layout:fixed}
+article .scroll:first-of-type table th:first-child{width:24%}
+article .scroll:first-of-type table th:last-child{width:31%}
+article .scroll:first-of-type td a{display:inline-block}
+article .scroll:has(th:nth-child(4))::before{display:block;text-align:right;padding:3px 2px;font-size:12px;color:#426662;content:'左右滑动查看完整表格 ↔'}
+#en .scroll:has(th:nth-child(4))::before{content:'Scroll sideways to see the full table ↔'}
+.figure-link{display:block}.figure-link img{min-width:0}
+.figure-link::after{display:block;text-align:right;font-size:12px;line-height:1.8;color:#426662;content:'查看大图 ↗'}
+#en .figure-link::after{content:'Open full figure ↗'}
+}
+@media screen and (max-width:749px){
+article .scroll:has(table[data-fixed]){border:1px solid #d9e5df;overflow:hidden}
+article .scroll:has(table[data-fixed])::before,#en .scroll:has(table[data-fixed])::before{display:none}
+article .scroll table[data-fixed],table[data-fixed] tbody{display:block;min-width:0;width:100%}
+table[data-fixed] thead{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+table[data-fixed] tr{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));padding:12px 9px;gap:0;align-items:start}
+table[data-fixed] tr+tr{border-top:1px solid #dce6df}
+article .scroll table[data-fixed] tr td{display:block;max-width:none;min-width:0;border:none;white-space:normal;padding:0 3px;line-height:1.5}
+article .scroll table[data-fixed] tr td:first-child{font-weight:680;font-size:16px;grid-column:1/-1}
+article .scroll table[data-fixed] tr td:nth-child(2){grid-column:1/-1;color:#3c5a5c;font-size:13.5px;padding-bottom:10px;padding-top:3px}
+article .scroll table[data-fixed] tr td[align=right]{font-size:14px;text-align:left;padding-right:0;letter-spacing:-.2px}
+table[data-fixed] td[data-metric]::before{content:attr(data-metric);display:block;font-weight:500;color:#51716c;letter-spacing:0;font-size:11px}
+}
+@media screen and (max-width:360px){article .scroll table[data-fixed] tr td[align=right]{font-size:12px}table[data-fixed] td[data-metric]::before{font-size:10px}}
+@media(max-width:350px){nav b{font-size:12px}nav{font-size:12px;gap:8px}}
+@media print{nav{display:none}article{padding:0}body{background:white}article img,article tr,article pre{break-inside:avoid}article h2,article h3{break-after:avoid}article pre{white-space:pre-wrap}article .scroll{overflow:visible}article table{min-width:0;font-size:10px}article td,article th{padding:5px}.figure-link img{min-width:0}h1{font-size:38px}}
+</style>
+<nav><b>Token Market</b><a href="#zh">中文</a><a href="#en">English</a><a id="nav-zh" href="results/index.html?lang=zh">交互报告 ↗</a><a id="nav-en" href="results/index.html?lang=en">Results ↗</a></nav><article id="zh" lang="zh" data-file="README.md" data-sha256="960fc4fd9ee13c4dd2400dd81b419f95bd26a95af87d11e1c7f97269fbe5cc03"><h1>Token Market</h1>
+<p><a href="#en">English</a> · <a href="results/index.html?lang=zh">交互报告</a> · <a href="docs/DATA.md">数据卡</a> · <a href="docs/RESEARCH.md">买方接口</a> · <a href="docs/VALIDITY.md">市场代表性</a></p>
+<p><strong>一个面向大模型推理服务采购的评测基准。</strong> 给定一笔预算，买家需要决定买哪款模型、向哪家店下单、是否把任务拆成多单，以及收到第一份交付后是否值得再花钱。买家下单时看不到标准答案、真实后台或未购买的结果。</p>
+<p><a href="#%E5%BF%AB%E9%80%9F%E5%BC%80%E5%A7%8B">快速开始</a> · <a href="#%E6%8E%A5%E5%85%A5%E8%87%AA%E5%B7%B1%E7%9A%84%E4%B9%B0%E5%AE%B6">接入自己的买家</a> · <a href="#%E6%96%B9%E6%B3%95%E4%B8%8E%E5%9B%BA%E5%AE%9A%E6%9C%8D%E5%8A%A1%E7%BB%93%E6%9E%9C">15 种方法对比</a> · <a href="#%E5%85%AD%E4%B8%AA%E5%B8%AD%E4%BD%8D%E5%A6%82%E4%BD%95%E7%AB%9E%E4%BA%89">六席钱包</a> · <a href="#%E6%B3%9B%E5%8C%96%E4%B8%8E%E8%AE%B0%E5%BF%86">泛化与记忆</a> · <a href="#%E5%A4%8D%E7%8E%B0%E5%AE%9E%E9%AA%8C">复现入口</a></p>
+<div class="scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th>研究对象</th>
+<th>开放范围</th>
+<th>从这里看起</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>卖方市场</td>
+<td>36 家店铺、9 款基模、108 个挂牌</td>
+<td><a href="#%E4%BE%9B%E7%BB%99%E4%B8%8E%E5%AE%9A%E4%BB%B7">定价</a> · <a href="#%E4%B8%8D%E8%AF%9A%E5%AE%9E%E5%8D%96%E5%AE%B6%E4%B8%8E%E5%B1%A5%E7%BA%A6">卖方失信</a></td>
+</tr>
+<tr>
+<td>采购任务</td>
+<td>14,400 题、3,600 个材料簇、15 个来源、8 个领域</td>
+<td><a href="#%E6%95%B0%E6%8D%AE%E9%9B%86%E6%9E%84%E6%88%90">来源占比</a> · <a href="#%E4%B8%89%E7%AC%94%E8%AE%A2%E5%8D%95%E7%AE%97%E4%B8%80%E7%AC%94%E8%B4%A6">三单实例</a></td>
+</tr>
+<tr>
+<td>买方决策</td>
+<td>30 种合同、15 种方法</td>
+<td><a href="#%E5%85%AD%E4%B8%AA%E5%B8%AD%E4%BD%8D%E5%A6%82%E4%BD%95%E7%AB%9E%E4%BA%89">六席竞争</a> · <a href="#%E6%B3%9B%E5%8C%96%E4%B8%8E%E8%AE%B0%E5%BF%86">泛化与记忆</a></td>
+</tr>
+</tbody></table></div>
+<h2 id="三项贡献">三项贡献</h2>
+<ol>
+<li><strong>卖方策略行为模拟器</strong>。把模型能力与店铺履约分开，研究同款替代、容量竞争、调价、失信收益和审计如何影响采购。</li>
+<li><strong>复杂任务多单采购与基线</strong>。在相同材料上比较单笔规划、重复作答、分工取证、汇总和复核，记录真实前序如何影响后续交付和整题费用。</li>
+<li><strong>买方采购评测基准</strong>。买家可能记得上次处理某份财报时该选谁。换一份财报，它还能选对吗？我们用<a href="#%E6%B3%9B%E5%8C%96%E4%B8%8E%E8%AE%B0%E5%BF%86">训练顺序实验</a>检验买家对原题的依赖和在新材料上的表现，再用连续钱包评估采购策略的成本与履约。</li>
+</ol>
+<blockquote>
+<p><strong>链式训练与静态混合相比，原题记忆减弱，泛化表现接近。</strong> 按操作链式训练的原题特异效应低约 38%，新材料正确率仅低 0.16 个百分点。与分散短块相比，按操作链式训练的原题依赖也更低，正确率还略高 0.22 个百分点。</p>
+</blockquote>
+<p><strong>为什么要连续评测？</strong> 在固定服务下，Dynamic 比 Solo 每题少付 30.18 模拟微元。进入六席共享市场后，标准钱包下每题少付 27.50。预算减半后，平均只少付 1.76，区间跨过零。买家能节省多少，取决于后续还剩多少可用预算。</p>
+<h2 id="快速开始">快速开始</h2>
+<p>解压后进入包含 <code>tm.py</code> 的目录。推荐 Linux 或 WSL2、Python 3.10。</p>
+<p><strong>只看结果</strong>　打开<a href="results/index.html?lang=zh">交互报告</a>，或用下面两条命令核对文件与汇总表。只需 Python 标准库，无需安装依赖、调用模型或联网。</p>
+<pre><code class="language-bash">python3 -I -B tm.py check
+python3 -I -B examples/check_results.py
+</code></pre>
+<p><strong>评测自己的买家</strong>　先在开发集运行安装自检。离线评测无需 API 密钥或显卡。已有依赖可跳过安装。</p>
+<pre><code class="language-bash">python3 -m pip install -r requirements.txt
+python3 -I -B examples/verify_install.py --out ../smoke
+</code></pre>
+<p><a href="examples/verify_install.py">安装自检</a>在开发集运行<a href="examples/real_buyer.py">示例买家</a>，逐题核对回执、扣款和余额。最后应看到</p>
+<pre><code class="language-text">PASS dev | 661/1200 | 1994 calls | mean fee 347.19 | 1200 balances reconciled
+</code></pre>
+<p>请为每次运行指定新目录。若自检失败，先用原包和未修改的示例检查依赖与文件完整性。</p>
+<h3 id="接入自己的买家">接入自己的买家</h3>
+<p>先复制示例到包外，编辑副本，在开发集比较策略。若只想测试固定直答，请将副本的全部内容替换为下面的 <code>choose</code> 函数。</p>
+<pre><code class="language-python">def choose(view):
+    return &quot;D9&quot;
+</code></pre>
+<pre><code class="language-bash">cp examples/real_buyer.py ../buyer.py
+# Edit ../buyer.py
+python3 -I -B tm.py real --panel dev --buyer ../buyer.py --out ../mine-dev
+</code></pre>
+<p><code>fit(train)</code> 可选，<code>choose(view)</code> 负责首单，<code>after(view)</code> 决定追加，<code>keep(receipts)</code> 决定是否保留首答，<code>shop(view)</code> 用于公开共享市场选店。只运行可信代码。<a href="docs/RESEARCH.md">接口与训练细节</a></p>
+<h3 id="第一次跑完先看哪几列">第一次跑完，先看哪几列？</h3>
+<div class="scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th>在哪里看</th>
+<th>字段</th>
+<th>怎样读</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>score.json</td>
+<td>accuracy、mean_fee</td>
+<td>全部到达题的正确率、平均实付。先比较同一分组和预算。</td>
+</tr>
+<tr>
+<td>score.json</td>
+<td>calls、complete、rejected</td>
+<td>总调用、形成可提交结果的题数、发生容量拒绝的题数。完成不等于答对。</td>
+</tr>
+<tr>
+<td>score.json</td>
+<td>score40</td>
+<td>公开履约模式的正确率乘 40。固定服务下只是单位换算，没有连续钱包。</td>
+</tr>
+<tr>
+<td>orders.jsonl</td>
+<td>initial、contract、receipts</td>
+<td>对照最初计划和最终合同，逐步看预授权、扣费和可见输出量。</td>
+</tr>
+</tbody></table></div>
+<p><strong>定位收益来源。</strong> 保持首单选择不变，先让 <code>after</code> 返回 <code>None</code>，再允许按回执复核。要单测首拆，请同时禁用可选复核，分别允许或禁止选择取证和汇总合同。合同规定的必要汇总不属于可选追加。两次使用同一随机种子，在新目录保存结果。</p>
+<h3 id="冻结策略后复验">冻结策略后复验</h3>
+<pre><code class="language-bash">python3 -I -B tm.py real --panel transfer --buyer ../buyer.py --out ../mine
+</code></pre>
+<p>在 4,400 道开放复验题上，原样复制的示例答对 <strong>2,018 题</strong>，调用 7,016 次，平均实付 329.40 模拟微元。仅保留上面固定选择 D9 的两行代码时答对 <strong>1,878 题</strong>。这两组数字用于检查接口，15 种方法的统一比较见下表。</p>
+<p><strong>公开包的评测范围。</strong> 每道题对应真实任务的买前特征、模型推理结果派生的得分及逐步账单。外部买家可以据此评测路由、分工和停购，无法在此接口直接阅读原文、重新提示模型或生成任意后继。原始交付、标准答案和隐藏店铺映射留在评测端。离线数据可由本地用户检查，禁止用未购结果决策。成绩属于开放复验。</p>
+<p><a class="figure-link" href="assets/market-overview-zh.svg" title="查看原图"><img alt="卖家报价、买家拆单、市场结算和连续钱包评分" data-source="assets/market-overview-zh.svg" data-sha256="ee76bb5e052b8f71f6ff7e2869f964ab3158707f2e7ea8546a7b41f25739f36d" src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxMTAwIDQ1MCIgcm9sZT0iaW1nIj48dGl0bGU+5o6o55CG6YeH6LSt5aaC5L2V5b2x5ZON5LiL5LiA6aKYPC90aXRsZT48cmVjdCB3aWR0aD0iMTEwMCIgaGVpZ2h0PSI0NTAiIHJ4PSIyNCIgZmlsbD0iI2Y1ZjZlZiIvPjxyZWN0IHg9IjIyIiB5PSIyMiIgd2lkdGg9IjM3NCIgaGVpZ2h0PSIyMjYiIHJ4PSIxNiIgZmlsbD0iI2RmZWFmZCIvPjxyZWN0IHg9IjcwNCIgeT0iMjIiIHdpZHRoPSIzNzQiIGhlaWdodD0iMjI2IiByeD0iMTYiIGZpbGw9IiNkNmVmZTgiLz48dGV4dCB4PSIyMDkiIHk9IjY1IiBmb250LWZhbWlseT0iQXJpYWwsc3lzdGVtLXVpLHNhbnMtc2VyaWYiIGZvbnQtc2l6ZT0iMjUiIGZvbnQtd2VpZ2h0PSI3MDAiIGZpbGw9IiMyMDRlOTkiIHRleHQtYW5jaG9yPSJtaWRkbGUiPuWNluaWueetlueVpeihjOS4uuaooeaLn+WZqDwvdGV4dD48dGV4dCB4PSI4OTEiIHk9IjY1IiBmb250LWZhbWlseT0iQXJpYWwsc3lzdGVtLXVpLHNhbnMtc2VyaWYiIGZvbnQtc2l6ZT0iMjQiIGZvbnQtd2VpZ2h0PSI3MDAiIGZpbGw9IiMwMDY2NTciIHRleHQtYW5jaG9yPSJtaWRkbGUiPuWkjeadguS7u+WKoeWkmuWNlemHh+i0rTwvdGV4dD48dGV4dCB4PSIyMDkiIHk9IjExMSIgZm9udC1mYW1pbHk9IkFyaWFsLHN5c3RlbS11aSxzYW5zLXNlcmlmIiBmb250LXNpemU9IjIyIiBmb250LXdlaWdodD0iNTAwIiBmaWxsPSIjMTQzYzQyIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIj4zNiDlrrblupfpk7ogwrcgMTA4IOS4quaMgueJjDwvdGV4dD48dGV4dCB4PSIyMDkiIHk9IjE1MiIgZm9udC1mYW1pbHk9IkFyaWFsLHN5c3RlbS11aSxzYW5zLXNlcmlmIiBmb250LXNpemU9IjE5IiBmb250LXdlaWdodD0iNTAwIiBmaWxsPSIjMTQzYzQyIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIj4yMiDlrrbmjInnuqblsaXooYwgwrcgMTQg5a625Y+v6IO95YGP56a7PC90ZXh0Pjx0ZXh0IHg9IjIwOSIgeT0iMTk5IiBmb250LWZhbWlseT0iQXJpYWwsc3lzdGVtLXVpLHNhbnMtc2VyaWYiIGZvbnQtc2l6ZT0iMTkiIGZvbnQtd2VpZ2h0PSI1MDAiIGZpbGw9IiMxNDNjNDIiIHRleHQtYW5jaG9yPSJtaWRkbGUiPuaNouaooSAgLyAg5pS56ZmQICAvICDlpJrorqHotLk8L3RleHQ+PHRleHQgeD0iODkxIiB5PSIxMTEiIGZvbnQtZmFtaWx5PSJBcmlhbCxzeXN0ZW0tdWksc2Fucy1zZXJpZiIgZm9udC1zaXplPSIyMSIgZm9udC13ZWlnaHQ9IjUwMCIgZmlsbD0iIzE0M2M0MiIgdGV4dC1hbmNob3I9Im1pZGRsZSI+55u0562U5oiW6KeE5YiSICAvICDlubbooYzlj5bor4E8L3RleHQ+PHRleHQgeD0iODkxIiB5PSIxNTIiIGZvbnQtZmFtaWx5PSJBcmlhbCxzeXN0ZW0tdWksc2Fucy1zZXJpZiIgZm9udC1zaXplPSIxOSIgZm9udC13ZWlnaHQ9IjUwMCIgZmlsbD0iIzE0M2M0MiIgdGV4dC1hbmNob3I9Im1pZGRsZSI+5bey6LSt57uT5p6cIOKGkiDmsYfmgLvmiJblpI3moLg8L3RleHQ+PHRleHQgeD0iODkxIiB5PSIxOTkiIGZvbnQtZmFtaWx5PSJBcmlhbCxzeXN0ZW0tdWksc2Fucy1zZXJpZiIgZm9udC1zaXplPSIxOSIgZm9udC13ZWlnaHQ9IjUwMCIgZmlsbD0iIzE0M2M0MiIgdGV4dC1hbmNob3I9Im1pZGRsZSI+5Lmw5a625Yaz5a6a5L+d55WZ44CB6L+95Yqg5oiW5YGc6LStPC90ZXh0Pjx0ZXh0IHg9IjU1MCIgeT0iNTgiIGZvbnQtZmFtaWx5PSJBcmlhbCxzeXN0ZW0tdWksc2Fucy1zZXJpZiIgZm9udC1zaXplPSIxOSIgZm9udC13ZWlnaHQ9IjUwMCIgZmlsbD0iIzE0M2M0MiIgdGV4dC1hbmNob3I9Im1pZGRsZSI+5oql5Lu35LiO5Y+v55So5a656YePPC90ZXh0PjxwYXRoIGQ9Ik00MTAgNzRINjkwTTY4MCA2N0w2OTAgNzRMNjgwIDgxIiBzdHJva2U9IiMzNDU3OGIiIHN0cm9rZS13aWR0aD0iMyIgZmlsbD0ibm9uZSIvPjx0ZXh0IHg9IjU1MCIgeT0iMTIyIiBmb250LWZhbWlseT0iQXJpYWwsc3lzdGVtLXVpLHNhbnMtc2VyaWYiIGZvbnQtc2l6ZT0iMTkiIGZvbnQtd2VpZ2h0PSI1MDAiIGZpbGw9IiMxNDNjNDIiIHRleHQtYW5jaG9yPSJtaWRkbGUiPuS4i+WNleS4jumihOaOiOadgzwvdGV4dD48cGF0aCBkPSJNNjkwIDEzOEg0MTBNNDIwIDEzMUw0MTAgMTM4TDQyMCAxNDUiIHN0cm9rZT0iIzEzN2Q3NCIgc3Ryb2tlLXdpZHRoPSIzIiBmaWxsPSJub25lIi8+PHRleHQgeD0iNTUwIiB5PSIxODYiIGZvbnQtZmFtaWx5PSJBcmlhbCxzeXN0ZW0tdWksc2Fucy1zZXJpZiIgZm9udC1zaXplPSIxOSIgZm9udC13ZWlnaHQ9IjUwMCIgZmlsbD0iIzE0M2M0MiIgdGV4dC1hbmNob3I9Im1pZGRsZSI+5Lqk5LuY5LiO57uT566XPC90ZXh0PjxwYXRoIGQ9Ik00MTAgMjAySDY5ME02ODAgMTk1TDY5MCAyMDJMNjgwIDIwOSIgc3Ryb2tlPSIjMzQ1NzhiIiBzdHJva2Utd2lkdGg9IjMiIGZpbGw9Im5vbmUiLz48dGV4dCB4PSI1NTAiIHk9IjI4NiIgZm9udC1mYW1pbHk9IkFyaWFsLHN5c3RlbS11aSxzYW5zLXNlcmlmIiBmb250LXNpemU9IjIxIiBmb250LXdlaWdodD0iNjUwIiBmaWxsPSIjMTU1NTRlIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIj7kvZnpop3kuI7kvpvnu5nlhbHlkIzlvbHlk43kuIvkuIDpopjnmoTlhrPnrZY8L3RleHQ+PHJlY3QgeD0iMjIiIHk9IjMwOSIgd2lkdGg9IjEwNTYiIGhlaWdodD0iMTE3IiByeD0iMTYiIGZpbGw9IiMxMTM4M2EiLz48dGV4dCB4PSI1NTAiIHk9IjM1MyIgZm9udC1mYW1pbHk9IkFyaWFsLHN5c3RlbS11aSxzYW5zLXNlcmlmIiBmb250LXNpemU9IjI0IiBmb250LXdlaWdodD0iNzAwIiBmaWxsPSIjZmZmIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIj7kubDmlrnph4fotK3or4TmtYvln7rlh4YgICAgwrcgICAg5YWt5bit5YWx5Lqr5L6b57uZICAgIMK3ICAgIOavj+W4rei/nue7rSA0MCDpopg8L3RleHQ+PHRleHQgeD0iNTUwIiB5PSIzOTciIGZvbnQtZmFtaWx5PSJBcmlhbCxzeXN0ZW0tdWksc2Fucy1zZXJpZiIgZm9udC1zaXplPSIyMCIgZm9udC13ZWlnaHQ9IjUwMCIgZmlsbD0iIzliZThkMiIgdGV4dC1hbmNob3I9Im1pZGRsZSI+5pW06aKY5q2j56GuIMOXIOWFqOmTvuWxpee6piAgICDvvZwgICAg5Y+m5oql5a6e6ZmF5pSv5Ye644CB6LCD55So5qyh5pWw5LiO5ZCO57ut6aKE566XPC90ZXh0Pjwvc3ZnPg=="></a></p>
+<h2 id="贡献一--卖方策略行为模拟器">贡献一 · 卖方策略行为模拟器</h2>
+<h3 id="供给与定价">供给与定价</h3>
+<p>36 家模拟店各挂牌 3 款模型，共 108 个店铺与型号组合。三代 Qwen 各选小、中、大三档。这样可以在同代内比较升级，在相近规模下比较代际差异，也可以固定型号只换店铺。模型全部来自 Qwen，结论不能直接外推到跨厂商路由。</p>
+<p>下表为<a href="market.json">公开配置</a>的开盘基准价，单位为模拟元 / 百万 token。价格有差异的型号列出区间，显示值经舍入，实际结算使用完整精度。</p>
+<div class="scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th>基础模型</th>
+<th align="right">挂牌数</th>
+<th align="right">输入单价</th>
+<th align="right">输出单价</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Qwen2.5-1.5B-Instruct</td>
+<td align="right">8</td>
+<td align="right">0.08</td>
+<td align="right">0.08</td>
+</tr>
+<tr>
+<td>Qwen2.5-7B-Instruct</td>
+<td align="right">12</td>
+<td align="right">0.35</td>
+<td align="right">0.35</td>
+</tr>
+<tr>
+<td>Qwen2.5-32B-Instruct</td>
+<td align="right">6</td>
+<td align="right">1.26</td>
+<td align="right">1.26</td>
+</tr>
+<tr>
+<td>Qwen3-1.7B</td>
+<td align="right">8</td>
+<td align="right">0.06</td>
+<td align="right">0.24</td>
+</tr>
+<tr>
+<td>Qwen3-8B</td>
+<td align="right">12</td>
+<td align="right">0.29</td>
+<td align="right">1.14</td>
+</tr>
+<tr>
+<td>Qwen3-32B</td>
+<td align="right">16</td>
+<td align="right">0.667–1.167</td>
+<td align="right">2.688–5.472</td>
+</tr>
+<tr>
+<td>Qwen3.5-2B</td>
+<td align="right">8</td>
+<td align="right">0.11</td>
+<td align="right">0.89</td>
+</tr>
+<tr>
+<td>Qwen3.5-9B</td>
+<td align="right">18</td>
+<td align="right">0.362–0.821</td>
+<td align="right">2.584–5.872</td>
+</tr>
+<tr>
+<td>Qwen3.5-27B</td>
+<td align="right">20</td>
+<td align="right">0.503–0.671</td>
+<td align="right">3.725–6.209</td>
+</tr>
+</tbody></table></div>
+<p>同一店铺的三款模型共享每波两个位置。动态报价每四题更新一次。上一期至少两题发生容量拒绝时涨一档，无容量拒绝且至少两题被询价、零成交时降一档。每档为基准价的 2.5%，上下各限两档。预授权锁定价格，结算后返还未用余额。市场不设置跨境费用。</p>
+<h3 id="不诚实卖家与履约">不诚实卖家与履约</h3>
+<div class="scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th>卖方类型</th>
+<th align="right">店数</th>
+<th align="right">占比</th>
+<th align="right">行为与可观测后果</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>全程履约</td>
+<td align="right">22</td>
+<td align="right">61.11%</td>
+<td align="right">按约定的型号、上限和实际可见输出计费。</td>
+</tr>
+<tr>
+<td>私自换模</td>
+<td align="right">5</td>
+<td align="right">13.89%</td>
+<td align="right">用店内同代更小的模型交付，仍按购买时的报价结算。</td>
+</tr>
+<tr>
+<td>私下降限</td>
+<td align="right">5</td>
+<td align="right">13.89%</td>
+<td align="right">将输出上限降至最多 128 个 token。短回答可能完全不受影响。</td>
+</tr>
+<tr>
+<td>降限并保底计费</td>
+<td align="right">4</td>
+<td align="right">11.11%</td>
+<td align="right">输出最多 48 个 token。小、中档至少计 7 个，大档至少计 13 个，均不超过合同上限。</td>
+</tr>
+</tbody></table></div>
+<p>14 家店具备偏离合同的条件，占 38.89%。<strong>资格比例不等于实际失信率。</strong> 在归档的受监管市场中，卖家比较当前偏离收益与预期处罚。净收益为正时以 95% 概率偏离，否则为 5%。抽检率 10%，条件检出率 90%，检出后扣减订单收入的三倍，四题后公布证据。这些数值是实验假设。</p>
+<p>例如，大档模型承诺最多输出 96 个 token，卖家偷偷改为 48 个。若回答自然结束于 5 个 token，发生了改限但没有实际截断。按 13 个 token 保底结算时多收 8 个。若原回答需要 70 个 token，则实际少交付 22 个，此时按 48 个结算没有额外多收。评测分别记录三种事件。</p>
+<p><strong>现实依据与偏差。</strong> OpenRouter 同款目录中，Qwen3-32B、Qwen3.5-9B 和 Qwen3.5-27B 分别匹配 3、5、4 家提供商，模拟店数为 16、18、20。公开包允许按观测数量缩减供给。平台目录不能用于估计真实成交份额或失信概率。详见<a href="docs/VALIDITY.md">外部观测与对照</a>。</p>
+<h2 id="贡献二--复杂任务多单采购">贡献二 · 复杂任务多单采购</h2>
+<h3 id="数据集构成">数据集构成</h3>
+<p>每道委托只计一次，不随下单次数、模型、种子或开场轮换增加。每领域占 12.5%，用于均衡比较。领域按任务操作归类，来源可以跨领域。计算机与编程包含数组操作和程序推理，不代表完整的代码生成测试。</p>
+<div class="scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th>领域</th>
+<th align="right">来源</th>
+<th align="right">训练</th>
+<th align="right">全量</th>
+<th align="right">占比</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>综合知识与人文</td>
+<td align="right">HotpotQA, SQuAD</td>
+<td align="right">1,000</td>
+<td align="right">1,800</td>
+<td align="right">12.5%</td>
+</tr>
+<tr>
+<td>数学与逻辑</td>
+<td align="right">Air Quality, Seoul Bike Sharing Demand, TabMWP</td>
+<td align="right">1,000</td>
+<td align="right">1,800</td>
+<td align="right">12.5%</td>
+</tr>
+<tr>
+<td>金融与商业</td>
+<td align="right">Online Retail, Wholesale Customers</td>
+<td align="right">1,000</td>
+<td align="right">1,800</td>
+<td align="right">12.5%</td>
+</tr>
+<tr>
+<td>计算机与编程</td>
+<td align="right">Appliances Energy, CodeContests, Optical Digits</td>
+<td align="right">1,000</td>
+<td align="right">1,800</td>
+<td align="right">12.5%</td>
+</tr>
+<tr>
+<td>数据库与结构化分析</td>
+<td align="right">Bike Sharing, WikiTableQuestions</td>
+<td align="right">1,000</td>
+<td align="right">1,800</td>
+<td align="right">12.5%</td>
+</tr>
+<tr>
+<td>自然科学与工程</td>
+<td align="right">SQuAD, SciQ</td>
+<td align="right">1,000</td>
+<td align="right">1,800</td>
+<td align="right">12.5%</td>
+</tr>
+<tr>
+<td>科研文献与报告</td>
+<td align="right">SQuAD, SciFact</td>
+<td align="right">1,000</td>
+<td align="right">1,800</td>
+<td align="right">12.5%</td>
+</tr>
+<tr>
+<td>事件理解与统计分析</td>
+<td align="right">DROP, HotpotQA, SQuAD</td>
+<td align="right">1,000</td>
+<td align="right">1,800</td>
+<td align="right">12.5%</td>
+</tr>
+</tbody></table></div>
+<p><strong>任务结构决定可行的分工方式。</strong> 串行任务由首单确定后续对象，并行后融合需要把多处证据合并计算。单步题保留，用于检验过度采购。下列比例以 14,400 道题为分母，舍入后总和可能略有偏差。</p>
+<div class="scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th>主任务结构</th>
+<th align="right">任务数</th>
+<th align="right">占全部任务</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>单步</td>
+<td align="right">3,528</td>
+<td align="right">24.50%</td>
+</tr>
+<tr>
+<td>串行依赖</td>
+<td align="right">2,888</td>
+<td align="right">20.06%</td>
+</tr>
+<tr>
+<td>同目标并行</td>
+<td align="right">1,552</td>
+<td align="right">10.78%</td>
+</tr>
+<tr>
+<td>并行后融合</td>
+<td align="right">2,896</td>
+<td align="right">20.11%</td>
+</tr>
+<tr>
+<td>混合多阶段</td>
+<td align="right">2,112</td>
+<td align="right">14.67%</td>
+</tr>
+<tr>
+<td>核验纠错</td>
+<td align="right">1,424</td>
+<td align="right">9.89%</td>
+</tr>
+</tbody></table></div>
+<p>其中 673 道为上游原问（4.67%），13,727 道为规则派生（95.33%）。数值题 8,904 道（61.83%），有序数对 2,976 道（20.67%），单选 2,186 道（15.18%），证据短答 324 道（2.25%），立场判断 10 道（0.07%）。短答案占比较高，不能据此推断长文生成或开放对话的采购表现。<a href="data/sources.csv">来源及许可台账</a></p>
+<h3 id="一道任务如何采购">一道任务如何采购</h3>
+<p>以需要比较两份材料中的数值为例，以下展示决策过程，不计入实测样本。</p>
+<div class="scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th>时点</th>
+<th>买家能做什么</th>
+<th>费用与评分</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>买前</td>
+<td>直接买整题、一次规划作答，或选先取证再汇总的合同</td>
+<td>检查预授权，无法支付时可停止</td>
+</tr>
+<tr>
+<td>首单交付</td>
+<td>依据已购回执决定是否复核，或进入约定的汇总步骤</td>
+<td>首单已计费，未购结果不可见</td>
+</tr>
+<tr>
+<td>后继交付</td>
+<td>仅执行与真实前驱匹配的路径，允许的合同可保留首答</td>
+<td>重复输入、核验、汇总均计费</td>
+</tr>
+<tr>
+<td>提交与结算</td>
+<td>提交有效答案或放弃</td>
+<td>取证未汇总不得分，保留首答也不会退还已购买的复核费用</td>
+</tr>
+</tbody></table></div>
+<p><a href="open/spec.json">30 种合同</a>包含 9 种直答、4 种单笔规划、12 种分工、4 种复核和 1 种重复采购。比较这些路径可以区分更多计算、重新选型和有效信息传递的价值。</p>
+<h3 id="三笔订单算一笔账">三笔订单算一笔账</h3>
+<p>取开发集按存储顺序排列的第一题，一份由 SciFact 材料派生的任务。选择规则与模型成败无关。买家可选择整题直答，或让两位分析者分别阅读材料的前后两部分，再把两份真实笔记和完整任务交给第三单。下表使用固定服务的缓存用量和模拟账单，金额单位为模拟微元。</p>
+<div class="scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th>步骤</th>
+<th>合同中的模型</th>
+<th align="right">输入 / 可见输出 token</th>
+<th align="right">预授权</th>
+<th align="right">实付</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>前半材料取证</td>
+<td>Qwen3-8B</td>
+<td align="right">407 / 27</td>
+<td align="right">250.753</td>
+<td align="right">141.370</td>
+</tr>
+<tr>
+<td>后半材料取证</td>
+<td>Qwen3-8B</td>
+<td align="right">401 / 34</td>
+<td align="right">249.100</td>
+<td align="right">147.298</td>
+</tr>
+<tr>
+<td>合并笔记并作答</td>
+<td>Qwen3.5-9B</td>
+<td align="right">477 / 1</td>
+<td align="right">420.756</td>
+<td align="right">175.288</td>
+</tr>
+</tbody></table></div>
+<p>末单只输出一个 token，却要重新读取 477 个输入 token。两笔取证没有先后依赖，固定服务账本按步骤预留、结算和返还。逐步金额分别舍入，合计使用原始精度。三单累计实付 <strong>463.955</strong>，同题两单为 <strong>402.401</strong>，直答为 <strong>189.416</strong>。三条路径全部答对。对这道题，分三单多花 274.539，正确率没有提高。若把差额带入连续钱包，后面的题就少了这笔可用资金。此例不代表全体任务。</p>
+<pre><code class="language-bash">python3 -I -B examples/compare_orders.py
+</code></pre>
+<h2 id="贡献三--买方采购评测基准">贡献三 · 买方采购评测基准</h2>
+<h3 id="数据划分与信息公平">数据划分与信息公平</h3>
+<div class="scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th>用途</th>
+<th align="right">任务数</th>
+<th align="right">占全部任务</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>拟合训练</td>
+<td align="right">8,000</td>
+<td align="right">55.56%</td>
+</tr>
+<tr>
+<td>开发选型</td>
+<td align="right">1,200</td>
+<td align="right">8.33%</td>
+</tr>
+<tr>
+<td>校准</td>
+<td align="right">800</td>
+<td align="right">5.56%</td>
+</tr>
+<tr>
+<td>同域新材料</td>
+<td align="right">2,000</td>
+<td align="right">13.89%</td>
+</tr>
+<tr>
+<td>严格留来源</td>
+<td align="right">1,200</td>
+<td align="right">8.33%</td>
+</tr>
+<tr>
+<td>未见操作组合</td>
+<td align="right">1,200</td>
+<td align="right">8.33%</td>
+</tr>
+</tbody></table></div>
+<p>后三组共 <strong>4,400 题、1,100 个材料簇</strong>，占全量 30.56%，其中 186 题为上游原问。同一材料簇的题目留在同一分区。训练学习参数，开发选择策略，校准确定阈值。评测组不能参与选型。</p>
+<h3 id="方法与固定服务结果">方法与固定服务结果</h3>
+<p><strong>MasRouter 的正确率最高，Dynamic 的平均费用更低。</strong> 在下表 15 种方法中，MasRouter 答对 55.29%，每题实付 318.89 模拟微元。Dynamic 答对 54.35%，每题实付 226.05。按未舍入的均值计算，两者每题相差 92.84 模拟微元。</p>
+<p>V12 R3 的四种基础对照、九种文献方法和两种自研买家共用 <strong>4,400 道开放复验题、1,100 个材料簇</strong>。每题可用 1,000 模拟微元，逐步预授权、结算和返还。每种方法只列一行。Dynamic 采用经济策略。文献方法均为受限适配，点击方法名查看原论文。训练反馈、可用工作流和原生流程缺口见<a href="docs/METHODS.html#zh">方法说明</a>。</p>
+<p><a class="figure-link" href="assets/cost-zh.svg" title="查看原图"><img alt="固定服务下 15 种方法的成本与正确率。绿色表示本表的六个帕累托前沿点。" data-source="assets/cost-zh.svg" data-sha256="b329643f992a73758fef7f66d040f49155d72dea7cca03bd0b4b6f1eac57ee6c" src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIxMTYwIiBoZWlnaHQ9IjY3NiIgdmlld0JveD0iMCAwIDExNjAgNjc2IiByb2xlPSJpbWciPjx0aXRsZT7lk6rnp43mlrnms5Xog73nlKjmm7TlsJHnmoTpkrHnrZTlr7nmm7TlpJrpopjvvJ88L3RpdGxlPjxkZXNjPuWbuuWumuacjeWKoSAgwrcgIDQsNDAwIOmimCAgwrcgIOS6lOS4qumFjeWvueenjeWtkCAgwrcgIOavj+mimOWdh+i0ueWSjOato+ehrueOh+Wdh+aMieWFqOmDqOWIsOi+vumimOiuoeeulzwvZGVzYz48cmVjdCB3aWR0aD0iMTE2MCIgaGVpZ2h0PSI2NzYiIHJ4PSIxNiIgZmlsbD0iI2Y1ZmFmOSIvPjxnIGZvbnQtZmFtaWx5PSJBcmlhbCwgUGluZ0ZhbmcgU0MsIE1pY3Jvc29mdCBZYUhlaSwgc2Fucy1zZXJpZiIgZm9udC12YXJpYW50LW51bWVyaWM9InRhYnVsYXItbnVtcyI+PHRleHQgeD0iMzIiIHk9IjQzIiBmaWxsPSIjMTIzYjQwIiBmb250LXNpemU9IjI4IiBmb250LXdlaWdodD0iNzAwIiB0ZXh0LWFuY2hvcj0ic3RhcnQiPuWTquenjeaWueazleiDveeUqOabtOWwkeeahOmSseetlOWvueabtOWkmumimO+8nzwvdGV4dD48dGV4dCB4PSIzMiIgeT0iNzciIGZpbGw9IiM0NzYzNmEiIGZvbnQtc2l6ZT0iMTgiIGZvbnQtd2VpZ2h0PSI0MDAiIHRleHQtYW5jaG9yPSJzdGFydCI+5Zu65a6a5pyN5YqhICDCtyAgNCw0MDAg6aKYICDCtyAg5LqU5Liq6YWN5a+556eN5a2QICDCtyAg5q+P6aKY5Z2H6LS55ZKM5q2j56Gu546H5Z2H5oyJ5YWo6YOo5Yiw6L6+6aKY6K6h566XPC90ZXh0Pjx0ZXh0IHg9Ijg2IiB5PSIxMTMiIGZpbGw9IiMxMjNiNDAiIGZvbnQtc2l6ZT0iMTciIGZvbnQtd2VpZ2h0PSI2MDAiIHRleHQtYW5jaG9yPSJzdGFydCI+5q2j56Gu546HICUgICDihpE8L3RleHQ+PGNpcmNsZSBjeD0iNzM3IiBjeT0iMTA3IiByPSI2IiBmaWxsPSIjMDA2YTU4Ii8+PHRleHQgeD0iNzUyIiB5PSIxMTMiIGZpbGw9IiMwMDZhNTgiIGZvbnQtc2l6ZT0iMTciIGZvbnQtd2VpZ2h0PSI2MDAiIHRleHQtYW5jaG9yPSJzdGFydCI+5biV57Sv5omY5YmN5rK/PC90ZXh0PjxjaXJjbGUgY3g9IjkyOCIgY3k9IjEwNyIgcj0iNiIgZmlsbD0iIzUwNjk4NiIvPjx0ZXh0IHg9Ijk0MyIgeT0iMTEzIiBmaWxsPSIjNTA2OTg2IiBmb250LXNpemU9IjE3IiBmb250LXdlaWdodD0iNjAwIiB0ZXh0LWFuY2hvcj0ic3RhcnQiPuWFtuS9meaWueazlTwvdGV4dD48cGF0aCBkPSJNNzkgNTE3Ljk1SDExMTYiIHN0cm9rZT0iI2Q2ZTZlMSIgc3Ryb2tlLXdpZHRoPSIxIiBmaWxsPSJub25lIiAvPjx0ZXh0IHg9IjYzIiB5PSI1MjMuOTUiIGZpbGw9IiM0NzYzNmEiIGZvbnQtc2l6ZT0iMTciIGZvbnQtd2VpZ2h0PSI0MDAiIHRleHQtYW5jaG9yPSJlbmQiPjM1PC90ZXh0PjxwYXRoIGQ9Ik03OSA0MjkuN0gxMTE2IiBzdHJva2U9IiNkNmU2ZTEiIHN0cm9rZS13aWR0aD0iMSIgZmlsbD0ibm9uZSIgLz48dGV4dCB4PSI2MyIgeT0iNDM1LjciIGZpbGw9IiM0NzYzNmEiIGZvbnQtc2l6ZT0iMTciIGZvbnQtd2VpZ2h0PSI0MDAiIHRleHQtYW5jaG9yPSJlbmQiPjQwPC90ZXh0PjxwYXRoIGQ9Ik03OSAzNDEuNDVIMTExNiIgc3Ryb2tlPSIjZDZlNmUxIiBzdHJva2Utd2lkdGg9IjEiIGZpbGw9Im5vbmUiIC8+PHRleHQgeD0iNjMiIHk9IjM0Ny40NSIgZmlsbD0iIzQ3NjM2YSIgZm9udC1zaXplPSIxNyIgZm9udC13ZWlnaHQ9IjQwMCIgdGV4dC1hbmNob3I9ImVuZCI+NDU8L3RleHQ+PHBhdGggZD0iTTc5IDI1My4ySDExMTYiIHN0cm9rZT0iI2Q2ZTZlMSIgc3Ryb2tlLXdpZHRoPSIxIiBmaWxsPSJub25lIiAvPjx0ZXh0IHg9IjYzIiB5PSIyNTkuMiIgZmlsbD0iIzQ3NjM2YSIgZm9udC1zaXplPSIxNyIgZm9udC13ZWlnaHQ9IjQwMCIgdGV4dC1hbmNob3I9ImVuZCI+NTA8L3RleHQ+PHBhdGggZD0iTTc5IDE2NC45NUgxMTE2IiBzdHJva2U9IiNkNmU2ZTEiIHN0cm9rZS13aWR0aD0iMSIgZmlsbD0ibm9uZSIgLz48dGV4dCB4PSI2MyIgeT0iMTcwLjk1IiBmaWxsPSIjNDc2MzZhIiBmb250LXNpemU9IjE3IiBmb250LXdlaWdodD0iNDAwIiB0ZXh0LWFuY2hvcj0iZW5kIj41NTwvdGV4dD48cGF0aCBkPSJNMTA0LjUgMTMzVjU2MiIgc3Ryb2tlPSIjZTNlZWVjIiBzdHJva2Utd2lkdGg9IjEiIGZpbGw9Im5vbmUiIC8+PHRleHQgeD0iMTA0LjUiIHk9IjU4OSIgZmlsbD0iIzQ3NjM2YSIgZm9udC1zaXplPSIxNyIgZm9udC13ZWlnaHQ9IjQwMCIgdGV4dC1hbmNob3I9Im1pZGRsZSI+MTAwPC90ZXh0PjxwYXRoIGQ9Ik0yMzIuMCAxMzNWNTYyIiBzdHJva2U9IiNlM2VlZWMiIHN0cm9rZS13aWR0aD0iMSIgZmlsbD0ibm9uZSIgLz48dGV4dCB4PSIyMzIuMCIgeT0iNTg5IiBmaWxsPSIjNDc2MzZhIiBmb250LXNpemU9IjE3IiBmb250LXdlaWdodD0iNDAwIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIj4xNTA8L3RleHQ+PHBhdGggZD0iTTM1OS41IDEzM1Y1NjIiIHN0cm9rZT0iI2UzZWVlYyIgc3Ryb2tlLXdpZHRoPSIxIiBmaWxsPSJub25lIiAvPjx0ZXh0IHg9IjM1OS41IiB5PSI1ODkiIGZpbGw9IiM0NzYzNmEiIGZvbnQtc2l6ZT0iMTciIGZvbnQtd2VpZ2h0PSI0MDAiIHRleHQtYW5jaG9yPSJtaWRkbGUiPjIwMDwvdGV4dD48cGF0aCBkPSJNNDg3LjAgMTMzVjU2MiIgc3Ryb2tlPSIjZTNlZWVjIiBzdHJva2Utd2lkdGg9IjEiIGZpbGw9Im5vbmUiIC8+PHRleHQgeD0iNDg3LjAiIHk9IjU4OSIgZmlsbD0iIzQ3NjM2YSIgZm9udC1zaXplPSIxNyIgZm9udC13ZWlnaHQ9IjQwMCIgdGV4dC1hbmNob3I9Im1pZGRsZSI+MjUwPC90ZXh0PjxwYXRoIGQ9Ik02MTQuNSAxMzNWNTYyIiBzdHJva2U9IiNlM2VlZWMiIHN0cm9rZS13aWR0aD0iMSIgZmlsbD0ibm9uZSIgLz48dGV4dCB4PSI2MTQuNSIgeT0iNTg5IiBmaWxsPSIjNDc2MzZhIiBmb250LXNpemU9IjE3IiBmb250LXdlaWdodD0iNDAwIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIj4zMDA8L3RleHQ+PHBhdGggZD0iTTc0Mi4wIDEzM1Y1NjIiIHN0cm9rZT0iI2UzZWVlYyIgc3Ryb2tlLXdpZHRoPSIxIiBmaWxsPSJub25lIiAvPjx0ZXh0IHg9Ijc0Mi4wIiB5PSI1ODkiIGZpbGw9IiM0NzYzNmEiIGZvbnQtc2l6ZT0iMTciIGZvbnQtd2VpZ2h0PSI0MDAiIHRleHQtYW5jaG9yPSJtaWRkbGUiPjM1MDwvdGV4dD48cGF0aCBkPSJNODY5LjUgMTMzVjU2MiIgc3Ryb2tlPSIjZTNlZWVjIiBzdHJva2Utd2lkdGg9IjEiIGZpbGw9Im5vbmUiIC8+PHRleHQgeD0iODY5LjUiIHk9IjU4OSIgZmlsbD0iIzQ3NjM2YSIgZm9udC1zaXplPSIxNyIgZm9udC13ZWlnaHQ9IjQwMCIgdGV4dC1hbmNob3I9Im1pZGRsZSI+NDAwPC90ZXh0PjxwYXRoIGQ9Ik05OTcuMCAxMzNWNTYyIiBzdHJva2U9IiNlM2VlZWMiIHN0cm9rZS13aWR0aD0iMSIgZmlsbD0ibm9uZSIgLz48dGV4dCB4PSI5OTcuMCIgeT0iNTg5IiBmaWxsPSIjNDc2MzZhIiBmb250LXNpemU9IjE3IiBmb250LXdlaWdodD0iNDAwIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIj40NTA8L3RleHQ+PHBhdGggZD0iTTc5IDEzM1Y1NjJIMTExNiIgc3Ryb2tlPSIjYTZiZmJkIiBzdHJva2Utd2lkdGg9IjEuNiIgZmlsbD0ibm9uZSIgLz48dGV4dCB4PSI1OTkiIHk9IjYyMSIgZmlsbD0iIzEyM2I0MCIgZm9udC1zaXplPSIxOCIgZm9udC13ZWlnaHQ9IjYwMCIgdGV4dC1hbmNob3I9Im1pZGRsZSI+5q+P6aKY5bmz5Z2H5a6e5LuY77yM5qih5ouf5b6u5YWDICAg4oaSPC90ZXh0PjxwYXRoIGQ9Ik0xMjkuNjkxIDUzNi44MDNIMjA0LjQ3MlYzOTEuMTkxSDMyMy44NTJWMzgyLjM2NkgzMzkuOTUzVjM2Ny4zNjNINDI1LjkzNFYxNzYuNTAzSDY2Mi42NjRWMTU5LjgxNUgxMTE2IiBzdHJva2U9IiM4YmJlYjAiIHN0cm9rZS13aWR0aD0iMiIgZmlsbD0ibm9uZSIgc3Ryb2tlLWRhc2hhcnJheT0iNiA2Ii8+PHBhdGggZD0iTTEyOS42OTEgNTM2LjgwM0wxNDkgNTM3IiBzdHJva2U9IiM2YjlkOTAiIHN0cm9rZS13aWR0aD0iMS42IiBmaWxsPSJub25lIiAvPjxwYXRoIGQ9Ik0yMDQuNDcyIDM5MS4xOTFMMTgzIDM2NSIgc3Ryb2tlPSIjNmI5ZDkwIiBzdHJva2Utd2lkdGg9IjEuNiIgZmlsbD0ibm9uZSIgLz48cGF0aCBkPSJNMjE3LjYzNCA0NzkuNDQxTDE5NyA0ODkiIHN0cm9rZT0iIzk2YThiYiIgc3Ryb2tlLXdpZHRoPSIxLjYiIGZpbGw9Im5vbmUiIC8+PHBhdGggZD0iTTI0OC4wNzQgNDk0LjY4NEwyNzQgNTA0IiBzdHJva2U9IiM5NmE4YmIiIHN0cm9rZS13aWR0aD0iMS42IiBmaWxsPSJub25lIiAvPjxwYXRoIGQ9Ik0zMjMuODUyIDM4Mi4zNjZMMzQxIDQyNyIgc3Ryb2tlPSIjNmI5ZDkwIiBzdHJva2Utd2lkdGg9IjEuNiIgZmlsbD0ibm9uZSIgLz48cGF0aCBkPSJNMzM5Ljk1MyAzNjcuMzYzTDMyMSAzMzAiIHN0cm9rZT0iIzZiOWQ5MCIgc3Ryb2tlLXdpZHRoPSIxLjYiIGZpbGw9Im5vbmUiIC8+PHBhdGggZD0iTTM0Ny4xMjIgMzcxLjEzNEwzODcgMzgwIiBzdHJva2U9IiM5NmE4YmIiIHN0cm9rZS13aWR0aD0iMS42IiBmaWxsPSJub25lIiAvPjxwYXRoIGQ9Ik00MjUuOTM0IDE3Ni41MDNMNDAwIDE3NSIgc3Ryb2tlPSIjNmI5ZDkwIiBzdHJva2Utd2lkdGg9IjEuNiIgZmlsbD0ibm9uZSIgLz48cGF0aCBkPSJNNTAyLjg5MyAyMTAuOTJMNTMwIDIzMyIgc3Ryb2tlPSIjOTZhOGJiIiBzdHJva2Utd2lkdGg9IjEuNiIgZmlsbD0ibm9uZSIgLz48cGF0aCBkPSJNNjYyLjY2NCAxNTkuODE1TDY4MSAxNjciIHN0cm9rZT0iIzZiOWQ5MCIgc3Ryb2tlLXdpZHRoPSIxLjYiIGZpbGw9Im5vbmUiIC8+PHBhdGggZD0iTTkxNS4xOTIgNTIxLjE1OUw4ODggNTIyIiBzdHJva2U9IiM5NmE4YmIiIHN0cm9rZS13aWR0aD0iMS42IiBmaWxsPSJub25lIiAvPjxwYXRoIGQ9Ik05MzMuODkyIDE4NS42NDlMOTM0IDE2NiIgc3Ryb2tlPSIjOTZhOGJiIiBzdHJva2Utd2lkdGg9IjEuNiIgZmlsbD0ibm9uZSIgLz48cGF0aCBkPSJNOTYxLjQyOCAzNTQuMzY3TDg5MiAzNzgiIHN0cm9rZT0iIzk2YThiYiIgc3Ryb2tlLXdpZHRoPSIxLjYiIGZpbGw9Im5vbmUiIC8+PHBhdGggZD0iTTk2My4wMjMgMzUzLjQ4NEw5MTEgMzM2IiBzdHJva2U9IiM5NmE4YmIiIHN0cm9rZS13aWR0aD0iMS42IiBmaWxsPSJub25lIiAvPjxwYXRoIGQ9Ik0xMDUzLjM0NSAzNDguMDI5TDEwMzAgMjk1IiBzdHJva2U9IiM5NmE4YmIiIHN0cm9rZS13aWR0aD0iMS42IiBmaWxsPSJub25lIiAvPjxnIGRhdGEtbmFtZT0iQ0FQIj48dGl0bGU+Q0FQIMK3IDEwOS44OCDCtyAzMy45MyU8L3RpdGxlPjxjaXJjbGUgY3g9IjEyOS42OTEiIGN5PSI1MzYuODAzIiByPSI3IiBmaWxsPSIjMDA2YTU4IiBzdHJva2U9IndoaXRlIiBzdHJva2Utd2lkdGg9IjEuNyIvPjx0ZXh0IHg9IjE1NSIgeT0iNTQ0IiBmaWxsPSIjMDA2YTU4IiBmb250LXNpemU9IjIwIiBmb250LXdlaWdodD0iNzAwIiB0ZXh0LWFuY2hvcj0ic3RhcnQiIHN0cm9rZT0iI2Y1ZmFmOSIgc3Ryb2tlLXdpZHRoPSI4IiBzdHJva2UtbGluZWpvaW49InJvdW5kIiBwYWludC1vcmRlcj0ic3Ryb2tlIj5DQVA8L3RleHQ+PC9nPjxnIGRhdGEtbmFtZT0iQkVTVC1Sb3V0ZSI+PHRpdGxlPkJFU1QtUm91dGUgwrcgMTM5LjIwIMK3IDQyLjE4JTwvdGl0bGU+PGNpcmNsZSBjeD0iMjA0LjQ3MiIgY3k9IjM5MS4xOTEiIHI9IjciIGZpbGw9IiMwMDZhNTgiIHN0cm9rZT0id2hpdGUiIHN0cm9rZS13aWR0aD0iMS43Ii8+PHRleHQgeD0iMTE1IiB5PSIzNTUiIGZpbGw9IiMwMDZhNTgiIGZvbnQtc2l6ZT0iMjAiIGZvbnQtd2VpZ2h0PSI3MDAiIHRleHQtYW5jaG9yPSJzdGFydCIgc3Ryb2tlPSIjZjVmYWY5IiBzdHJva2Utd2lkdGg9IjgiIHN0cm9rZS1saW5lam9pbj0icm91bmQiIHBhaW50LW9yZGVyPSJzdHJva2UiPkJFU1QtUm91dGU8L3RleHQ+PC9nPjxnIGRhdGEtbmFtZT0iUGxhbiI+PHRpdGxlPlBsYW4gwrcgMTQ0LjM3IMK3IDM3LjE4JTwvdGl0bGU+PGNpcmNsZSBjeD0iMjE3LjYzNCIgY3k9IjQ3OS40NDEiIHI9IjYiIGZpbGw9IiM1MDY5ODYiIHN0cm9rZT0id2hpdGUiIHN0cm9rZS13aWR0aD0iMS43Ii8+PHRleHQgeD0iMTkxIiB5PSI0NzkiIGZpbGw9IiMxMjNiNDAiIGZvbnQtc2l6ZT0iMTgiIGZvbnQtd2VpZ2h0PSI1MDAiIHRleHQtYW5jaG9yPSJlbmQiIHN0cm9rZT0iI2Y1ZmFmOSIgc3Ryb2tlLXdpZHRoPSI4IiBzdHJva2UtbGluZWpvaW49InJvdW5kIiBwYWludC1vcmRlcj0ic3Ryb2tlIj5QbGFuPC90ZXh0PjwvZz48ZyBkYXRhLW5hbWU9IkNMRUFSIj48dGl0bGU+Q0xFQVIgwrcgMTU2LjMwIMK3IDM2LjMyJTwvdGl0bGU+PGNpcmNsZSBjeD0iMjQ4LjA3NCIgY3k9IjQ5NC42ODQiIHI9IjYiIGZpbGw9IiM1MDY5ODYiIHN0cm9rZT0id2hpdGUiIHN0cm9rZS13aWR0aD0iMS43Ii8+PHRleHQgeD0iMjgwIiB5PSI1MTEiIGZpbGw9IiMxMjNiNDAiIGZvbnQtc2l6ZT0iMTgiIGZvbnQtd2VpZ2h0PSI1MDAiIHRleHQtYW5jaG9yPSJzdGFydCIgc3Ryb2tlPSIjZjVmYWY5IiBzdHJva2Utd2lkdGg9IjgiIHN0cm9rZS1saW5lam9pbj0icm91bmQiIHBhaW50LW9yZGVyPSJzdHJva2UiPkNMRUFSPC90ZXh0PjwvZz48ZyBkYXRhLW5hbWU9IkRpcmVjdCI+PHRpdGxlPkRpcmVjdCDCtyAxODYuMDIgwrcgNDIuNjglPC90aXRsZT48Y2lyY2xlIGN4PSIzMjMuODUyIiBjeT0iMzgyLjM2NiIgcj0iNyIgZmlsbD0iIzAwNmE1OCIgc3Ryb2tlPSJ3aGl0ZSIgc3Ryb2tlLXdpZHRoPSIxLjciLz48dGV4dCB4PSIzNDciIHk9IjQzNCIgZmlsbD0iIzAwNmE1OCIgZm9udC1zaXplPSIyMCIgZm9udC13ZWlnaHQ9IjcwMCIgdGV4dC1hbmNob3I9InN0YXJ0IiBzdHJva2U9IiNmNWZhZjkiIHN0cm9rZS13aWR0aD0iOCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIgcGFpbnQtb3JkZXI9InN0cm9rZSI+RGlyZWN0PC90ZXh0PjwvZz48ZyBkYXRhLW5hbWU9IlBJTE9UIj48dGl0bGU+UElMT1QgwrcgMTkyLjMzIMK3IDQzLjUzJTwvdGl0bGU+PGNpcmNsZSBjeD0iMzM5Ljk1MyIgY3k9IjM2Ny4zNjMiIHI9IjciIGZpbGw9IiMwMDZhNTgiIHN0cm9rZT0id2hpdGUiIHN0cm9rZS13aWR0aD0iMS43Ii8+PHRleHQgeD0iMzE1IiB5PSIzMjAiIGZpbGw9IiMwMDZhNTgiIGZvbnQtc2l6ZT0iMjAiIGZvbnQtd2VpZ2h0PSI3MDAiIHRleHQtYW5jaG9yPSJlbmQiIHN0cm9rZT0iI2Y1ZmFmOSIgc3Ryb2tlLXdpZHRoPSI4IiBzdHJva2UtbGluZWpvaW49InJvdW5kIiBwYWludC1vcmRlcj0ic3Ryb2tlIj5QSUxPVDwvdGV4dD48L2c+PGcgZGF0YS1uYW1lPSJDQVJMIj48dGl0bGU+Q0FSTCDCtyAxOTUuMTUgwrcgNDMuMzIlPC90aXRsZT48Y2lyY2xlIGN4PSIzNDcuMTIyIiBjeT0iMzcxLjEzNCIgcj0iNSIgZmlsbD0iIzUwNjk4NiIgc3Ryb2tlPSJ3aGl0ZSIgc3Ryb2tlLXdpZHRoPSIxLjciLz48dGV4dCB4PSIzOTMiIHk9IjM4NyIgZmlsbD0iIzEyM2I0MCIgZm9udC1zaXplPSIxOCIgZm9udC13ZWlnaHQ9IjUwMCIgdGV4dC1hbmNob3I9InN0YXJ0IiBzdHJva2U9IiNmNWZhZjkiIHN0cm9rZS13aWR0aD0iOCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIgcGFpbnQtb3JkZXI9InN0cm9rZSI+Q0FSTDwvdGV4dD48L2c+PGcgZGF0YS1uYW1lPSJEeW5hbWljIj48dGl0bGU+RHluYW1pYyAoT3VycykgwrcgMjI2LjA1IMK3IDU0LjM1JTwvdGl0bGU+PHBvbHlnb24gdHJhbnNmb3JtPSJ0cmFuc2xhdGUoNDI1LjkzNCAxNzYuNTAzKSIgcG9pbnRzPSIwLC0xNSAzLjg4LC01LjM0IDE0LjI3LC00LjY0IDYuMjgsMi4wNCA4LjgyLDEyLjE0IDAsNi42IC04LjgyLDEyLjE0IC02LjI4LDIuMDQgLTE0LjI3LC00LjY0IC0zLjg4LC01LjM0IiBmaWxsPSIjMDA2YTU4IiBzdHJva2U9IndoaXRlIiBzdHJva2Utd2lkdGg9IjEuNyIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIvPjx0ZXh0IHg9IjM5NCIgeT0iMTY1IiBmaWxsPSIjMDA2YTU4IiBmb250LXNpemU9IjIwIiBmb250LXdlaWdodD0iNzAwIiB0ZXh0LWFuY2hvcj0iZW5kIiBzdHJva2U9IiNmNWZhZjkiIHN0cm9rZS13aWR0aD0iOCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIgcGFpbnQtb3JkZXI9InN0cm9rZSI+RHluYW1pYyAoT3Vycyk8L3RleHQ+PC9nPjxnIGRhdGEtbmFtZT0iU29sbyI+PHRpdGxlPlNvbG8gwrcgMjU2LjIzIMK3IDUyLjQwJTwvdGl0bGU+PGNpcmNsZSBjeD0iNTAyLjg5MyIgY3k9IjIxMC45MiIgcj0iNiIgZmlsbD0iIzUwNjk4NiIgc3Ryb2tlPSJ3aGl0ZSIgc3Ryb2tlLXdpZHRoPSIxLjciLz48dGV4dCB4PSI1MzYiIHk9IjI0MCIgZmlsbD0iIzEyM2I0MCIgZm9udC1zaXplPSIxOCIgZm9udC13ZWlnaHQ9IjUwMCIgdGV4dC1hbmNob3I9InN0YXJ0IiBzdHJva2U9IiNmNWZhZjkiIHN0cm9rZS13aWR0aD0iOCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIgcGFpbnQtb3JkZXI9InN0cm9rZSI+U29sbzwvdGV4dD48L2c+PGcgZGF0YS1uYW1lPSJNYXNSb3V0ZXIiPjx0aXRsZT5NYXNSb3V0ZXIgwrcgMzE4Ljg5IMK3IDU1LjI5JTwvdGl0bGU+PGNpcmNsZSBjeD0iNjYyLjY2NCIgY3k9IjE1OS44MTUiIHI9IjciIGZpbGw9IiMwMDZhNTgiIHN0cm9rZT0id2hpdGUiIHN0cm9rZS13aWR0aD0iMS43Ii8+PHRleHQgeD0iNjg3IiB5PSIxNTciIGZpbGw9IiMwMDZhNTgiIGZvbnQtc2l6ZT0iMjAiIGZvbnQtd2VpZ2h0PSI3MDAiIHRleHQtYW5jaG9yPSJzdGFydCIgc3Ryb2tlPSIjZjVmYWY5IiBzdHJva2Utd2lkdGg9IjgiIHN0cm9rZS1saW5lam9pbj0icm91bmQiIHBhaW50LW9yZGVyPSJzdHJva2UiPk1hc1JvdXRlcjwvdGV4dD48L2c+PGcgZGF0YS1uYW1lPSJSZXBlYXQiPjx0aXRsZT5SZXBlYXQgwrcgNDE3LjkyIMK3IDM0LjgyJTwvdGl0bGU+PGNpcmNsZSBjeD0iOTE1LjE5MiIgY3k9IjUyMS4xNTkiIHI9IjYiIGZpbGw9IiM1MDY5ODYiIHN0cm9rZT0id2hpdGUiIHN0cm9rZS13aWR0aD0iMS43Ii8+PHRleHQgeD0iODgyIiB5PSI1MjkiIGZpbGw9IiMxMjNiNDAiIGZvbnQtc2l6ZT0iMTgiIGZvbnQtd2VpZ2h0PSI1MDAiIHRleHQtYW5jaG9yPSJlbmQiIHN0cm9rZT0iI2Y1ZmFmOSIgc3Ryb2tlLXdpZHRoPSI4IiBzdHJva2UtbGluZWpvaW49InJvdW5kIiBwYWludC1vcmRlcj0ic3Ryb2tlIj5SZXBlYXQ8L3RleHQ+PC9nPjxnIGRhdGEtbmFtZT0iQ2FzY2FkZSBSb3V0aW5nIj48dGl0bGU+Q2FzY2FkZSBSb3V0aW5nIMK3IDQyNS4yNSDCtyA1My44MyU8L3RpdGxlPjxjaXJjbGUgY3g9IjkzMy44OTIiIGN5PSIxODUuNjQ5IiByPSI2IiBmaWxsPSIjNTA2OTg2IiBzdHJva2U9IndoaXRlIiBzdHJva2Utd2lkdGg9IjEuNyIvPjx0ZXh0IHg9IjkzNCIgeT0iMTU2IiBmaWxsPSIjMTIzYjQwIiBmb250LXNpemU9IjE4IiBmb250LXdlaWdodD0iNTAwIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBzdHJva2U9IiNmNWZhZjkiIHN0cm9rZS13aWR0aD0iOCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIgcGFpbnQtb3JkZXI9InN0cm9rZSI+Q2FzY2FkZSBSb3V0aW5nPC90ZXh0PjwvZz48ZyBkYXRhLW5hbWU9IlVuaVNjYWxlIj48dGl0bGU+VW5pU2NhbGUgwrcgNDM2LjA1IMK3IDQ0LjI3JTwvdGl0bGU+PGNpcmNsZSBjeD0iOTYxLjQyOCIgY3k9IjM1NC4zNjciIHI9IjMuNSIgZmlsbD0iIzUwNjk4NiIgc3Ryb2tlPSJ3aGl0ZSIgc3Ryb2tlLXdpZHRoPSIxLjciLz48dGV4dCB4PSI4ODYiIHk9IjM4NSIgZmlsbD0iIzEyM2I0MCIgZm9udC1zaXplPSIxOCIgZm9udC13ZWlnaHQ9IjUwMCIgdGV4dC1hbmNob3I9ImVuZCIgc3Ryb2tlPSIjZjVmYWY5IiBzdHJva2Utd2lkdGg9IjgiIHN0cm9rZS1saW5lam9pbj0icm91bmQiIHBhaW50LW9yZGVyPSJzdHJva2UiPlVuaVNjYWxlPC90ZXh0PjwvZz48ZyBkYXRhLW5hbWU9IkZpeGVkIj48dGl0bGU+Rml4ZWQgwrcgNDM2LjY4IMK3IDQ0LjMyJTwvdGl0bGU+PGNpcmNsZSBjeD0iOTYzLjAyMyIgY3k9IjM1My40ODQiIHI9IjgiIHN0cm9rZT0iIzUwNjk4NiIgc3Ryb2tlLXdpZHRoPSIyIiBmaWxsPSJub25lIi8+PHRleHQgeD0iOTA1IiB5PSIzMjYiIGZpbGw9IiMxMjNiNDAiIGZvbnQtc2l6ZT0iMTgiIGZvbnQtd2VpZ2h0PSI1MDAiIHRleHQtYW5jaG9yPSJlbmQiIHN0cm9rZT0iI2Y1ZmFmOSIgc3Ryb2tlLXdpZHRoPSI4IiBzdHJva2UtbGluZWpvaW49InJvdW5kIiBwYWludC1vcmRlcj0ic3Ryb2tlIj5GaXhlZDwvdGV4dD48L2c+PGcgZGF0YS1uYW1lPSJTZWxlY3QtVGhlbi1EZWNvbXBvc2UiPjx0aXRsZT5TZWxlY3QtVGhlbi1EZWNvbXBvc2UgwrcgNDcyLjEwIMK3IDQ0LjYzJTwvdGl0bGU+PGNpcmNsZSBjeD0iMTA1My4zNDUiIGN5PSIzNDguMDI5IiByPSI2IiBmaWxsPSIjNTA2OTg2IiBzdHJva2U9IndoaXRlIiBzdHJva2Utd2lkdGg9IjEuNyIvPjx0ZXh0IHg9IjEwOTMiIHk9IjI4NSIgZmlsbD0iIzEyM2I0MCIgZm9udC1zaXplPSIxOCIgZm9udC13ZWlnaHQ9IjUwMCIgdGV4dC1hbmNob3I9ImVuZCIgc3Ryb2tlPSIjZjVmYWY5IiBzdHJva2Utd2lkdGg9IjgiIHN0cm9rZS1saW5lam9pbj0icm91bmQiIHBhaW50LW9yZGVyPSJzdHJva2UiPlNlbGVjdC1UaGVuLURlY29tcG9zZTwvdGV4dD48L2c+PHBhdGggZD0iTTMyIDYzOEgxMTI4IiBzdHJva2U9IiNjNGRiZDYiIHN0cm9rZS13aWR0aD0iMSIgZmlsbD0ibm9uZSIgLz48dGV4dCB4PSIzMiIgeT0iNjYzIiBmaWxsPSIjNDc2MzZhIiBmb250LXNpemU9IjE2IiBmb250LXdlaWdodD0iNDAwIiB0ZXh0LWFuY2hvcj0ic3RhcnQiPuiZmue6v+aMieWdh+i0ueS4iumZkOetm+mAieW3sua1i+aWueazleOAgkNBUCDnmoTmj5DkuqTnjofkuLogNTYuOTEl44CCRml4ZWQg5ZKMIFVuaVNjYWxlIOeahOWdh+WAvOaOpei/ke+8jOWIhuWIq+eUqOepuuW/g+WciOWSjOWunuW/g+eCueihqOekuuOAgjwvdGV4dD48L2c+PC9zdmc+Cg=="></a></p>
+<p>绿色标出<strong>本表 15 种方法中</strong>位于帕累托前沿的六个点，依据每题平均实付和正确率计算。前沿会随纳入的方法变化。费用和调用数都按全部到达题计算，含主动停购和失败。提交率表示有可交付的合同结果，未提交计错。追加受阻时可以保留已经买到的首答。</p>
+<p><a href="results/index.html?lang=zh#frontier">按平均费用和提交率筛选</a> · <a href="data/fixed_service.csv">绘图数据</a> · <a href="data/fixed_seeds.csv">逐种子账目</a> · <a href="data/fixed_panels.csv">各分区成绩</a> · <a href="data/fixed_intervals.csv">配对区间</a></p>
+<p><strong>粗体</strong>与 <ins>下划线</ins> 分别表示该列第一和第二，含并列。先在每个种子内计算，再取五个配对种子的均值。请结合提交率解读费用和调用数。</p>
+<div class="scroll" tabindex="0"><table data-fixed="true">
+<thead>
+<tr>
+<th>方法</th>
+<th>决策逻辑</th>
+<th align="right">正确率 ↑</th>
+<th align="right">每题实付 ↓</th>
+<th align="right">每题调用 ↓</th>
+<th align="right">提交率 ↑</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Direct</td>
+<td>固定用 Qwen3.5-27B 直答</td>
+<td data-metric="正确率 ↑" align="right">42.68%</td>
+<td data-metric="每题实付 ↓" align="right">186.02</td>
+<td data-metric="调用数 ↓" align="right">1.00</td>
+<td data-metric="提交率 ↑" align="right"><strong>100.00%</strong></td>
+</tr>
+<tr>
+<td>Plan</td>
+<td>Qwen3-8B 在单笔内规划并作答</td>
+<td data-metric="正确率 ↑" align="right">37.18%</td>
+<td data-metric="每题实付 ↓" align="right">144.37</td>
+<td data-metric="调用数 ↓" align="right">1.00</td>
+<td data-metric="提交率 ↑" align="right"><strong>100.00%</strong></td>
+</tr>
+<tr>
+<td>Fixed</td>
+<td>Qwen3.5-9B 先提取再汇总</td>
+<td data-metric="正确率 ↑" align="right">44.32%</td>
+<td data-metric="每题实付 ↓" align="right">436.68</td>
+<td data-metric="调用数 ↓" align="right">2.00</td>
+<td data-metric="提交率 ↑" align="right"><strong>100.00%</strong></td>
+</tr>
+<tr>
+<td>Repeat</td>
+<td>两次采样，再付费择答或修订</td>
+<td data-metric="正确率 ↑" align="right">34.82%</td>
+<td data-metric="每题实付 ↓" align="right">417.92</td>
+<td data-metric="调用数 ↓" align="right">3.00</td>
+<td data-metric="提交率 ↑" align="right"><strong>100.00%</strong></td>
+</tr>
+<tr>
+<td><a href="https://proceedings.mlr.press/v267/dekoninck25a.html">Cascade Routing</a></td>
+<td>估计模型间误差相关性，买后决定是否再问</td>
+<td data-metric="正确率 ↑" align="right">53.83%</td>
+<td data-metric="每题实付 ↓" align="right">425.25</td>
+<td data-metric="调用数 ↓" align="right">1.80</td>
+<td data-metric="提交率 ↑" align="right"><strong>100.00%</strong></td>
+</tr>
+<tr>
+<td><a href="https://proceedings.mlr.press/v267/ding25d.html">BEST-Route</a></td>
+<td>预测追平大模型的概率，选达标的低价合同</td>
+<td data-metric="正确率 ↑" align="right">42.18%</td>
+<td data-metric="每题实付 ↓" align="right"><ins>139.20</ins></td>
+<td data-metric="调用数 ↓" align="right">1.00</td>
+<td data-metric="提交率 ↑" align="right"><strong>100.00%</strong></td>
+</tr>
+<tr>
+<td><a href="https://aclanthology.org/2025.acl-long.757/">MasRouter</a></td>
+<td>先选协作方式，再分配角色和模型</td>
+<td data-metric="正确率 ↑" align="right"><strong>55.29%</strong></td>
+<td data-metric="每题实付 ↓" align="right">318.89</td>
+<td data-metric="调用数 ↓" align="right">1.56</td>
+<td data-metric="提交率 ↑" align="right"><ins>99.995%</ins></td>
+</tr>
+<tr>
+<td><a href="https://aclanthology.org/2026.emnlp-main.2214/">CARL</a></td>
+<td>用探索日志估计协作增益，证据弱时退回直答</td>
+<td data-metric="正确率 ↑" align="right">43.32%</td>
+<td data-metric="每题实付 ↓" align="right">195.15</td>
+<td data-metric="调用数 ↓" align="right">1.03</td>
+<td data-metric="提交率 ↑" align="right"><strong>100.00%</strong></td>
+</tr>
+<tr>
+<td><a href="https://aclanthology.org/2026.findings-emnlp.1275/">CAP</a></td>
+<td>在四种协议与停购之间选择</td>
+<td data-metric="正确率 ↑" align="right">33.93%</td>
+<td data-metric="每题实付 ↓" align="right"><strong>109.88</strong></td>
+<td data-metric="调用数 ↓" align="right"><strong>0.69</strong></td>
+<td data-metric="提交率 ↑" align="right">56.91%</td>
+</tr>
+<tr>
+<td><a href="https://proceedings.mlr.press/v306/huang26bd.html">UniScale</a></td>
+<td>按所选动作反馈学习型号与推理工作量</td>
+<td data-metric="正确率 ↑" align="right">44.27%</td>
+<td data-metric="每题实付 ↓" align="right">436.05</td>
+<td data-metric="调用数 ↓" align="right">2.00</td>
+<td data-metric="提交率 ↑" align="right"><strong>100.00%</strong></td>
+</tr>
+<tr>
+<td><a href="https://aclanthology.org/2025.emnlp-main.278/">Select-Then-Decompose</a></td>
+<td>选择合同，收到单笔回执后可换答一次</td>
+<td data-metric="正确率 ↑" align="right">44.63%</td>
+<td data-metric="每题实付 ↓" align="right">472.10</td>
+<td data-metric="调用数 ↓" align="right">2.06</td>
+<td data-metric="提交率 ↑" align="right">99.66%</td>
+</tr>
+<tr>
+<td><a href="https://proceedings.mlr.press/v306/wan26p.html">CLEAR</a></td>
+<td>用预算影子价格在三档合同与停购间选择</td>
+<td data-metric="正确率 ↑" align="right">36.32%</td>
+<td data-metric="每题实付 ↓" align="right">156.30</td>
+<td data-metric="调用数 ↓" align="right"><ins>0.89</ins></td>
+<td data-metric="提交率 ↑" align="right">89.39%</td>
+</tr>
+<tr>
+<td><a href="https://arxiv.org/abs/2508.21141">PILOT</a></td>
+<td>先估计各款表现，再用已选直答反馈更新</td>
+<td data-metric="正确率 ↑" align="right">43.53%</td>
+<td data-metric="每题实付 ↓" align="right">192.33</td>
+<td data-metric="调用数 ↓" align="right">1.00</td>
+<td data-metric="提交率 ↑" align="right"><strong>100.00%</strong></td>
+</tr>
+<tr>
+<td>Solo</td>
+<td>预测质量与费用，最多购买一笔</td>
+<td data-metric="正确率 ↑" align="right">52.40%</td>
+<td data-metric="每题实付 ↓" align="right">256.23</td>
+<td data-metric="调用数 ↓" align="right">1.00</td>
+<td data-metric="提交率 ↑" align="right"><strong>100.00%</strong></td>
+</tr>
+<tr>
+<td>Dynamic (Ours)</td>
+<td>权衡质量与费用，选择首单、分工或买后复核</td>
+<td data-metric="正确率 ↑" align="right"><ins>54.35%</ins></td>
+<td data-metric="每题实付 ↓" align="right">226.05</td>
+<td data-metric="调用数 ↓" align="right">1.27</td>
+<td data-metric="提交率 ↑" align="right"><strong>100.00%</strong></td>
+</tr>
+</tbody></table></div>
+<p><strong>低费用有两种来源。</strong> CAP 每个种子主动停购 1,895 题，另有 1 题没有提交，均费最低但提交率仅 56.91%。若要求全部题目都有提交，均费最低的是 BEST-Route，每题 139.20。它可以选择付费双采样合同，这次只选了单笔。</p>
+<p><strong>Dynamic 的节省来自哪里？</strong> 与 Solo 相比，Dynamic 正确率提高 <strong>1.95 个百分点</strong>，每题少付 <strong>30.18</strong> 模拟微元，节省 11.78%。按材料簇与种子配对重抽 10,000 次，正确率增量的 95% 区间为 0.97 至 2.94 个百分点，节省金额的区间为 25.50 至 34.65。两个区间分别计算，未对整张表的比较作多重校正。</p>
+<div class="scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th>对照</th>
+<th align="right">正确率</th>
+<th align="right">每题实付</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Solo</td>
+<td align="right">52.40%</td>
+<td align="right">256.23</td>
+</tr>
+<tr>
+<td>低价首单对照</td>
+<td align="right">50.67%</td>
+<td align="right">176.20</td>
+</tr>
+<tr>
+<td>Dynamic (Ours)</td>
+<td align="right">54.35%</td>
+<td align="right">226.05</td>
+</tr>
+</tbody></table></div>
+<p>低价首单降低了支出，也损失了一些正确率。保持同样的首单策略，允许多单后正确率回升 <strong>3.67 个百分点</strong>，每题多付 <strong>49.85</strong>。单独允许多单会增加这部分费用。中间一行只用于解释费用，不计入前沿。<a href="data/economy.csv">单笔对照数据</a></p>
+<p><strong>不同任务上的节省幅度有多大？</strong> 相对 Solo，Dynamic 在新材料上正确率提高 2.59 个百分点，每题少付 41.05。在留来源题上两者正确率相同，Dynamic 每题少付 48.07。在未见组合上，Dynamic 正确率提高 2.83 个百分点，每题多付 5.82。只有新材料组同时出现正确率提高和费用下降。</p>
+<h3 id="六个席位如何竞争">六个席位如何竞争</h3>
+<p>在公开共享市场中，0 号席运行你的策略。1、3、5 号席固定购买 Qwen3.5-9B 直答，2 号席购买 Qwen3.5-27B，4 号席购买 Qwen3-8B。每席独立记账，按共同种子确定每轮优先顺序。同店卖出两个位置后，该轮后续申请可能被拒绝。更换策略时保持对手、题目顺序、种子和初始预算相同。</p>
+<p><strong>怎样判分？</strong> 在归档的受监管市场中，若某题答对且每笔已成交订单都按约履行，记 1 分，否则记 0 分。例如，首答正确，但付费复核失约。即使买家弃用复核答案、平台也没有检出，这题的全链分仍为零。把 40 题相加得到钱包总分。增加开场能检验市场波动，不能增加独立材料数量。</p>
+<p><strong>公开重开与归档研究分开读。</strong> <code>shared</code> 默认每席 12,000 模拟微元，卖家全部履约。下图来自归档的受监管市场，每席连续处理 40 题，标准钱包为 15,200 模拟微元，另测半额与双倍。六席共享供给，24 次轮换沿用相同题目。</p>
+<p><a class="figure-link" href="assets/wallet-zh.svg" title="查看原图"><img alt="Dynamic 相对 Solo 的三档钱包得分和费用变化。半额钱包的实付差区间跨过零。" data-source="assets/wallet-zh.svg" data-sha256="bc63f2ee0b3462aa083df9c9809cb747dcfed7bff0f6ced6ac8b88f4e316cb70" src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIxMTYwIiBoZWlnaHQ9IjQ4NSIgdmlld0JveD0iMCAwIDExNjAgNDg1IiByb2xlPSJpbWciPjx0aXRsZT7pooTnrpflj5jljJbml7bvvIzmr48gNDAg6aKY5aSa562U5a+55aSa5bCR77yM5q+P6aKY5bCR5LuY5aSa5bCR77yfPC90aXRsZT48ZGVzYz5EeW5hbWljIChPdXJzKSDlh4/ljrsgU29sbyAgIMK3ICAg5Y+X55uR566h55qE5YWt5bit5biC5Zy6ICAgwrcgICA0LDQwMCDpopggICDCtyAgIDI0IOasoei9ruaNoiAgIMK3ICAg5Z2H5YC85LiO6YWN5a+5IDk1JSDljLrpl7Q8L2Rlc2M+PHJlY3Qgd2lkdGg9IjExNjAiIGhlaWdodD0iNDg1IiByeD0iMTYiIGZpbGw9IiNmNWZhZjkiLz48ZyBmb250LWZhbWlseT0iQXJpYWwsIFBpbmdGYW5nIFNDLCBNaWNyb3NvZnQgWWFIZWksIHNhbnMtc2VyaWYiIGZvbnQtdmFyaWFudC1udW1lcmljPSJ0YWJ1bGFyLW51bXMiPjx0ZXh0IHg9IjMyIiB5PSI0MyIgZm9udC1zaXplPSIyOCIgZmlsbD0iIzEzM2I0MCIgZm9udC13ZWlnaHQ9IjcwMCIgdGV4dC1hbmNob3I9InN0YXJ0Ij7pooTnrpflj5jljJbml7bvvIzmr48gNDAg6aKY5aSa562U5a+55aSa5bCR77yM5q+P6aKY5bCR5LuY5aSa5bCR77yfPC90ZXh0Pjx0ZXh0IHg9IjMyIiB5PSI3NyIgZm9udC1zaXplPSIxOCIgZmlsbD0iIzQ5NjU2OSIgZm9udC13ZWlnaHQ9IjQwMCIgdGV4dC1hbmNob3I9InN0YXJ0Ij5EeW5hbWljIChPdXJzKSDlh4/ljrsgU29sbyAgIMK3ICAg5Y+X55uR566h55qE5YWt5bit5biC5Zy6ICAgwrcgICA0LDQwMCDpopggICDCtyAgIDI0IOasoei9ruaNoiAgIMK3ICAg5Z2H5YC85LiO6YWN5a+5IDk1JSDljLrpl7Q8L3RleHQ+PHBhdGggZD0iTTMyIDk4TDExMjggOTgiIHN0cm9rZT0iI2Q0ZTRlMiIgc3Ryb2tlLXdpZHRoPSIxIi8+PHRleHQgeD0iMzQiIHk9IjEzNCIgZm9udC1zaXplPSIxOCIgZmlsbD0iIzEzM2I0MCIgZm9udC13ZWlnaHQ9IjYwMCIgdGV4dC1hbmNob3I9InN0YXJ0Ij7mr4/luK3pkrHljIU8L3RleHQ+PHRleHQgeD0iMzQiIHk9IjE2MyIgZm9udC1zaXplPSIxNSIgZmlsbD0iIzQ5NjU2OSIgZm9udC13ZWlnaHQ9IjQwMCIgdGV4dC1hbmNob3I9InN0YXJ0Ij7mqKHmi5/lvq7lhYM8L3RleHQ+PHRleHQgeD0iMzQiIHk9IjIwNiIgZm9udC1zaXplPSIxOCIgZmlsbD0iIzEzM2I0MCIgZm9udC13ZWlnaHQ9IjYwMCIgdGV4dC1hbmNob3I9InN0YXJ0Ij7ljYrpop08L3RleHQ+PHRleHQgeD0iMzQiIHk9IjIzMCIgZm9udC1zaXplPSIxOCIgZmlsbD0iIzQ5NjU2OSIgZm9udC13ZWlnaHQ9IjQwMCIgdGV4dC1hbmNob3I9InN0YXJ0Ij43LDYwMDwvdGV4dD48dGV4dCB4PSIzNCIgeT0iMjg5IiBmb250LXNpemU9IjE4IiBmaWxsPSIjMTMzYjQwIiBmb250LXdlaWdodD0iNjAwIiB0ZXh0LWFuY2hvcj0ic3RhcnQiPuagh+WHhjwvdGV4dD48dGV4dCB4PSIzNCIgeT0iMzEzIiBmb250LXNpemU9IjE4IiBmaWxsPSIjNDk2NTY5IiBmb250LXdlaWdodD0iNDAwIiB0ZXh0LWFuY2hvcj0ic3RhcnQiPjE1LDIwMDwvdGV4dD48dGV4dCB4PSIzNCIgeT0iMzcyIiBmb250LXNpemU9IjE4IiBmaWxsPSIjMTMzYjQwIiBmb250LXdlaWdodD0iNjAwIiB0ZXh0LWFuY2hvcj0ic3RhcnQiPuWPjOWAjTwvdGV4dD48dGV4dCB4PSIzNCIgeT0iMzk2IiBmb250LXNpemU9IjE4IiBmaWxsPSIjNDk2NTY5IiBmb250LXdlaWdodD0iNDAwIiB0ZXh0LWFuY2hvcj0ic3RhcnQiPjMwLDQwMDwvdGV4dD48dGV4dCB4PSI0MDguNSIgeT0iMTM0IiBmb250LXNpemU9IjE5IiBmaWxsPSIjMTMzYjQwIiBmb250LXdlaWdodD0iNjAwIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIj7lhajpk77lkIjmoLznrZTlr7nmlbDlt67vvIzmr48gNDAg6aKYICAg4oaRPC90ZXh0Pjx0ZXh0IHg9IjIzOS4yNiIgeT0iMTY0IiBmb250LXNpemU9IjE2IiBmaWxsPSIjMTMzYjQwIiBmb250LXdlaWdodD0iNjAwIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIj4wPC90ZXh0PjxwYXRoIGQ9Ik0yMzkuMjYgMTczTDIzOS4yNiAzOTQiIHN0cm9rZT0iIzZiOTM5MiIgc3Ryb2tlLXdpZHRoPSIyIi8+PHRleHQgeD0iMzQwLjI5OSIgeT0iMTY0IiBmb250LXNpemU9IjE2IiBmaWxsPSIjNDk2NTY5IiBmb250LXdlaWdodD0iNDAwIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIj4xPC90ZXh0PjxwYXRoIGQ9Ik0zNDAuMjk5IDE3M0wzNDAuMjk5IDM5NCIgc3Ryb2tlPSIjZDhlNmUzIiBzdHJva2Utd2lkdGg9IjEiLz48dGV4dCB4PSI0NDEuMzM4IiB5PSIxNjQiIGZvbnQtc2l6ZT0iMTYiIGZpbGw9IiM0OTY1NjkiIGZvbnQtd2VpZ2h0PSI0MDAiIHRleHQtYW5jaG9yPSJtaWRkbGUiPjI8L3RleHQ+PHBhdGggZD0iTTQ0MS4zMzggMTczTDQ0MS4zMzggMzk0IiBzdHJva2U9IiNkOGU2ZTMiIHN0cm9rZS13aWR0aD0iMSIvPjx0ZXh0IHg9IjU0Mi4zNzciIHk9IjE2NCIgZm9udC1zaXplPSIxNiIgZmlsbD0iIzQ5NjU2OSIgZm9udC13ZWlnaHQ9IjQwMCIgdGV4dC1hbmNob3I9Im1pZGRsZSI+MzwvdGV4dD48cGF0aCBkPSJNNTQyLjM3NyAxNzNMNTQyLjM3NyAzOTQiIHN0cm9rZT0iI2Q4ZTZlMyIgc3Ryb2tlLXdpZHRoPSIxIi8+PHBhdGggZD0iTTQ3OC4yNTMgMjAxTDU1OS42NDIgMjAxIiBzdHJva2U9IiMwMDZjNWQiIHN0cm9rZS13aWR0aD0iMyIvPjxwYXRoIGQ9Ik00NzguMjUzIDE5NUw0NzguMjUzIDIwNyIgc3Ryb2tlPSIjMDA2YzVkIiBzdHJva2Utd2lkdGg9IjIiLz48cGF0aCBkPSJNNTU5LjY0MiAxOTVMNTU5LjY0MiAyMDciIHN0cm9rZT0iIzAwNmM1ZCIgc3Ryb2tlLXdpZHRoPSIyIi8+PGNpcmNsZSBjeD0iNTE5LjE2OCIgY3k9IjIwMSIgcj0iNyIgZmlsbD0iIzAwNmM1ZCIgc3Ryb2tlPSIjZmZmIiBzdHJva2Utd2lkdGg9IjEuNSIvPjxyZWN0IHg9IjI4Mi41IiB5PSIyMTMiIHdpZHRoPSIyNTIiIGhlaWdodD0iMjgiIGZpbGw9IiNmNWZhZjkiLz48dGV4dCB4PSI0MDguNSIgeT0iMjMzIiBmb250LXNpemU9IjE4IiBmaWxsPSIjMDA2YzVkIiBmb250LXdlaWdodD0iNjAwIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIj4rMi43NyAgIFsyLjM3LCAzLjE3XTwvdGV4dD48cGF0aCBkPSJNMjgxLjA1OSAyODRMMzcyLjA1OCAyODQiIHN0cm9rZT0iIzAwNmM1ZCIgc3Ryb2tlLXdpZHRoPSIzIi8+PHBhdGggZD0iTTI4MS4wNTkgMjc4TDI4MS4wNTkgMjkwIiBzdHJva2U9IiMwMDZjNWQiIHN0cm9rZS13aWR0aD0iMiIvPjxwYXRoIGQ9Ik0zNzIuMDU4IDI3OEwzNzIuMDU4IDI5MCIgc3Ryb2tlPSIjMDA2YzVkIiBzdHJva2Utd2lkdGg9IjIiLz48Y2lyY2xlIGN4PSIzMjYuNjI4IiBjeT0iMjg0IiByPSI3IiBmaWxsPSIjMDA2YzVkIiBzdHJva2U9IiNmZmYiIHN0cm9rZS13aWR0aD0iMS41Ii8+PHJlY3QgeD0iMjgyLjUiIHk9IjI5NiIgd2lkdGg9IjI1MiIgaGVpZ2h0PSIyOCIgZmlsbD0iI2Y1ZmFmOSIvPjx0ZXh0IHg9IjQwOC41IiB5PSIzMTYiIGZvbnQtc2l6ZT0iMTgiIGZpbGw9IiMwMDZjNWQiIGZvbnQtd2VpZ2h0PSI2MDAiIHRleHQtYW5jaG9yPSJtaWRkbGUiPiswLjg2ICAgWzAuNDEsIDEuMzFdPC90ZXh0PjxwYXRoIGQ9Ik0yODEuMDU5IDM2N0wzNzIuMDU4IDM2NyIgc3Ryb2tlPSIjMDA2YzVkIiBzdHJva2Utd2lkdGg9IjMiLz48cGF0aCBkPSJNMjgxLjA1OSAzNjFMMjgxLjA1OSAzNzMiIHN0cm9rZT0iIzAwNmM1ZCIgc3Ryb2tlLXdpZHRoPSIyIi8+PHBhdGggZD0iTTM3Mi4wNTggMzYxTDM3Mi4wNTggMzczIiBzdHJva2U9IiMwMDZjNWQiIHN0cm9rZS13aWR0aD0iMiIvPjxjaXJjbGUgY3g9IjMyNi42MjgiIGN5PSIzNjciIHI9IjciIGZpbGw9IiMwMDZjNWQiIHN0cm9rZT0iI2ZmZiIgc3Ryb2tlLXdpZHRoPSIxLjUiLz48cmVjdCB4PSIyODIuNSIgeT0iMzc5IiB3aWR0aD0iMjUyIiBoZWlnaHQ9IjI4IiBmaWxsPSIjZjVmYWY5Ii8+PHRleHQgeD0iNDA4LjUiIHk9IjM5OSIgZm9udC1zaXplPSIxOCIgZmlsbD0iIzAwNmM1ZCIgZm9udC13ZWlnaHQ9IjYwMCIgdGV4dC1hbmNob3I9Im1pZGRsZSI+KzAuODYgICBbMC40MSwgMS4zMV08L3RleHQ+PHRleHQgeD0iOTA4LjUiIHk9IjEzNCIgZm9udC1zaXplPSIxOSIgZmlsbD0iIzEzM2I0MCIgZm9udC13ZWlnaHQ9IjYwMCIgdGV4dC1hbmNob3I9Im1pZGRsZSI+5q+P6aKY5a6e5LuY5beu77yM5qih5ouf5b6u5YWDICAg4oaTPC90ZXh0Pjx0ZXh0IHg9Ijc2My44NTQiIHk9IjE2NCIgZm9udC1zaXplPSIxNiIgZmlsbD0iIzQ5NjU2OSIgZm9udC13ZWlnaHQ9IjQwMCIgdGV4dC1hbmNob3I9Im1pZGRsZSI+4oiSMzA8L3RleHQ+PHBhdGggZD0iTTc2My44NTQgMTczTDc2My44NTQgMzk0IiBzdHJva2U9IiNkOGU2ZTMiIHN0cm9rZS13aWR0aD0iMSIvPjx0ZXh0IHg9Ijg2My42MSIgeT0iMTY0IiBmb250LXNpemU9IjE2IiBmaWxsPSIjNDk2NTY5IiBmb250LXdlaWdodD0iNDAwIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIj7iiJIyMDwvdGV4dD48cGF0aCBkPSJNODYzLjYxIDE3M0w4NjMuNjEgMzk0IiBzdHJva2U9IiNkOGU2ZTMiIHN0cm9rZS13aWR0aD0iMSIvPjx0ZXh0IHg9Ijk2My4zNjYiIHk9IjE2NCIgZm9udC1zaXplPSIxNiIgZmlsbD0iIzQ5NjU2OSIgZm9udC13ZWlnaHQ9IjQwMCIgdGV4dC1hbmNob3I9Im1pZGRsZSI+4oiSMTA8L3RleHQ+PHBhdGggZD0iTTk2My4zNjYgMTczTDk2My4zNjYgMzk0IiBzdHJva2U9IiNkOGU2ZTMiIHN0cm9rZS13aWR0aD0iMSIvPjx0ZXh0IHg9IjEwNjMuMTIyIiB5PSIxNjQiIGZvbnQtc2l6ZT0iMTYiIGZpbGw9IiMxMzNiNDAiIGZvbnQtd2VpZ2h0PSI2MDAiIHRleHQtYW5jaG9yPSJtaWRkbGUiPjA8L3RleHQ+PHBhdGggZD0iTTEwNjMuMTIyIDE3M0wxMDYzLjEyMiAzOTQiIHN0cm9rZT0iIzZiOTM5MiIgc3Ryb2tlLXdpZHRoPSIyIi8+PHBhdGggZD0iTTEwMTAuNjkyIDIwMUwxMDgwLjQxOCAyMDEiIHN0cm9rZT0iIzJiNWQ4YiIgc3Ryb2tlLXdpZHRoPSIzIi8+PHBhdGggZD0iTTEwMTAuNjkyIDE5NUwxMDEwLjY5MiAyMDciIHN0cm9rZT0iIzJiNWQ4YiIgc3Ryb2tlLXdpZHRoPSIyIi8+PHBhdGggZD0iTTEwODAuNDE4IDE5NUwxMDgwLjQxOCAyMDciIHN0cm9rZT0iIzJiNWQ4YiIgc3Ryb2tlLXdpZHRoPSIyIi8+PGNpcmNsZSBjeD0iMTA0NS41MTkiIGN5PSIyMDEiIHI9IjciIGZpbGw9IiMyYjVkOGIiIHN0cm9rZT0iI2ZmZiIgc3Ryb2tlLXdpZHRoPSIxLjUiLz48cmVjdCB4PSI3ODIuNSIgeT0iMjEzIiB3aWR0aD0iMjUyIiBoZWlnaHQ9IjI4IiBmaWxsPSIjZjVmYWY5Ii8+PHRleHQgeD0iOTA4LjUiIHk9IjIzMyIgZm9udC1zaXplPSIxOCIgZmlsbD0iIzJiNWQ4YiIgZm9udC13ZWlnaHQ9IjYwMCIgdGV4dC1hbmNob3I9Im1pZGRsZSI+4oiSMS43NiAgIFviiJI1LjI2LCAxLjczXTwvdGV4dD48cGF0aCBkPSJNNzQwLjYwNCAyODRMODM2LjQ1IDI4NCIgc3Ryb2tlPSIjMmI1ZDhiIiBzdHJva2Utd2lkdGg9IjMiLz48cGF0aCBkPSJNNzQwLjYwNCAyNzhMNzQwLjYwNCAyOTAiIHN0cm9rZT0iIzJiNWQ4YiIgc3Ryb2tlLXdpZHRoPSIyIi8+PHBhdGggZD0iTTgzNi40NSAyNzhMODM2LjQ1IDI5MCIgc3Ryb2tlPSIjMmI1ZDhiIiBzdHJva2Utd2lkdGg9IjIiLz48Y2lyY2xlIGN4PSI3ODguODMyIiBjeT0iMjg0IiByPSI3IiBmaWxsPSIjMmI1ZDhiIiBzdHJva2U9IiNmZmYiIHN0cm9rZS13aWR0aD0iMS41Ii8+PHJlY3QgeD0iNzgyLjUiIHk9IjI5NiIgd2lkdGg9IjI1MiIgaGVpZ2h0PSIyOCIgZmlsbD0iI2Y1ZmFmOSIvPjx0ZXh0IHg9IjkwOC41IiB5PSIzMTYiIGZvbnQtc2l6ZT0iMTgiIGZpbGw9IiMyYjVkOGIiIGZvbnQtd2VpZ2h0PSI2MDAiIHRleHQtYW5jaG9yPSJtaWRkbGUiPuKIkjI3LjUwICAgW+KIkjMyLjMzLCDiiJIyMi43Ml08L3RleHQ+PHBhdGggZD0iTTc0MC42MDQgMzY3TDgzNi40NSAzNjciIHN0cm9rZT0iIzJiNWQ4YiIgc3Ryb2tlLXdpZHRoPSIzIi8+PHBhdGggZD0iTTc0MC42MDQgMzYxTDc0MC42MDQgMzczIiBzdHJva2U9IiMyYjVkOGIiIHN0cm9rZS13aWR0aD0iMiIvPjxwYXRoIGQ9Ik04MzYuNDUgMzYxTDgzNi40NSAzNzMiIHN0cm9rZT0iIzJiNWQ4YiIgc3Ryb2tlLXdpZHRoPSIyIi8+PGNpcmNsZSBjeD0iNzg4LjgzMiIgY3k9IjM2NyIgcj0iNyIgZmlsbD0iIzJiNWQ4YiIgc3Ryb2tlPSIjZmZmIiBzdHJva2Utd2lkdGg9IjEuNSIvPjxyZWN0IHg9Ijc4Mi41IiB5PSIzNzkiIHdpZHRoPSIyNTIiIGhlaWdodD0iMjgiIGZpbGw9IiNmNWZhZjkiLz48dGV4dCB4PSI5MDguNSIgeT0iMzk5IiBmb250LXNpemU9IjE4IiBmaWxsPSIjMmI1ZDhiIiBmb250LXdlaWdodD0iNjAwIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIj7iiJIyNy41MCAgIFviiJIzMi4zMywg4oiSMjIuNzJdPC90ZXh0PjxwYXRoIGQ9Ik0zMiA0MjJMMTEyOCA0MjIiIHN0cm9rZT0iI2Q0ZTRlMiIgc3Ryb2tlLXdpZHRoPSIxIi8+PHRleHQgeD0iMzIiIHk9IjQ1MSIgZm9udC1zaXplPSIxNyIgZmlsbD0iIzEzM2I0MCIgZm9udC13ZWlnaHQ9IjUwMCIgdGV4dC1hbmNob3I9InN0YXJ0Ij7ljYrpop3pkrHljIXkuIvvvIzlrp7ku5jlt67nmoTljLrpl7Tot6jov4fpm7bjgILmoIflh4bkuI7lj4zlgI3pkrHljIXnmoTphY3lr7nlnYflgLzlkozljLrpl7TkuIDoh7TjgII8L3RleHQ+PHRleHQgeD0iMzIiIHk9IjQ3NSIgZm9udC1zaXplPSIxNiIgZmlsbD0iIzQ5NjU2OSIgZm9udC13ZWlnaHQ9IjQwMCIgdGV4dC1hbmNob3I9InN0YXJ0Ij7moIflh4bpkrHljIXnmoTogZTlkIjmo4DpqozmoKHmraPlkI4gcCA9IDAuMDU477yM5bCa5LiN6Laz5Lul5ZCM5pe256Gu6K6k5o+Q6LSo5ZKM55yB6LS544CCPC90ZXh0PjwvZz48L3N2Zz4K"></a></p>
+<p>标准钱包下，Dynamic 相对 Solo 每 40 题多得 0.86 分，每题少付 27.50 模拟微元。半额钱包下多得 2.77 分，平均少付 1.76，但实付差的 95% 区间为 −5.26 至 +1.73。标准钱包下同时提质、省费并满足履约等条件的联合检验，经四项探索比较校正后 p≈0.058，未达到 0.05 门槛。新增六种方法只补测了固定服务。<a href="data/wallet.csv">钱包差值与区间</a> · <a href="data/economic.csv">联合检验</a> · <a href="examples/wallet_figure.py">绘图脚本</a></p>
+<h3 id="泛化与记忆">泛化与记忆</h3>
+<p><strong>静态混合与链式训练的区别在于每批练什么。</strong> 两组买家使用相同的 3,200 个训练位置，每题出现 8 次，共更新 640 步。静态混合每批固定从八个领域各取 5 题。按操作链式训练的前 7 遍按操作组合分成 8 组，每遍连续学习一组的 10 个批次后再切换，最后一遍与静态混合共用相同的 80 批。切换时保留买家参数和优化器状态。</p>
+<p><strong>同样的采购经验，按什么顺序学？</strong> 想象买家连续做了几批财报核验，再转到其他任务。它可能学会判断哪种服务擅长核验数字，也可能只记住了某一题上哪家店答对了。我们用两项测量区分这两种情况。这里单独训练买方预测器，按预测质量选合同。图中的 2,000 题属于前述 4,400 题，评测目标与计费榜不同。</p>
+<p><a class="figure-link" href="assets/learning-zh.svg" title="查看原图"><img alt="四种训练顺序的原题特异效应与新材料正确率变化。静态混合的平均正确率最高，按操作链式训练的原题特异效应最低。" data-source="assets/learning-zh.svg" data-sha256="5d282205a403da116aa3bce62bd1e06b272564f0636c8ce1eca300f564369da3" src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIxMTQwIiBoZWlnaHQ9IjUwNiIgdmlld0JveD0iMCAwIDExNDAgNTA2IiByb2xlPSJpbWciPjx0aXRsZT7pk77lvI/orq3nu4PkuI7pnZnmgIHmt7flkIjlpoLkvZXlvbHlk43orrDlv4blkozms5vljJbvvJ88L3RpdGxlPjxyZWN0IHdpZHRoPSIxMTQwIiBoZWlnaHQ9IjUwNiIgZmlsbD0iI2Y3ZmFmOSIgcng9IjE2Ii8+PGcgZm9udC1mYW1pbHk9IkFyaWFsLCBQaW5nRmFuZyBTQywgc2Fucy1zZXJpZiIgZmlsbD0iIzE1M2I0MiI+PHRleHQgeD0iMzIiIHk9IjQzIiBmaWxsPSIjMTUzYjQyIiBmb250LXNpemU9IjI4IiBmb250LXdlaWdodD0iNzAwIiB0ZXh0LWFuY2hvcj0ic3RhcnQiPumTvuW8j+iuree7g+S4jumdmeaAgea3t+WQiOWmguS9leW9seWTjeiusOW/huWSjOazm+WMlu+8nzwvdGV4dD48dGV4dCB4PSIzMiIgeT0iNzciIGZpbGw9IiM0NTY0NmIiIGZvbnQtc2l6ZT0iMTgiIGZvbnQtd2VpZ2h0PSI0MDAiIHRleHQtYW5jaG9yPSJzdGFydCI+5Lik5Zu+5Z2H5Lul6Z2Z5oCB5re35ZCI5Li66Zu25Z+657q/ICDCtyAg5ZCM5LiA5om56K6t57uD6aKYICDCtyAg5q+P6aKY5Ye6546wIDgg5qyhICDCtyAgNjQwIOatpeabtOaWsCAgwrcgIDUg5Liq6YWN5a+556eN5a2QPC90ZXh0PjxwYXRoIGQ9Ik0zMiwxMDAgTDExMDgsMTAwIiBzdHJva2U9IiNjNWQ4ZDciIHN0cm9rZS13aWR0aD0iMSIvPjx0ZXh0IHg9IjMyIiB5PSIxNDMiIGZpbGw9IiM0NTY0NmIiIGZvbnQtc2l6ZT0iMTgiIGZvbnQtd2VpZ2h0PSI2MDAiIHRleHQtYW5jaG9yPSJzdGFydCI+6K6t57uD5pa55byPPC90ZXh0Pjx0ZXh0IHg9IjM3MCIgeT0iMTQzIiBmaWxsPSIjMDA2ZTY5IiBmb250LXNpemU9IjIzIiBmb250LXdlaWdodD0iNzAwIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIj7orrDlv4Y8L3RleHQ+PHRleHQgeD0iODI1IiB5PSIxNDMiIGZpbGw9IiNhZDQ4MjciIGZvbnQtc2l6ZT0iMjMiIGZvbnQtd2VpZ2h0PSI3MDAiIHRleHQtYW5jaG9yPSJtaWRkbGUiPuazm+WMljwvdGV4dD48cGF0aCBkPSJNMjUxLjg1MTg1MTg1MTg1MTg1LDE2NiBMMjUxLjg1MTg1MTg1MTg1MTg1LDQxMCIgc3Ryb2tlPSIjZDdlNGUyIiBzdHJva2Utd2lkdGg9IjEiLz48dGV4dCB4PSIyNTEuODUxODUxODUxODUxODUiIHk9IjQzNSIgZmlsbD0iIzQ1NjQ2YiIgZm9udC1zaXplPSIxNSIgZm9udC13ZWlnaHQ9IjQwMCIgdGV4dC1hbmNob3I9Im1pZGRsZSI+LTQwPC90ZXh0PjxwYXRoIGQ9Ik0zMDUuNTU1NTU1NTU1NTU1NTQsMTY2IEwzMDUuNTU1NTU1NTU1NTU1NTQsNDEwIiBzdHJva2U9IiNkN2U0ZTIiIHN0cm9rZS13aWR0aD0iMSIvPjx0ZXh0IHg9IjMwNS41NTU1NTU1NTU1NTU1NCIgeT0iNDM1IiBmaWxsPSIjNDU2NDZiIiBmb250LXNpemU9IjE1IiBmb250LXdlaWdodD0iNDAwIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIj4tMzA8L3RleHQ+PHBhdGggZD0iTTM1OS4yNTkyNTkyNTkyNTkyNCwxNjYgTDM1OS4yNTkyNTkyNTkyNTkyNCw0MTAiIHN0cm9rZT0iI2Q3ZTRlMiIgc3Ryb2tlLXdpZHRoPSIxIi8+PHRleHQgeD0iMzU5LjI1OTI1OTI1OTI1OTI0IiB5PSI0MzUiIGZpbGw9IiM0NTY0NmIiIGZvbnQtc2l6ZT0iMTUiIGZvbnQtd2VpZ2h0PSI0MDAiIHRleHQtYW5jaG9yPSJtaWRkbGUiPi0yMDwvdGV4dD48cGF0aCBkPSJNNDEyLjk2Mjk2Mjk2Mjk2MjkzLDE2NiBMNDEyLjk2Mjk2Mjk2Mjk2MjkzLDQxMCIgc3Ryb2tlPSIjZDdlNGUyIiBzdHJva2Utd2lkdGg9IjEiLz48dGV4dCB4PSI0MTIuOTYyOTYyOTYyOTYyOTMiIHk9IjQzNSIgZmlsbD0iIzQ1NjQ2YiIgZm9udC1zaXplPSIxNSIgZm9udC13ZWlnaHQ9IjQwMCIgdGV4dC1hbmNob3I9Im1pZGRsZSI+LTEwPC90ZXh0PjxwYXRoIGQ9Ik00NjYuNjY2NjY2NjY2NjY2NywxNjYgTDQ2Ni42NjY2NjY2NjY2NjY3LDQxMCIgc3Ryb2tlPSIjNTM3NzdiIiBzdHJva2Utd2lkdGg9IjIiLz48dGV4dCB4PSI0NjYuNjY2NjY2NjY2NjY2NyIgeT0iNDM1IiBmaWxsPSIjNDU2NDZiIiBmb250LXNpemU9IjE1IiBmb250LXdlaWdodD0iNDAwIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIj4wPC90ZXh0PjxwYXRoIGQ9Ik01MDkuNjI5NjI5NjI5NjI5NiwxNjYgTDUwOS42Mjk2Mjk2Mjk2Mjk2LDQxMCIgc3Ryb2tlPSIjZDdlNGUyIiBzdHJva2Utd2lkdGg9IjEiLz48dGV4dCB4PSI1MDkuNjI5NjI5NjI5NjI5NiIgeT0iNDM1IiBmaWxsPSIjNDU2NDZiIiBmb250LXNpemU9IjE1IiBmb250LXdlaWdodD0iNDAwIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIj44PC90ZXh0PjxwYXRoIGQ9Ik02ODkuNjY2NjY2NjY2NjY2NiwxNjYgTDY4OS42NjY2NjY2NjY2NjY2LDQxMCIgc3Ryb2tlPSIjZDdlNGUyIiBzdHJva2Utd2lkdGg9IjEiLz48dGV4dCB4PSI2ODkuNjY2NjY2NjY2NjY2NiIgeT0iNDM1IiBmaWxsPSIjNDU2NDZiIiBmb250LXNpemU9IjE1IiBmb250LXdlaWdodD0iNDAwIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIj4tMS4yPC90ZXh0PjxwYXRoIGQ9Ik03NjcuMCwxNjYgTDc2Ny4wLDQxMCIgc3Ryb2tlPSIjZDdlNGUyIiBzdHJva2Utd2lkdGg9IjEiLz48dGV4dCB4PSI3NjcuMCIgeT0iNDM1IiBmaWxsPSIjNDU2NDZiIiBmb250LXNpemU9IjE1IiBmb250LXdlaWdodD0iNDAwIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIj4tMC44PC90ZXh0PjxwYXRoIGQ9Ik04NDQuMzMzMzMzMzMzMzMzNCwxNjYgTDg0NC4zMzMzMzMzMzMzMzM0LDQxMCIgc3Ryb2tlPSIjZDdlNGUyIiBzdHJva2Utd2lkdGg9IjEiLz48dGV4dCB4PSI4NDQuMzMzMzMzMzMzMzMzNCIgeT0iNDM1IiBmaWxsPSIjNDU2NDZiIiBmb250LXNpemU9IjE1IiBmb250LXdlaWdodD0iNDAwIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIj4tMC40PC90ZXh0PjxwYXRoIGQ9Ik05MjEuNjY2NjY2NjY2NjY2NywxNjYgTDkyMS42NjY2NjY2NjY2NjY3LDQxMCIgc3Ryb2tlPSIjNTM3NzdiIiBzdHJva2Utd2lkdGg9IjIiLz48dGV4dCB4PSI5MjEuNjY2NjY2NjY2NjY2NyIgeT0iNDM1IiBmaWxsPSIjNDU2NDZiIiBmb250LXNpemU9IjE1IiBmb250LXdlaWdodD0iNDAwIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIj4wPC90ZXh0PjxwYXRoIGQ9Ik05NjAuMzMzMzMzMzMzMzMzMywxNjYgTDk2MC4zMzMzMzMzMzMzMzMzLDQxMCIgc3Ryb2tlPSIjZDdlNGUyIiBzdHJva2Utd2lkdGg9IjEiLz48dGV4dCB4PSI5NjAuMzMzMzMzMzMzMzMzMyIgeT0iNDM1IiBmaWxsPSIjNDU2NDZiIiBmb250LXNpemU9IjE1IiBmb250LXdlaWdodD0iNDAwIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIj4wLjI8L3RleHQ+PHRleHQgeD0iMzIiIHk9IjE5OSIgZmlsbD0iIzE1M2I0MiIgZm9udC1zaXplPSIxOCIgZm9udC13ZWlnaHQ9IjYwMCIgdGV4dC1hbmNob3I9InN0YXJ0Ij7pnZnmgIHmt7flkIg8L3RleHQ+PHBhdGggZD0iTTQ2Ni42NjY2NjY2NjY2NjY3IDE4NWw4IDggLTggOCAtOCAtOFoiIGZpbGw9IiMwMDZlNjkiLz48dGV4dCB4PSI2MjMiIHk9IjE5OSIgZmlsbD0iIzAwNmU2OSIgZm9udC1zaXplPSIxNiIgZm9udC13ZWlnaHQ9IjcwMCIgdGV4dC1hbmNob3I9ImVuZCI+MC4wMCU8L3RleHQ+PHBhdGggZD0iTTkyMS42NjY2NjY2NjY2NjY3IDE4NWw4IDggLTggOCAtOCAtOFoiIGZpbGw9IiNhZDQ4MjciLz48dGV4dCB4PSIxMTA4IiB5PSIxOTkiIGZpbGw9IiNhZDQ4MjciIGZvbnQtc2l6ZT0iMTYiIGZvbnQtd2VpZ2h0PSI3MDAiIHRleHQtYW5jaG9yPSJlbmQiPjAuMDAg5Liq55m+5YiG54K5PC90ZXh0Pjx0ZXh0IHg9IjMyIiB5PSIyNjIiIGZpbGw9IiMxNTNiNDIiIGZvbnQtc2l6ZT0iMTgiIGZvbnQtd2VpZ2h0PSI0MDAiIHRleHQtYW5jaG9yPSJzdGFydCI+5oyJ5pON5L2c6ZO+5byPPC90ZXh0PjxjaXJjbGUgY3g9IjI2MC44NzgwMzMzOTUxMjkiIGN5PSIyNDIiIHI9IjQuNSIgZmlsbD0id2hpdGUiIHN0cm9rZT0iIzAwNmU2OSIgc3Ryb2tlLXdpZHRoPSIyIi8+PGNpcmNsZSBjeD0iMjY2LjIwODg5NDAzNjAwNTc0IiBjeT0iMjY2IiByPSI0LjUiIGZpbGw9IndoaXRlIiBzdHJva2U9IiMwMDZlNjkiIHN0cm9rZS13aWR0aD0iMiIvPjxjaXJjbGUgY3g9IjI0OS45NTk1NTM4OTQ0NzIzIiBjeT0iMjQ5IiByPSI0LjUiIGZpbGw9IndoaXRlIiBzdHJva2U9IiMwMDZlNjkiIHN0cm9rZS13aWR0aD0iMiIvPjxjaXJjbGUgY3g9IjI2Ni43NTMzMzc5NTgxODQyNiIgY3k9IjI3MiIgcj0iNC41IiBmaWxsPSJ3aGl0ZSIgc3Ryb2tlPSIjMDA2ZTY5IiBzdHJva2Utd2lkdGg9IjIiLz48Y2lyY2xlIGN4PSIyNjUuMzg3NzcwOTAyMDYyNyIgY3k9IjI2MSIgcj0iNC41IiBmaWxsPSJ3aGl0ZSIgc3Ryb2tlPSIjMDA2ZTY5IiBzdHJva2Utd2lkdGg9IjIiLz48cGF0aCBkPSJNMjYxLjczMzAwMDQ1NDM0OTIgMjQ4bDggOCAtOCA4IC04IC04WiIgZmlsbD0iIzAwNmU2OSIvPjx0ZXh0IHg9IjYyMyIgeT0iMjYyIiBmaWxsPSIjMDA2ZTY5IiBmb250LXNpemU9IjE2IiBmb250LXdlaWdodD0iNzAwIiB0ZXh0LWFuY2hvcj0iZW5kIj4tMzguMTYlPC90ZXh0PjxjaXJjbGUgY3g9Ijg2My4wNjI1MDAwMDAwMTM0IiBjeT0iMjQyIiByPSI0LjUiIGZpbGw9IndoaXRlIiBzdHJva2U9IiNhZDQ4MjciIHN0cm9rZS13aWR0aD0iMiIvPjxjaXJjbGUgY3g9Ijk0NC45MTUwMDAwMDAwMDExIiBjeT0iMjY2IiByPSI0LjUiIGZpbGw9IndoaXRlIiBzdHJva2U9IiNhZDQ4MjciIHN0cm9rZS13aWR0aD0iMiIvPjxjaXJjbGUgY3g9Ijg5OS4wODI5MTY2NjY2NjQ5IiBjeT0iMjQ5IiByPSI0LjUiIGZpbGw9IndoaXRlIiBzdHJva2U9IiNhZDQ4MjciIHN0cm9rZS13aWR0aD0iMiIvPjxjaXJjbGUgY3g9Ijg1OS41OTQ1ODMzMzMzMzU0IiBjeT0iMjcyIiByPSI0LjUiIGZpbGw9IndoaXRlIiBzdHJva2U9IiNhZDQ4MjciIHN0cm9rZS13aWR0aD0iMiIvPjxjaXJjbGUgY3g9Ijg4Mi42OTc5MTY2NjY2ODE1IiBjeT0iMjYxIiByPSI0LjUiIGZpbGw9IndoaXRlIiBzdHJva2U9IiNhZDQ4MjciIHN0cm9rZS13aWR0aD0iMiIvPjxwYXRoIGQ9Ik04ODkuODcwNTgzMzMzMzM5MyAyNDhsOCA4IC04IDggLTggLThaIiBmaWxsPSIjYWQ0ODI3Ii8+PHRleHQgeD0iMTEwOCIgeT0iMjYyIiBmaWxsPSIjYWQ0ODI3IiBmb250LXNpemU9IjE2IiBmb250LXdlaWdodD0iNzAwIiB0ZXh0LWFuY2hvcj0iZW5kIj4tMC4xNiDkuKrnmb7liIbngrk8L3RleHQ+PHRleHQgeD0iMzIiIHk9IjMyNSIgZmlsbD0iIzE1M2I0MiIgZm9udC1zaXplPSIxOCIgZm9udC13ZWlnaHQ9IjQwMCIgdGV4dC1hbmNob3I9InN0YXJ0Ij7liIbmlaPnn63lnZc8L3RleHQ+PGNpcmNsZSBjeD0iMzQzLjM5NTUxMzk3ODUzMDg2IiBjeT0iMzA1IiByPSI0LjUiIGZpbGw9IndoaXRlIiBzdHJva2U9IiMwMDZlNjkiIHN0cm9rZS13aWR0aD0iMiIvPjxjaXJjbGUgY3g9IjM0NC42MTk4MzMwOTcxOTk4IiBjeT0iMzI5IiByPSI0LjUiIGZpbGw9IndoaXRlIiBzdHJva2U9IiMwMDZlNjkiIHN0cm9rZS13aWR0aD0iMiIvPjxjaXJjbGUgY3g9IjI5OC44ODE1Nzg4Nzc5OTY1IiBjeT0iMzEyIiByPSI0LjUiIGZpbGw9IndoaXRlIiBzdHJva2U9IiMwMDZlNjkiIHN0cm9rZS13aWR0aD0iMiIvPjxjaXJjbGUgY3g9IjMwNC40NzU1MjU0NzcxNzA3IiBjeT0iMzM1IiByPSI0LjUiIGZpbGw9IndoaXRlIiBzdHJva2U9IiMwMDZlNjkiIHN0cm9rZS13aWR0aD0iMiIvPjxjaXJjbGUgY3g9IjMzNi4yODA0MjU4NzA3NzgyMyIgY3k9IjMyNCIgcj0iNC41IiBmaWxsPSJ3aGl0ZSIgc3Ryb2tlPSIjMDA2ZTY5IiBzdHJva2Utd2lkdGg9IjIiLz48cGF0aCBkPSJNMzI1LjA3MDA1ODYyMTg3NjM0IDMxMWw4IDggLTggOCAtOCAtOFoiIGZpbGw9IiMwMDZlNjkiLz48dGV4dCB4PSI2MjMiIHk9IjMyNSIgZmlsbD0iIzAwNmU2OSIgZm9udC1zaXplPSIxNiIgZm9udC13ZWlnaHQ9IjcwMCIgdGV4dC1hbmNob3I9ImVuZCI+LTI2LjM3JTwvdGV4dD48Y2lyY2xlIGN4PSI4MTEuNTk5NTgzMzMzMzQ2NiIgY3k9IjMwNSIgcj0iNC41IiBmaWxsPSJ3aGl0ZSIgc3Ryb2tlPSIjYWQ0ODI3IiBzdHJva2Utd2lkdGg9IjIiLz48Y2lyY2xlIGN4PSI4OTQuOTM4MzMzMzMzMzM2MiIgY3k9IjMyOSIgcj0iNC41IiBmaWxsPSJ3aGl0ZSIgc3Ryb2tlPSIjYWQ0ODI3IiBzdHJva2Utd2lkdGg9IjIiLz48Y2lyY2xlIGN4PSI4NDEuODU2MjUwMDAwMDAxMiIgY3k9IjMxMiIgcj0iNC41IiBmaWxsPSJ3aGl0ZSIgc3Ryb2tlPSIjYWQ0ODI3IiBzdHJva2Utd2lkdGg9IjIiLz48Y2lyY2xlIGN4PSI4MzkuOTgzMzMzMzMzMzI3OSIgY3k9IjMzNSIgcj0iNC41IiBmaWxsPSJ3aGl0ZSIgc3Ryb2tlPSIjYWQ0ODI3IiBzdHJva2Utd2lkdGg9IjIiLz48Y2lyY2xlIGN4PSI4NDYuMDg1NDE2NjY2Njc2MyIgY3k9IjMyNCIgcj0iNC41IiBmaWxsPSJ3aGl0ZSIgc3Ryb2tlPSIjYWQ0ODI3IiBzdHJva2Utd2lkdGg9IjIiLz48cGF0aCBkPSJNODQ2Ljg5MjU4MzMzMzMzNzYgMzExbDggOCAtOCA4IC04IC04WiIgZmlsbD0iI2FkNDgyNyIvPjx0ZXh0IHg9IjExMDgiIHk9IjMyNSIgZmlsbD0iI2FkNDgyNyIgZm9udC1zaXplPSIxNiIgZm9udC13ZWlnaHQ9IjcwMCIgdGV4dC1hbmNob3I9ImVuZCI+LTAuMzkg5Liq55m+5YiG54K5PC90ZXh0Pjx0ZXh0IHg9IjMyIiB5PSIzODgiIGZpbGw9IiMxNTNiNDIiIGZvbnQtc2l6ZT0iMTgiIGZvbnQtd2VpZ2h0PSI0MDAiIHRleHQtYW5jaG9yPSJzdGFydCI+5oyJ6aKG5Z+f6ZO+5byPPC90ZXh0PjxjaXJjbGUgY3g9IjM1MC4yODk1NTkxOTk0MDAyIiBjeT0iMzY4IiByPSI0LjUiIGZpbGw9IndoaXRlIiBzdHJva2U9IiMwMDZlNjkiIHN0cm9rZS13aWR0aD0iMiIvPjxjaXJjbGUgY3g9IjMzNy40MzM3MDk1Nzk5Nzk3IiBjeT0iMzkyIiByPSI0LjUiIGZpbGw9IndoaXRlIiBzdHJva2U9IiMwMDZlNjkiIHN0cm9rZS13aWR0aD0iMiIvPjxjaXJjbGUgY3g9IjMxNS41NDcxNDQ1MjIyMTMiIGN5PSIzNzUiIHI9IjQuNSIgZmlsbD0id2hpdGUiIHN0cm9rZT0iIzAwNmU2OSIgc3Ryb2tlLXdpZHRoPSIyIi8+PGNpcmNsZSBjeD0iMzUxLjMwNjEwMDEwODMxMTg1IiBjeT0iMzk4IiByPSI0LjUiIGZpbGw9IndoaXRlIiBzdHJva2U9IiMwMDZlNjkiIHN0cm9rZS13aWR0aD0iMiIvPjxjaXJjbGUgY3g9IjMyMi40NDEyMTkxMDQ2NjgxIiBjeT0iMzg3IiByPSI0LjUiIGZpbGw9IndoaXRlIiBzdHJva2U9IiMwMDZlNjkiIHN0cm9rZS13aWR0aD0iMiIvPjxwYXRoIGQ9Ik0zMzUuMjgwNTI3Mzk0ODg3NyAzNzRsOCA4IC04IDggLTggLThaIiBmaWxsPSIjMDA2ZTY5Ii8+PHRleHQgeD0iNjIzIiB5PSIzODgiIGZpbGw9IiMwMDZlNjkiIGZvbnQtc2l6ZT0iMTYiIGZvbnQtd2VpZ2h0PSI3MDAiIHRleHQtYW5jaG9yPSJlbmQiPi0yNC40NyU8L3RleHQ+PGNpcmNsZSBjeD0iNzM4LjM5ODc1MDAwMDAxMzQiIGN5PSIzNjgiIHI9IjQuNSIgZmlsbD0id2hpdGUiIHN0cm9rZT0iI2FkNDgyNyIgc3Ryb2tlLXdpZHRoPSIyIi8+PGNpcmNsZSBjeD0iNzk5LjUwNDE2NjY2NjY4MyIgY3k9IjM5MiIgcj0iNC41IiBmaWxsPSJ3aGl0ZSIgc3Ryb2tlPSIjYWQ0ODI3IiBzdHJva2Utd2lkdGg9IjIiLz48Y2lyY2xlIGN4PSI3NjcuMDYwNDE2NjY2NjU0OCIgY3k9IjM3NSIgcj0iNC41IiBmaWxsPSJ3aGl0ZSIgc3Ryb2tlPSIjYWQ0ODI3IiBzdHJva2Utd2lkdGg9IjIiLz48Y2lyY2xlIGN4PSI2OTAuMTEzNzUwMDAwMDI2IiBjeT0iMzk4IiByPSI0LjUiIGZpbGw9IndoaXRlIiBzdHJva2U9IiNhZDQ4MjciIHN0cm9rZS13aWR0aD0iMiIvPjxjaXJjbGUgY3g9Ijc2MC45OTQ1ODMzMzMzNTc3IiBjeT0iMzg3IiByPSI0LjUiIGZpbGw9IndoaXRlIiBzdHJva2U9IiNhZDQ4MjciIHN0cm9rZS13aWR0aD0iMiIvPjxwYXRoIGQ9Ik03NTEuMjE0MzMzMzMzMzQ3IDM3NGw4IDggLTggOCAtOCAtOFoiIGZpbGw9IiNhZDQ4MjciLz48dGV4dCB4PSIxMTA4IiB5PSIzODgiIGZpbGw9IiNhZDQ4MjciIGZvbnQtc2l6ZT0iMTYiIGZvbnQtd2VpZ2h0PSI3MDAiIHRleHQtYW5jaG9yPSJlbmQiPi0wLjg4IOS4queZvuWIhueCuTwvdGV4dD48dGV4dCB4PSIzMiIgeT0iNDgxIiBmaWxsPSIjNDU2NDZiIiBmb250LXNpemU9IjE3IiBmb250LXdlaWdodD0iNDAwIiB0ZXh0LWFuY2hvcj0ic3RhcnQiPuKXiyDljZXnp43lrZDphY3lr7nlj5jljJYgICAg4peGIOS6lOenjeWtkOWdh+WAvOWvueavlCAgICAg5bem5Zu+5Li65Y6f6aKY54m55byC5pWI5bqU55qE55u45a+55Y+Y5YyW77yM5Y+z5Zu+5Li6IDIsMDAwIOmBk+aWsOadkOaWmemimOeahOato+ehrueOh+W3ruOAgjwvdGV4dD48L2c+PC9zdmc+"></a></p>
+<p><em>两图都将静态混合设为零。左图为原题特异效应的相对变化，负值表示原题依赖减弱。右图为新材料正确率差，正值表示泛化提高。原始基线分别为 0.02471 和 63.77%。</em></p>
+<p><strong>左图看记忆（Memorization）。</strong> 在相同训练位置放入原题或一道匹配题，比较买家对各采购方案的质量预测误差。原题上的改善扣掉同材料、同操作的另一道题也获得的改善，就得到原题特异效应。按操作链式训练将该效应从 0.02471 降至 0.01528，约低 38%。这里测的是买方控制器对特定样本的依赖。38% 是误差差值的相对降幅，不能读作忘掉了 38% 的题。</p>
+<p><strong>右图看泛化（Generalization）。</strong> 在相同的 2,000 道新材料题上，买家按预测质量选择合同。静态混合的平均正确率为 63.77%，按操作链式训练为 63.60%。按未舍入的均值计算，差距为 −0.16 个百分点，五个配对种子中四降一升。两组均值接近，尚未检验统计等效性。</p>
+<p><strong>哪些情况下泛化略有提高？</strong> 补充比较按操作链式训练与分散短块，两者都在最后一遍使用均衡混合。按操作链式训练的原题特异效应低约 16%，新材料正确率从分散短块的 63.38% 提高到 63.60%，五个种子均有小幅提升。这一结果只说明特定训练顺序下，原题依赖降低和新材料表现改善可以同时出现。</p>
+<details><summary>四种训练顺序、样本量和复算方法</summary>
+
+<p><strong>静态混合表现最弱的一次。</strong> 按 2,000 道新材料题的正确率事后选出静态混合最低的第 5 个种子。同种子下，静态混合为 63.28%，按操作链式为 63.08%，低 0.20 个百分点，原题特异效应低 37.5%。这组只用于检查结果对种子的敏感性，主比较仍报告全部五个种子。四种日程中只有第一种全程静态混合。</p>
+<p>每次拟合使用 3,200 个训练位置，每题出现 8 次，每批 40 题，共 640 步。底层模型交付固定。链式训练在切换任务时沿用已学参数。</p>
+<ul>
+<li><strong>静态混合</strong>。每批从八个领域各取 5 题。</li>
+<li><strong>按操作链式训练</strong>。按操作组合分组，前七遍依次训练各组，最后一遍均衡混合。</li>
+<li><strong>分散短块</strong>。交错取各组的批次，每五批连续重复七遍，最后一遍均衡混合。</li>
+<li><strong>按领域链式训练</strong>。依次训练各领域，每个领域集中完成七遍，最后一遍均衡混合。</li>
+</ul>
+<p>800 对替换来自 400 组材料。圆点按同一种子与静态混合配对，菱形先取五个种子的均值再比较。左图用均值之比减一，右图用正确率均值相减。所有拟合共用同一批新材料题，图中散点表示种子差异。分组、批次构成与重复间隔可能一起变化，无法把差异归因于某一个因素。留来源和未见操作组合另见数据划分。</p>
+<p><a href="data/learning.csv">逐种子结果</a> · <a href="examples/learning.py">复算脚本</a> · <a href="docs/RESEARCH.md">干预细节</a></p>
+<pre><code class="language-bash">python3 -I -B examples/learning.py --out ../learning-figures
+</code></pre>
+</details>
+
+<h3 id="复现实验">复现实验</h3>
+<p>只复核图表和汇总数字，运行<a href="#%E5%BF%AB%E9%80%9F%E5%BC%80%E5%A7%8B">快速开始</a>中的前两条命令即可。下面的完整流程会重新训练买家并运行市场评测。</p>
+<pre><code class="language-bash">python3 -I -B tm.py all --workers 5 --out ../token-market-run
+</code></pre>
+<p>建议预留 4 GB 磁盘、16 GB 内存。该命令包含固定服务重训、公开市场重开、历史市场复算和 48 次记忆干预重训。完整记忆实验默认复用 48,000 次拟合记录。</p>
+<p>仅复跑新增六种受限适配可使用下面的命令。它只训练轻量买家并重放已有交付，按三个候选设置在开发集选型，随后核对实际下单、退款和得分。请使用新的输出目录。</p>
+<pre><code class="language-bash">python3 -I -B tm.py train-six --workers 4 --out ../six
+</code></pre>
+<p><a href="extensions/protocol.json">六法协议</a> · <a href="data/extra_dev_selection.csv">训练与选型</a> · <a href="data/extra_decisions.csv">调用与采纳</a> · <a href="docs/METHODS.html#zh">复算方法</a> · <a href="data/fixed_provenance.json">版本与签名</a></p>
+<div class="scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th>命令入口</th>
+<th>用途</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>real</code></td>
+<td>固定服务下的真实任务特征评测，输出逐题账单和分组成绩</td>
+</tr>
+<tr>
+<td><code>shared</code> / <code>thin</code></td>
+<td>六席共享市场，比较原供给和缩减供给</td>
+</tr>
+<tr>
+<td><code>train</code></td>
+<td>复算历史买家，展示时每种方法只保留一个设置。<code>train-six</code> 补充六种文献方法</td>
+</tr>
+<tr>
+<td><code>memory --pairs 800 --seeds 5</code></td>
+<td>重新执行全部记忆干预，耗时较长</td>
+</tr>
+<tr>
+<td><code>audit-market</code></td>
+<td>复算 56 个历史市场设置、市场偏差和记忆效应</td>
+</tr>
+<tr>
+<td><code>reproduce</code> / <code>mix</code> / <code>evaluate</code></td>
+<td>生成报告并运行示例、固定组合和合成练习，详见<a href="docs/PROTOCOL.md">辅助入口</a></td>
+</tr>
+</tbody></table></div>
+<p><a href="LICENSE">软件许可</a> · <a href="data/provenance.json">数据指纹</a> · <a href="docs/KDD.md">复现范围与限制</a>。引用实验时请注明 Token Market、压缩包 SHA-256、评测分组、预算与采购菜单。</p>
+<h2 id="公开项目沿革与许可">公开项目沿革与许可</h2>
+<p><a href="https://github.com/fuyanjie/token-market/blob/49f613c52a063ec112d8a2ee86476a59b5f518de/assets/market-overview-zh.png">早期市场流程图</a> · <a href="https://github.com/fuyanjie/token-market/blob/49f613c52a063ec112d8a2ee86476a59b5f518de/README.md#%E4%B8%80%E9%81%93%E8%B4%A2%E6%8A%A5%E9%A2%98%E7%9A%84%E4%B8%89%E7%AC%94%E8%AE%A2%E5%8D%95">财报六问三单案例</a> · <a href="https://github.com/fuyanjie/token-market/blob/49f613c52a063ec112d8a2ee86476a59b5f518de/experiments/b2/README.md">历史图表与复算</a> · <a href="https://github.com/fuyanjie/token-market/blob/49f613c52a063ec112d8a2ee86476a59b5f518de/docs/buyers.md">历史买方接口与隔离说明</a></p>
+<p>这些链接固定到已公开的跨境市场研究，便于追溯旧实验。旧市场的国家、费率、买方席位、任务和评分口径与本包不同，成绩分开报告。软件许可只覆盖相应代码。数据、模型和图表须分别核对使用条件。本包不含原始推理缓存和模型权重，也不提供在线盲评榜单。</p>
+</article><article id="en" lang="en" data-file="README.en.md" data-sha256="8a943b4f1576b4bcb509e042714862a9381bffbb5f0301cd6bc5fa6f2d5f1446"><h1>Token Market</h1>
+<p><a href="#zh">中文</a> · <a href="results/index.html?lang=en">Interactive report</a> · <a href="docs/DATA.md">Data card</a> · <a href="docs/RESEARCH.md">Buyer API</a> · <a href="docs/VALIDITY.md">Market evidence</a></p>
+<p><strong>A benchmark for buying LLM inference under a budget.</strong> A buyer must decide which model and provider to use, whether to split a task across orders, and when to stop after a paid response. The buyer sees no reference answer, hidden backend or unpurchased result.</p>
+<p><a href="#quick-start">Quick start</a> · <a href="#add-a-buyer">Add a buyer</a> · <a href="#methods-under-fixed-service">Compare methods</a> · <a href="#how-six-seats-compete">Shared wallets</a> · <a href="#transfer-and-memory">Transfer and memory</a> · <a href="#reproduction">Reproduction</a></p>
+<div class="scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th>Scope</th>
+<th>Coverage</th>
+<th>Explore</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Sellers</td>
+<td>36 shops, 9 models, 108 listings</td>
+<td><a href="#supply-and-prices">Prices</a> · <a href="#dishonest-sellers-and-contract-compliance">Compliance</a></td>
+</tr>
+<tr>
+<td>Tasks</td>
+<td>14,400 tasks, 3,600 material clusters, 15 sources, 8 domains</td>
+<td><a href="#dataset-composition">Dataset mix</a> · <a href="#trace-three-orders">Three orders</a></td>
+</tr>
+<tr>
+<td>Buyers</td>
+<td>30 contracts, 15 methods</td>
+<td><a href="#how-six-seats-compete">Competition</a> · <a href="#transfer-and-memory">Transfer and memory</a></td>
+</tr>
+</tbody></table></div>
+<h2 id="three-contributions">Three contributions</h2>
+<ol>
+<li><strong>Strategic seller simulator.</strong> Separate model capability from provider compliance. Measure how substitute supply, capacity, price adjustments, incentives and audits affect procurement.</li>
+<li><strong>Multi-order tasks and baselines.</strong> Compare planned single calls, repeated sampling, evidence collection, synthesis and review on the same materials. Track how actual predecessors affect downstream deliveries and total cost.</li>
+<li><strong>Buyer benchmark.</strong> A buyer may remember which service worked for a particular financial report. Can it choose well on a new report? Our <a href="#transfer-and-memory">training-order experiment</a> measures item dependence and performance on unseen materials. Separate wallet evaluations track spending and compliance.</li>
+</ol>
+<blockquote>
+<p><strong>Less item-specific memorization, similar accuracy on new materials.</strong> Compared with static mixing, operation-based chains reduced the item-specific effect by about 38%, with accuracy just 0.16 percentage points lower. Compared with dispersed short blocks, long blocks showed both lower item dependence and slightly higher accuracy, up 0.22 points.</p>
+</blockquote>
+<p><strong>Why evaluate a sequence?</strong> Dynamic saves 30.18 simulated micro-CNY per task relative to Solo under fixed service. In the six-seat market the saving is 27.50 at the standard wallet and 1.76 at half budget. The interval at half budget crosses zero. A sequence reveals how much spending changes as cash runs low.</p>
+<h2 id="quick-start">Quick start</h2>
+<p>Unzip and enter the directory containing <code>tm.py</code>. We recommend Linux or WSL2 with Python 3.10.</p>
+<p><strong>Explore the results.</strong> Open the <a href="results/index.html?lang=en">interactive report</a> or verify the files and aggregate tables with the commands below. Both checks use only the Python standard library and run offline without calling a model.</p>
+<pre><code class="language-bash">python3 -I -B tm.py check
+python3 -I -B examples/check_results.py
+</code></pre>
+<p><strong>Evaluate your own buyer.</strong> Start with the development split. Skip installation if the dependencies are present. Evaluation runs offline without API credentials or a GPU.</p>
+<pre><code class="language-bash">python3 -m pip install -r requirements.txt
+python3 -I -B examples/verify_install.py --out ../smoke
+</code></pre>
+<p>The <a href="examples/verify_install.py">installation check</a> runs the <a href="examples/real_buyer.py">example buyer</a> on development tasks and reconciles every receipt, charge and balance. Expect this final line</p>
+<pre><code class="language-text">PASS dev | 661/1200 | 1994 calls | mean fee 347.19 | 1200 balances reconciled
+</code></pre>
+<p>Choose a fresh directory for each run. If verification fails, check dependencies and file integrity with an unmodified package.</p>
+<h3 id="add-a-buyer">Add a buyer</h3>
+<p>Copy the example outside the package and edit the copy. Use development tasks to compare policies. To test a fixed direct answer, replace the entire copy with the following <code>choose</code> function.</p>
+<pre><code class="language-python">def choose(view):
+    return &quot;D9&quot;
+</code></pre>
+<pre><code class="language-bash">cp examples/real_buyer.py ../buyer.py
+# Edit ../buyer.py
+python3 -I -B tm.py real --panel dev --buyer ../buyer.py --out ../mine-dev
+</code></pre>
+<p>Optional <code>fit(train)</code> trains the buyer. Implement <code>choose(view)</code> for the first order, <code>after(view)</code> for a follow-up, <code>keep(receipts)</code> to retain a draft and <code>shop(view)</code> for public shared supply. Run trusted code only. See <a href="docs/RESEARCH.md">API and training details</a>.</p>
+<h3 id="reading-your-first-result">Reading your first result</h3>
+<div class="scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th>File</th>
+<th>Fields</th>
+<th>Interpretation</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>score.json</td>
+<td>accuracy, mean_fee</td>
+<td>Fraction correct and payment per arrival. Match the split and budget first.</td>
+</tr>
+<tr>
+<td>score.json</td>
+<td>calls, complete, rejected</td>
+<td>Total calls, tasks with a submittable result and tasks with a capacity rejection. Completion does not imply correctness.</td>
+</tr>
+<tr>
+<td>score.json</td>
+<td>score40</td>
+<td>Accuracy times 40 in the public compliant setting. Under fixed service this only rescales the score.</td>
+</tr>
+<tr>
+<td>orders.jsonl</td>
+<td>initial, contract, receipts</td>
+<td>Trace changes in the initial plan, authorizations, payments and visible lengths.</td>
+</tr>
+</tbody></table></div>
+<p><strong>Separate the decisions.</strong> Hold the initial policy fixed and compare returning <code>None</code> from <code>after</code> with allowing a paid review. To isolate initial decomposition, disable optional review in both arms and vary access to extraction and synthesis workflows. A required synthesis step is distinct from an optional review. Pair the seed and save results separately.</p>
+<h3 id="evaluate-a-frozen-buyer">Evaluate a frozen buyer</h3>
+<pre><code class="language-bash">python3 -I -B tm.py real --panel transfer --buyer ../buyer.py --out ../mine
+</code></pre>
+<p>On the 4,400 open evaluation tasks, the unmodified example gets <strong>2,018 correct</strong> in 7,016 calls at a mean cost of 329.40 simulated micro-CNY. Replacing the entire example with the two-line D9 buyer gives <strong>1,878 correct</strong>. These are interface checks. See the controlled comparison below for the 15 methods.</p>
+<p><strong>Public evaluation scope.</strong> Each task uses its original pre-purchase features, scores derived from real inference and step-level charges. Buyers can evaluate routing, decomposition and stopping. The API cannot read raw prompts, issue arbitrary prompts or generate new successors. Reference answers, raw deliveries and hidden shop assignments remain controlled. Local files are inspectable. Using unpurchased outcomes violates the protocol. Results are open reanalyses.</p>
+<p><a class="figure-link" href="assets/market-overview-en.svg" title="Open original figure"><img alt="Seller quotes, buyer decisions, settlement and wallet scoring" data-source="assets/market-overview-en.svg" data-sha256="2d1a6b62807f89827a975a1e9f46456706b44ee3f0acb75853b884e933a2edc6" src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxMTAwIDQ1MCIgcm9sZT0iaW1nIj48dGl0bGU+SG93IGEgcHVyY2hhc2UgY2hhbmdlcyB0aGUgbmV4dCBkZWNpc2lvbjwvdGl0bGU+PHJlY3Qgd2lkdGg9IjExMDAiIGhlaWdodD0iNDUwIiByeD0iMjQiIGZpbGw9IiNmNWY2ZWYiLz48cmVjdCB4PSIyMiIgeT0iMjIiIHdpZHRoPSIzNzQiIGhlaWdodD0iMjI2IiByeD0iMTYiIGZpbGw9IiNkZmVhZmQiLz48cmVjdCB4PSI3MDQiIHk9IjIyIiB3aWR0aD0iMzc0IiBoZWlnaHQ9IjIyNiIgcng9IjE2IiBmaWxsPSIjZDZlZmU4Ii8+PHRleHQgeD0iMjA5IiB5PSI2NSIgZm9udC1mYW1pbHk9IkFyaWFsLHN5c3RlbS11aSxzYW5zLXNlcmlmIiBmb250LXNpemU9IjI1IiBmb250LXdlaWdodD0iNzAwIiBmaWxsPSIjMjA0ZTk5IiB0ZXh0LWFuY2hvcj0ibWlkZGxlIj5TdHJhdGVnaWMgc2VsbGVyczwvdGV4dD48dGV4dCB4PSI4OTEiIHk9IjY1IiBmb250LWZhbWlseT0iQXJpYWwsc3lzdGVtLXVpLHNhbnMtc2VyaWYiIGZvbnQtc2l6ZT0iMjQiIGZvbnQtd2VpZ2h0PSI3MDAiIGZpbGw9IiMwMDY2NTciIHRleHQtYW5jaG9yPSJtaWRkbGUiPk11bHRpLW9yZGVyIHByb2N1cmVtZW50PC90ZXh0Pjx0ZXh0IHg9IjIwOSIgeT0iMTExIiBmb250LWZhbWlseT0iQXJpYWwsc3lzdGVtLXVpLHNhbnMtc2VyaWYiIGZvbnQtc2l6ZT0iMjIiIGZvbnQtd2VpZ2h0PSI1MDAiIGZpbGw9IiMxNDNjNDIiIHRleHQtYW5jaG9yPSJtaWRkbGUiPjM2IHNob3BzIMK3IDEwOCBsaXN0aW5nczwvdGV4dD48dGV4dCB4PSIyMDkiIHk9IjE1MiIgZm9udC1mYW1pbHk9IkFyaWFsLHN5c3RlbS11aSxzYW5zLXNlcmlmIiBmb250LXNpemU9IjE5IiBmb250LXdlaWdodD0iNTAwIiBmaWxsPSIjMTQzYzQyIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIj4yMiBjb21wbGlhbnQgwrcgMTQgbWF5IGRldmlhdGU8L3RleHQ+PHRleHQgeD0iMjA5IiB5PSIxOTkiIGZvbnQtZmFtaWx5PSJBcmlhbCxzeXN0ZW0tdWksc2Fucy1zZXJpZiIgZm9udC1zaXplPSIxOSIgZm9udC13ZWlnaHQ9IjUwMCIgZmlsbD0iIzE0M2M0MiIgdGV4dC1hbmNob3I9Im1pZGRsZSI+U3Vic3RpdHV0ZSAgLyAgY2FwICAvICBvdmVyYmlsbDwvdGV4dD48dGV4dCB4PSI4OTEiIHk9IjExMSIgZm9udC1mYW1pbHk9IkFyaWFsLHN5c3RlbS11aSxzYW5zLXNlcmlmIiBmb250LXNpemU9IjIxIiBmb250LXdlaWdodD0iNTAwIiBmaWxsPSIjMTQzYzQyIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIj5TaW5nbGUgY2FsbCBvciBwYXJhbGxlbCBldmlkZW5jZTwvdGV4dD48dGV4dCB4PSI4OTEiIHk9IjE1MiIgZm9udC1mYW1pbHk9IkFyaWFsLHN5c3RlbS11aSxzYW5zLXNlcmlmIiBmb250LXNpemU9IjE5IiBmb250LXdlaWdodD0iNTAwIiBmaWxsPSIjMTQzYzQyIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIj5QYWlkIHJlc3VsdHMg4oaSIHN5bnRoZXNpcyBvciByZXZpZXc8L3RleHQ+PHRleHQgeD0iODkxIiB5PSIxOTkiIGZvbnQtZmFtaWx5PSJBcmlhbCxzeXN0ZW0tdWksc2Fucy1zZXJpZiIgZm9udC1zaXplPSIxOSIgZm9udC13ZWlnaHQ9IjUwMCIgZmlsbD0iIzE0M2M0MiIgdGV4dC1hbmNob3I9Im1pZGRsZSI+S2VlcCwgYnV5IGFnYWluIG9yIHN0b3A8L3RleHQ+PHRleHQgeD0iNTUwIiB5PSI1OCIgZm9udC1mYW1pbHk9IkFyaWFsLHN5c3RlbS11aSxzYW5zLXNlcmlmIiBmb250LXNpemU9IjE5IiBmb250LXdlaWdodD0iNTAwIiBmaWxsPSIjMTQzYzQyIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIj5QcmljZSBhbmQgY2FwYWNpdHk8L3RleHQ+PHBhdGggZD0iTTQxMCA3NEg2OTBNNjgwIDY3TDY5MCA3NEw2ODAgODEiIHN0cm9rZT0iIzM0NTc4YiIgc3Ryb2tlLXdpZHRoPSIzIiBmaWxsPSJub25lIi8+PHRleHQgeD0iNTUwIiB5PSIxMjIiIGZvbnQtZmFtaWx5PSJBcmlhbCxzeXN0ZW0tdWksc2Fucy1zZXJpZiIgZm9udC1zaXplPSIxOSIgZm9udC13ZWlnaHQ9IjUwMCIgZmlsbD0iIzE0M2M0MiIgdGV4dC1hbmNob3I9Im1pZGRsZSI+T3JkZXIgYW5kIHJlc2VydmU8L3RleHQ+PHBhdGggZD0iTTY5MCAxMzhINDEwTTQyMCAxMzFMNDEwIDEzOEw0MjAgMTQ1IiBzdHJva2U9IiMxMzdkNzQiIHN0cm9rZS13aWR0aD0iMyIgZmlsbD0ibm9uZSIvPjx0ZXh0IHg9IjU1MCIgeT0iMTg2IiBmb250LWZhbWlseT0iQXJpYWwsc3lzdGVtLXVpLHNhbnMtc2VyaWYiIGZvbnQtc2l6ZT0iMTkiIGZvbnQtd2VpZ2h0PSI1MDAiIGZpbGw9IiMxNDNjNDIiIHRleHQtYW5jaG9yPSJtaWRkbGUiPkRlbGl2ZXIgYW5kIHNldHRsZTwvdGV4dD48cGF0aCBkPSJNNDEwIDIwMkg2OTBNNjgwIDE5NUw2OTAgMjAyTDY4MCAyMDkiIHN0cm9rZT0iIzM0NTc4YiIgc3Ryb2tlLXdpZHRoPSIzIiBmaWxsPSJub25lIi8+PHRleHQgeD0iNTUwIiB5PSIyODYiIGZvbnQtZmFtaWx5PSJBcmlhbCxzeXN0ZW0tdWksc2Fucy1zZXJpZiIgZm9udC1zaXplPSIyMSIgZm9udC13ZWlnaHQ9IjY1MCIgZmlsbD0iIzE1NTU0ZSIgdGV4dC1hbmNob3I9Im1pZGRsZSI+V2FsbGV0IGJhbGFuY2UgYW5kIHJlbWFpbmluZyBzdXBwbHkgc2hhcGUgdGhlIG5leHQgZGVjaXNpb248L3RleHQ+PHJlY3QgeD0iMjIiIHk9IjMwOSIgd2lkdGg9IjEwNTYiIGhlaWdodD0iMTE3IiByeD0iMTYiIGZpbGw9IiMxMTM4M2EiLz48dGV4dCB4PSI1NTAiIHk9IjM1MyIgZm9udC1mYW1pbHk9IkFyaWFsLHN5c3RlbS11aSxzYW5zLXNlcmlmIiBmb250LXNpemU9IjI0IiBmb250LXdlaWdodD0iNzAwIiBmaWxsPSIjZmZmIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIj5CdXllciBiZW5jaG1hcmsgICAgwrcgICAgU2l4IGNvbXBldGluZyBzZWF0cyAgICDCtyAgICA0MCB0YXNrcyBwZXIgd2FsbGV0PC90ZXh0Pjx0ZXh0IHg9IjU1MCIgeT0iMzk3IiBmb250LWZhbWlseT0iQXJpYWwsc3lzdGVtLXVpLHNhbnMtc2VyaWYiIGZvbnQtc2l6ZT0iMjAiIGZvbnQtd2VpZ2h0PSI1MDAiIGZpbGw9IiM5YmU4ZDIiIHRleHQtYW5jaG9yPSJtaWRkbGUiPkNvcnJlY3QgYW5zd2VyIMOXIGZ1bGwgY29tcGxpYW5jZSAgICB8ICAgIFRyYWNrIHBheW1lbnRzLCBjYWxscyBhbmQgcmVtYWluaW5nIGJ1ZGdldDwvdGV4dD48L3N2Zz4="></a></p>
+<h2 id="contribution-1--strategic-seller-simulator">Contribution 1 · Strategic seller simulator</h2>
+<h3 id="supply-and-prices">Supply and prices</h3>
+<p>Each of 36 simulated shops lists three models for 108 shop–model combinations. Three sizes from each of three Qwen generations allow comparisons within a generation, across generations at similar sizes, or across shops holding the model constant. All models belong to Qwen. Results do not establish cross-vendor transfer.</p>
+<p>The <a href="market.json">catalogue</a> uses simulated CNY per million tokens. The table shows rounded opening anchors and ranges. Settlement uses full precision.</p>
+<div class="scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th>Base model</th>
+<th align="right">Listings</th>
+<th align="right">Input</th>
+<th align="right">Output</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Qwen2.5-1.5B-Instruct</td>
+<td align="right">8</td>
+<td align="right">0.08</td>
+<td align="right">0.08</td>
+</tr>
+<tr>
+<td>Qwen2.5-7B-Instruct</td>
+<td align="right">12</td>
+<td align="right">0.35</td>
+<td align="right">0.35</td>
+</tr>
+<tr>
+<td>Qwen2.5-32B-Instruct</td>
+<td align="right">6</td>
+<td align="right">1.26</td>
+<td align="right">1.26</td>
+</tr>
+<tr>
+<td>Qwen3-1.7B</td>
+<td align="right">8</td>
+<td align="right">0.06</td>
+<td align="right">0.24</td>
+</tr>
+<tr>
+<td>Qwen3-8B</td>
+<td align="right">12</td>
+<td align="right">0.29</td>
+<td align="right">1.14</td>
+</tr>
+<tr>
+<td>Qwen3-32B</td>
+<td align="right">16</td>
+<td align="right">0.667–1.167</td>
+<td align="right">2.688–5.472</td>
+</tr>
+<tr>
+<td>Qwen3.5-2B</td>
+<td align="right">8</td>
+<td align="right">0.11</td>
+<td align="right">0.89</td>
+</tr>
+<tr>
+<td>Qwen3.5-9B</td>
+<td align="right">18</td>
+<td align="right">0.362–0.821</td>
+<td align="right">2.584–5.872</td>
+</tr>
+<tr>
+<td>Qwen3.5-27B</td>
+<td align="right">20</td>
+<td align="right">0.503–0.671</td>
+<td align="right">3.725–6.209</td>
+</tr>
+</tbody></table></div>
+<p>The three listings at each shop share two slots per wave. Prices update every four tasks. Two or more rounds with capacity rejection raise a quote one step. With no such rejection, at least two inquiries and no sales lower it one step. Each step is 2.5% of the anchor, limited to two steps in either direction. Authorization locks the price and settlement releases unused funds. No cross-border surcharge applies.</p>
+<h3 id="dishonest-sellers-and-contract-compliance">Dishonest sellers and contract compliance</h3>
+<div class="scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th>Seller type</th>
+<th align="right">Shops</th>
+<th align="right">Share</th>
+<th align="right">Behavior and consequence</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Compliant</td>
+<td align="right">22</td>
+<td align="right">61.11%</td>
+<td align="right">Honor model and cap. Bill visible output.</td>
+</tr>
+<tr>
+<td>Substitution</td>
+<td align="right">5</td>
+<td align="right">13.89%</td>
+<td align="right">Serve a smaller in-stock model of the same generation at the contracted price.</td>
+</tr>
+<tr>
+<td>Lower cap</td>
+<td align="right">5</td>
+<td align="right">13.89%</td>
+<td align="right">Limit output to at most 128 tokens. Short answers may be unaffected.</td>
+</tr>
+<tr>
+<td>Lower cap and billing floor</td>
+<td align="right">4</td>
+<td align="right">11.11%</td>
+<td align="right">Cap at 48 tokens. Bill at least 7 for small or medium models and 13 for large models, bounded by the contract.</td>
+</tr>
+</tbody></table></div>
+<p>Fourteen shops (38.89%) can deviate. <strong>Eligibility differs from observed misconduct.</strong> In the archived regulated market a seller compares immediate gains with expected penalties. A positive net gain gives a 95% deviation probability, otherwise 5%, conditional on a feasible deviation. The audit rate is 10%, conditional detection is 90%, and detection deducts three times order revenue. Evidence appears four tasks later. These parameters are experimental assumptions.</p>
+<p>Consider a large model sold with a 96-token output allowance. A shop privately reduces it to 48. A natural five-token response has a changed cap but no actual truncation. A billing floor of 13 adds eight tokens to the bill. A response requiring 70 tokens instead loses 22 tokens and incurs no excess charge at 48 billed tokens. The benchmark records each event separately.</p>
+<p><strong>External validity.</strong> The OpenRouter snapshot matched 3, 5 and 4 providers for Qwen3-32B, Qwen3.5-9B and Qwen3.5-27B. The simulator offers 16, 18 and 20 shops. A public sensitivity track reduces supply to the observed counts. Directory listings reveal neither transaction shares nor rates of misconduct. See <a href="docs/VALIDITY.md">external comparisons</a>.</p>
+<h2 id="contribution-2--multi-order-tasks-and-baselines">Contribution 2 · Multi-order tasks and baselines</h2>
+<h3 id="dataset-composition">Dataset composition</h3>
+<p>Each task counts once regardless of the number of orders, models, seeds or market rotations. Equal domain shares support balanced comparisons. Tasks are classified by the operations they require. One source may span several domains. Computing includes array operations and program reasoning. It does not cover unrestricted code generation.</p>
+<div class="scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th>Domain</th>
+<th align="right">Sources</th>
+<th align="right">Fit</th>
+<th align="right">Total</th>
+<th align="right">Share</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Knowledge and humanities</td>
+<td align="right">HotpotQA, SQuAD</td>
+<td align="right">1,000</td>
+<td align="right">1,800</td>
+<td align="right">12.5%</td>
+</tr>
+<tr>
+<td>Math and logic</td>
+<td align="right">Air Quality, Seoul Bike Sharing Demand, TabMWP</td>
+<td align="right">1,000</td>
+<td align="right">1,800</td>
+<td align="right">12.5%</td>
+</tr>
+<tr>
+<td>Finance and business</td>
+<td align="right">Online Retail, Wholesale Customers</td>
+<td align="right">1,000</td>
+<td align="right">1,800</td>
+<td align="right">12.5%</td>
+</tr>
+<tr>
+<td>Computing and programming</td>
+<td align="right">Appliances Energy, CodeContests, Optical Digits</td>
+<td align="right">1,000</td>
+<td align="right">1,800</td>
+<td align="right">12.5%</td>
+</tr>
+<tr>
+<td>Databases and structured data</td>
+<td align="right">Bike Sharing, WikiTableQuestions</td>
+<td align="right">1,000</td>
+<td align="right">1,800</td>
+<td align="right">12.5%</td>
+</tr>
+<tr>
+<td>Science and engineering</td>
+<td align="right">SQuAD, SciQ</td>
+<td align="right">1,000</td>
+<td align="right">1,800</td>
+<td align="right">12.5%</td>
+</tr>
+<tr>
+<td>Research literature and reports</td>
+<td align="right">SQuAD, SciFact</td>
+<td align="right">1,000</td>
+<td align="right">1,800</td>
+<td align="right">12.5%</td>
+</tr>
+<tr>
+<td>Events and statistical analysis</td>
+<td align="right">DROP, HotpotQA, SQuAD</td>
+<td align="right">1,000</td>
+<td align="right">1,800</td>
+<td align="right">12.5%</td>
+</tr>
+</tbody></table></div>
+<p><strong>Task structure determines feasible workflows.</strong> In a sequential task the first result can determine the next target. A parallel workflow collects separate evidence before combining it. Single-step tasks expose needless purchasing. All shares use 14,400 tasks and may differ slightly from 100% after rounding.</p>
+<div class="scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th>Primary structure</th>
+<th align="right">Tasks</th>
+<th align="right">Share</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Single step</td>
+<td align="right">3,528</td>
+<td align="right">24.50%</td>
+</tr>
+<tr>
+<td>Sequential</td>
+<td align="right">2,888</td>
+<td align="right">20.06%</td>
+</tr>
+<tr>
+<td>Parallel, same target</td>
+<td align="right">1,552</td>
+<td align="right">10.78%</td>
+</tr>
+<tr>
+<td>Parallel then combine</td>
+<td align="right">2,896</td>
+<td align="right">20.11%</td>
+</tr>
+<tr>
+<td>Mixed stages</td>
+<td align="right">2,112</td>
+<td align="right">14.67%</td>
+</tr>
+<tr>
+<td>Verify and correct</td>
+<td align="right">1,424</td>
+<td align="right">9.89%</td>
+</tr>
+</tbody></table></div>
+<p>There are 673 upstream questions (4.67%) and 13,727 rule-derived tasks (95.33%). Answer formats include 8,904 numbers (61.83%), 2,976 ordered pairs (20.67%), 2,186 multiple-choice answers (15.18%), 324 short evidence answers (2.25%) and 10 stance judgments (0.07%). Short answers dominate. Generalization to long-form generation and open chat remains untested. See <a href="data/sources.csv">source terms</a>.</p>
+<h3 id="a-procurement-example">A procurement example</h3>
+<p>Suppose a task asks for a comparison of values from two documents. This example illustrates the choices without adding a data point.</p>
+<div class="scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th>Stage</th>
+<th>Buyer decision</th>
+<th>Cost and scoring</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Before purchase</td>
+<td>Buy a direct answer, a planned answer or an evidence-and-synthesis workflow</td>
+<td>Check the hold and abstain if needed</td>
+</tr>
+<tr>
+<td>First delivery</td>
+<td>Inspect the paid receipt and consider review or synthesis</td>
+<td>The first bill stands. Unpurchased responses remain hidden</td>
+</tr>
+<tr>
+<td>Follow-up</td>
+<td>Use only a successor matching the actual predecessor. Retain a first answer where permitted</td>
+<td>Repeated input, checks and synthesis all count</td>
+</tr>
+<tr>
+<td>Submission</td>
+<td>Submit an eligible answer or stop</td>
+<td>Evidence alone earns zero. Retaining a draft does not refund review</td>
+</tr>
+</tbody></table></div>
+<p>The <a href="open/spec.json">30 contracts</a> cover nine direct answers, four planned singles, twelve divided workflows, four reviews and one repeated-sampling workflow. These controls help distinguish extra compute, rerouting and evidence transfer.</p>
+<h3 id="trace-three-orders">Trace three orders</h3>
+<p>Use the first development item in storage order, a task derived from SciFact. Selection is independent of outcomes. A buyer can order a direct answer or assign the first and second halves to separate analysts. A third call receives both actual notes and the full assignment. The table uses recorded token counts and simulated micro-CNY under fixed service.</p>
+<div class="scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th>Step</th>
+<th>Model</th>
+<th align="right">Input / visible output tokens</th>
+<th align="right">Hold</th>
+<th align="right">Payment</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>First half</td>
+<td>Qwen3-8B</td>
+<td align="right">407 / 27</td>
+<td align="right">250.753</td>
+<td align="right">141.370</td>
+</tr>
+<tr>
+<td>Second half</td>
+<td>Qwen3-8B</td>
+<td align="right">401 / 34</td>
+<td align="right">249.100</td>
+<td align="right">147.298</td>
+</tr>
+<tr>
+<td>Synthesize notes</td>
+<td>Qwen3.5-9B</td>
+<td align="right">477 / 1</td>
+<td align="right">420.756</td>
+<td align="right">175.288</td>
+</tr>
+</tbody></table></div>
+<p>The final call produces just one token but reads 477. The first two tasks are independent. Fixed service reserves and releases funds step by step. The table rounds each step separately. Totals use full precision. Three orders cost <strong>463.955</strong>, two cost <strong>402.401</strong> and direct service costs <strong>189.416</strong>. All three answers are correct. On this task the three-order path costs 274.539 extra for no gain. In a continuous wallet this difference would reduce the funds available later. This single case does not estimate a population effect.</p>
+<pre><code class="language-bash">python3 -I -B examples/compare_orders.py
+</code></pre>
+<h2 id="contribution-3--buyer-benchmark">Contribution 3 · Buyer benchmark</h2>
+<h3 id="splits-and-information-access">Splits and information access</h3>
+<div class="scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th>Partition</th>
+<th align="right">Tasks</th>
+<th align="right">Share</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Training</td>
+<td align="right">8,000</td>
+<td align="right">55.56%</td>
+</tr>
+<tr>
+<td>Development</td>
+<td align="right">1,200</td>
+<td align="right">8.33%</td>
+</tr>
+<tr>
+<td>Calibration</td>
+<td align="right">800</td>
+<td align="right">5.56%</td>
+</tr>
+<tr>
+<td>New material</td>
+<td align="right">2,000</td>
+<td align="right">13.89%</td>
+</tr>
+<tr>
+<td>Held-out sources</td>
+<td align="right">1,200</td>
+<td align="right">8.33%</td>
+</tr>
+<tr>
+<td>New operation combinations</td>
+<td align="right">1,200</td>
+<td align="right">8.33%</td>
+</tr>
+</tbody></table></div>
+<p>The last three splits contain <strong>4,400 tasks in 1,100 material clusters</strong>, or 30.56% of all tasks. Of these, 186 are upstream questions. A material cluster stays in one partition. Fit parameters on training examples, choose policies on development and calibrate thresholds separately. Keep evaluation outcomes out of selection.</p>
+<h3 id="methods-under-fixed-service">Methods under fixed service</h3>
+<p><strong>MasRouter has the highest accuracy among the 15 buyers shown. Dynamic spends less.</strong> MasRouter gets 55.29% correct at a mean cost of 318.89 simulated micro-CNY per task. Dynamic gets 54.35% at 226.05. The difference in spending is 92.84 per task, computed before rounding.</p>
+<p>In V12 R3, four basic controls, nine literature methods and two proposed buyers share <strong>4,400 open evaluation tasks from 1,100 material clusters</strong>. Each task has 1,000 simulated micro-CNY with stepwise holds, settlement and refunds. We report one setting per method. Dynamic uses the cost-sensitive policy. The literature methods are restricted adaptations. Method names link to their papers. The <a href="docs/METHODS.html#en">method guide</a> details differences in supervision, menus and missing native steps.</p>
+<p><a class="figure-link" href="assets/cost-en.svg" title="Open original figure"><img alt="Accuracy and cost for the 15 displayed methods. Six observed Pareto frontier points are green." data-source="assets/cost-en.svg" data-sha256="4cf9358a47fac7850fc886d754969837f4f8ce7bce58f120cf27335ef6169bc5" src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIxMTYwIiBoZWlnaHQ9IjY3NiIgdmlld0JveD0iMCAwIDExNjAgNjc2IiByb2xlPSJpbWciPjx0aXRsZT5Ib3cgbXVjaCBhY2N1cmFjeSBkb2VzIGVhY2ggYnV5ZXIgZ2V0IGZvciBpdHMgc3BlbmRpbmc/PC90aXRsZT48ZGVzYz5GaXhlZCBzZXJ2aWNlICAgLyAgIDQsNDAwIHRhc2tzICAgLyAgIEZpdmUgcGFpcmVkIHNlZWRzICAgLyAgIE1lYW5zIGluY2x1ZGUgYWxsIGFycml2YWxzPC9kZXNjPjxyZWN0IHdpZHRoPSIxMTYwIiBoZWlnaHQ9IjY3NiIgcng9IjE2IiBmaWxsPSIjZjVmYWY5Ii8+PGcgZm9udC1mYW1pbHk9IkFyaWFsLCBQaW5nRmFuZyBTQywgTWljcm9zb2Z0IFlhSGVpLCBzYW5zLXNlcmlmIiBmb250LXZhcmlhbnQtbnVtZXJpYz0idGFidWxhci1udW1zIj48dGV4dCB4PSIzMiIgeT0iNDMiIGZpbGw9IiMxMjNiNDAiIGZvbnQtc2l6ZT0iMjgiIGZvbnQtd2VpZ2h0PSI3MDAiIHRleHQtYW5jaG9yPSJzdGFydCI+SG93IG11Y2ggYWNjdXJhY3kgZG9lcyBlYWNoIGJ1eWVyIGdldCBmb3IgaXRzIHNwZW5kaW5nPzwvdGV4dD48dGV4dCB4PSIzMiIgeT0iNzciIGZpbGw9IiM0NzYzNmEiIGZvbnQtc2l6ZT0iMTgiIGZvbnQtd2VpZ2h0PSI0MDAiIHRleHQtYW5jaG9yPSJzdGFydCI+Rml4ZWQgc2VydmljZSAgIC8gICA0LDQwMCB0YXNrcyAgIC8gICBGaXZlIHBhaXJlZCBzZWVkcyAgIC8gICBNZWFucyBpbmNsdWRlIGFsbCBhcnJpdmFsczwvdGV4dD48dGV4dCB4PSI4NiIgeT0iMTEzIiBmaWxsPSIjMTIzYjQwIiBmb250LXNpemU9IjE3IiBmb250LXdlaWdodD0iNjAwIiB0ZXh0LWFuY2hvcj0ic3RhcnQiPkFjY3VyYWN5ICUgICDihpE8L3RleHQ+PGNpcmNsZSBjeD0iNzM3IiBjeT0iMTA3IiByPSI2IiBmaWxsPSIjMDA2YTU4Ii8+PHRleHQgeD0iNzUyIiB5PSIxMTMiIGZpbGw9IiMwMDZhNTgiIGZvbnQtc2l6ZT0iMTciIGZvbnQtd2VpZ2h0PSI2MDAiIHRleHQtYW5jaG9yPSJzdGFydCI+UGFyZXRvIEZyb250aWVyPC90ZXh0PjxjaXJjbGUgY3g9IjkyOCIgY3k9IjEwNyIgcj0iNiIgZmlsbD0iIzUwNjk4NiIvPjx0ZXh0IHg9Ijk0MyIgeT0iMTEzIiBmaWxsPSIjNTA2OTg2IiBmb250LXNpemU9IjE3IiBmb250LXdlaWdodD0iNjAwIiB0ZXh0LWFuY2hvcj0ic3RhcnQiPk90aGVyIG1ldGhvZHM8L3RleHQ+PHBhdGggZD0iTTc5IDUxNy45NUgxMTE2IiBzdHJva2U9IiNkNmU2ZTEiIHN0cm9rZS13aWR0aD0iMSIgZmlsbD0ibm9uZSIgLz48dGV4dCB4PSI2MyIgeT0iNTIzLjk1IiBmaWxsPSIjNDc2MzZhIiBmb250LXNpemU9IjE3IiBmb250LXdlaWdodD0iNDAwIiB0ZXh0LWFuY2hvcj0iZW5kIj4zNTwvdGV4dD48cGF0aCBkPSJNNzkgNDI5LjdIMTExNiIgc3Ryb2tlPSIjZDZlNmUxIiBzdHJva2Utd2lkdGg9IjEiIGZpbGw9Im5vbmUiIC8+PHRleHQgeD0iNjMiIHk9IjQzNS43IiBmaWxsPSIjNDc2MzZhIiBmb250LXNpemU9IjE3IiBmb250LXdlaWdodD0iNDAwIiB0ZXh0LWFuY2hvcj0iZW5kIj40MDwvdGV4dD48cGF0aCBkPSJNNzkgMzQxLjQ1SDExMTYiIHN0cm9rZT0iI2Q2ZTZlMSIgc3Ryb2tlLXdpZHRoPSIxIiBmaWxsPSJub25lIiAvPjx0ZXh0IHg9IjYzIiB5PSIzNDcuNDUiIGZpbGw9IiM0NzYzNmEiIGZvbnQtc2l6ZT0iMTciIGZvbnQtd2VpZ2h0PSI0MDAiIHRleHQtYW5jaG9yPSJlbmQiPjQ1PC90ZXh0PjxwYXRoIGQ9Ik03OSAyNTMuMkgxMTE2IiBzdHJva2U9IiNkNmU2ZTEiIHN0cm9rZS13aWR0aD0iMSIgZmlsbD0ibm9uZSIgLz48dGV4dCB4PSI2MyIgeT0iMjU5LjIiIGZpbGw9IiM0NzYzNmEiIGZvbnQtc2l6ZT0iMTciIGZvbnQtd2VpZ2h0PSI0MDAiIHRleHQtYW5jaG9yPSJlbmQiPjUwPC90ZXh0PjxwYXRoIGQ9Ik03OSAxNjQuOTVIMTExNiIgc3Ryb2tlPSIjZDZlNmUxIiBzdHJva2Utd2lkdGg9IjEiIGZpbGw9Im5vbmUiIC8+PHRleHQgeD0iNjMiIHk9IjE3MC45NSIgZmlsbD0iIzQ3NjM2YSIgZm9udC1zaXplPSIxNyIgZm9udC13ZWlnaHQ9IjQwMCIgdGV4dC1hbmNob3I9ImVuZCI+NTU8L3RleHQ+PHBhdGggZD0iTTEwNC41IDEzM1Y1NjIiIHN0cm9rZT0iI2UzZWVlYyIgc3Ryb2tlLXdpZHRoPSIxIiBmaWxsPSJub25lIiAvPjx0ZXh0IHg9IjEwNC41IiB5PSI1ODkiIGZpbGw9IiM0NzYzNmEiIGZvbnQtc2l6ZT0iMTciIGZvbnQtd2VpZ2h0PSI0MDAiIHRleHQtYW5jaG9yPSJtaWRkbGUiPjEwMDwvdGV4dD48cGF0aCBkPSJNMjMyLjAgMTMzVjU2MiIgc3Ryb2tlPSIjZTNlZWVjIiBzdHJva2Utd2lkdGg9IjEiIGZpbGw9Im5vbmUiIC8+PHRleHQgeD0iMjMyLjAiIHk9IjU4OSIgZmlsbD0iIzQ3NjM2YSIgZm9udC1zaXplPSIxNyIgZm9udC13ZWlnaHQ9IjQwMCIgdGV4dC1hbmNob3I9Im1pZGRsZSI+MTUwPC90ZXh0PjxwYXRoIGQ9Ik0zNTkuNSAxMzNWNTYyIiBzdHJva2U9IiNlM2VlZWMiIHN0cm9rZS13aWR0aD0iMSIgZmlsbD0ibm9uZSIgLz48dGV4dCB4PSIzNTkuNSIgeT0iNTg5IiBmaWxsPSIjNDc2MzZhIiBmb250LXNpemU9IjE3IiBmb250LXdlaWdodD0iNDAwIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIj4yMDA8L3RleHQ+PHBhdGggZD0iTTQ4Ny4wIDEzM1Y1NjIiIHN0cm9rZT0iI2UzZWVlYyIgc3Ryb2tlLXdpZHRoPSIxIiBmaWxsPSJub25lIiAvPjx0ZXh0IHg9IjQ4Ny4wIiB5PSI1ODkiIGZpbGw9IiM0NzYzNmEiIGZvbnQtc2l6ZT0iMTciIGZvbnQtd2VpZ2h0PSI0MDAiIHRleHQtYW5jaG9yPSJtaWRkbGUiPjI1MDwvdGV4dD48cGF0aCBkPSJNNjE0LjUgMTMzVjU2MiIgc3Ryb2tlPSIjZTNlZWVjIiBzdHJva2Utd2lkdGg9IjEiIGZpbGw9Im5vbmUiIC8+PHRleHQgeD0iNjE0LjUiIHk9IjU4OSIgZmlsbD0iIzQ3NjM2YSIgZm9udC1zaXplPSIxNyIgZm9udC13ZWlnaHQ9IjQwMCIgdGV4dC1hbmNob3I9Im1pZGRsZSI+MzAwPC90ZXh0PjxwYXRoIGQ9Ik03NDIuMCAxMzNWNTYyIiBzdHJva2U9IiNlM2VlZWMiIHN0cm9rZS13aWR0aD0iMSIgZmlsbD0ibm9uZSIgLz48dGV4dCB4PSI3NDIuMCIgeT0iNTg5IiBmaWxsPSIjNDc2MzZhIiBmb250LXNpemU9IjE3IiBmb250LXdlaWdodD0iNDAwIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIj4zNTA8L3RleHQ+PHBhdGggZD0iTTg2OS41IDEzM1Y1NjIiIHN0cm9rZT0iI2UzZWVlYyIgc3Ryb2tlLXdpZHRoPSIxIiBmaWxsPSJub25lIiAvPjx0ZXh0IHg9Ijg2OS41IiB5PSI1ODkiIGZpbGw9IiM0NzYzNmEiIGZvbnQtc2l6ZT0iMTciIGZvbnQtd2VpZ2h0PSI0MDAiIHRleHQtYW5jaG9yPSJtaWRkbGUiPjQwMDwvdGV4dD48cGF0aCBkPSJNOTk3LjAgMTMzVjU2MiIgc3Ryb2tlPSIjZTNlZWVjIiBzdHJva2Utd2lkdGg9IjEiIGZpbGw9Im5vbmUiIC8+PHRleHQgeD0iOTk3LjAiIHk9IjU4OSIgZmlsbD0iIzQ3NjM2YSIgZm9udC1zaXplPSIxNyIgZm9udC13ZWlnaHQ9IjQwMCIgdGV4dC1hbmNob3I9Im1pZGRsZSI+NDUwPC90ZXh0PjxwYXRoIGQ9Ik03OSAxMzNWNTYySDExMTYiIHN0cm9rZT0iI2E2YmZiZCIgc3Ryb2tlLXdpZHRoPSIxLjYiIGZpbGw9Im5vbmUiIC8+PHRleHQgeD0iNTk5IiB5PSI2MjEiIGZpbGw9IiMxMjNiNDAiIGZvbnQtc2l6ZT0iMTgiIGZvbnQtd2VpZ2h0PSI2MDAiIHRleHQtYW5jaG9yPSJtaWRkbGUiPk1lYW4gcGF5bWVudCBwZXIgdGFzaywgc2ltdWxhdGVkIG1pY3JvLUNOWSAgIOKGkjwvdGV4dD48cGF0aCBkPSJNMTI5LjY5MSA1MzYuODAzSDIwNC40NzJWMzkxLjE5MUgzMjMuODUyVjM4Mi4zNjZIMzM5Ljk1M1YzNjcuMzYzSDQyNS45MzRWMTc2LjUwM0g2NjIuNjY0VjE1OS44MTVIMTExNiIgc3Ryb2tlPSIjOGJiZWIwIiBzdHJva2Utd2lkdGg9IjIiIGZpbGw9Im5vbmUiIHN0cm9rZS1kYXNoYXJyYXk9IjYgNiIvPjxwYXRoIGQ9Ik0xMjkuNjkxIDUzNi44MDNMMTQ5IDUzNyIgc3Ryb2tlPSIjNmI5ZDkwIiBzdHJva2Utd2lkdGg9IjEuNiIgZmlsbD0ibm9uZSIgLz48cGF0aCBkPSJNMjA0LjQ3MiAzOTEuMTkxTDE4MyAzNjUiIHN0cm9rZT0iIzZiOWQ5MCIgc3Ryb2tlLXdpZHRoPSIxLjYiIGZpbGw9Im5vbmUiIC8+PHBhdGggZD0iTTIxNy42MzQgNDc5LjQ0MUwxOTcgNDg5IiBzdHJva2U9IiM5NmE4YmIiIHN0cm9rZS13aWR0aD0iMS42IiBmaWxsPSJub25lIiAvPjxwYXRoIGQ9Ik0yNDguMDc0IDQ5NC42ODRMMjc0IDUwNCIgc3Ryb2tlPSIjOTZhOGJiIiBzdHJva2Utd2lkdGg9IjEuNiIgZmlsbD0ibm9uZSIgLz48cGF0aCBkPSJNMzIzLjg1MiAzODIuMzY2TDM0MSA0MjciIHN0cm9rZT0iIzZiOWQ5MCIgc3Ryb2tlLXdpZHRoPSIxLjYiIGZpbGw9Im5vbmUiIC8+PHBhdGggZD0iTTMzOS45NTMgMzY3LjM2M0wzMjEgMzMwIiBzdHJva2U9IiM2YjlkOTAiIHN0cm9rZS13aWR0aD0iMS42IiBmaWxsPSJub25lIiAvPjxwYXRoIGQ9Ik0zNDcuMTIyIDM3MS4xMzRMMzg3IDM4MCIgc3Ryb2tlPSIjOTZhOGJiIiBzdHJva2Utd2lkdGg9IjEuNiIgZmlsbD0ibm9uZSIgLz48cGF0aCBkPSJNNDI1LjkzNCAxNzYuNTAzTDQwMCAxNzUiIHN0cm9rZT0iIzZiOWQ5MCIgc3Ryb2tlLXdpZHRoPSIxLjYiIGZpbGw9Im5vbmUiIC8+PHBhdGggZD0iTTUwMi44OTMgMjEwLjkyTDUzMCAyMzMiIHN0cm9rZT0iIzk2YThiYiIgc3Ryb2tlLXdpZHRoPSIxLjYiIGZpbGw9Im5vbmUiIC8+PHBhdGggZD0iTTY2Mi42NjQgMTU5LjgxNUw2ODEgMTY3IiBzdHJva2U9IiM2YjlkOTAiIHN0cm9rZS13aWR0aD0iMS42IiBmaWxsPSJub25lIiAvPjxwYXRoIGQ9Ik05MTUuMTkyIDUyMS4xNTlMODg4IDUyMiIgc3Ryb2tlPSIjOTZhOGJiIiBzdHJva2Utd2lkdGg9IjEuNiIgZmlsbD0ibm9uZSIgLz48cGF0aCBkPSJNOTMzLjg5MiAxODUuNjQ5TDkzNCAxNjYiIHN0cm9rZT0iIzk2YThiYiIgc3Ryb2tlLXdpZHRoPSIxLjYiIGZpbGw9Im5vbmUiIC8+PHBhdGggZD0iTTk2MS40MjggMzU0LjM2N0w4OTIgMzc4IiBzdHJva2U9IiM5NmE4YmIiIHN0cm9rZS13aWR0aD0iMS42IiBmaWxsPSJub25lIiAvPjxwYXRoIGQ9Ik05NjMuMDIzIDM1My40ODRMOTExIDMzNiIgc3Ryb2tlPSIjOTZhOGJiIiBzdHJva2Utd2lkdGg9IjEuNiIgZmlsbD0ibm9uZSIgLz48cGF0aCBkPSJNMTA1My4zNDUgMzQ4LjAyOUwxMDMwIDI5NSIgc3Ryb2tlPSIjOTZhOGJiIiBzdHJva2Utd2lkdGg9IjEuNiIgZmlsbD0ibm9uZSIgLz48ZyBkYXRhLW5hbWU9IkNBUCI+PHRpdGxlPkNBUCDCtyAxMDkuODggwrcgMzMuOTMlPC90aXRsZT48Y2lyY2xlIGN4PSIxMjkuNjkxIiBjeT0iNTM2LjgwMyIgcj0iNyIgZmlsbD0iIzAwNmE1OCIgc3Ryb2tlPSJ3aGl0ZSIgc3Ryb2tlLXdpZHRoPSIxLjciLz48dGV4dCB4PSIxNTUiIHk9IjU0NCIgZmlsbD0iIzAwNmE1OCIgZm9udC1zaXplPSIyMCIgZm9udC13ZWlnaHQ9IjcwMCIgdGV4dC1hbmNob3I9InN0YXJ0IiBzdHJva2U9IiNmNWZhZjkiIHN0cm9rZS13aWR0aD0iOCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIgcGFpbnQtb3JkZXI9InN0cm9rZSI+Q0FQPC90ZXh0PjwvZz48ZyBkYXRhLW5hbWU9IkJFU1QtUm91dGUiPjx0aXRsZT5CRVNULVJvdXRlIMK3IDEzOS4yMCDCtyA0Mi4xOCU8L3RpdGxlPjxjaXJjbGUgY3g9IjIwNC40NzIiIGN5PSIzOTEuMTkxIiByPSI3IiBmaWxsPSIjMDA2YTU4IiBzdHJva2U9IndoaXRlIiBzdHJva2Utd2lkdGg9IjEuNyIvPjx0ZXh0IHg9IjExNSIgeT0iMzU1IiBmaWxsPSIjMDA2YTU4IiBmb250LXNpemU9IjIwIiBmb250LXdlaWdodD0iNzAwIiB0ZXh0LWFuY2hvcj0ic3RhcnQiIHN0cm9rZT0iI2Y1ZmFmOSIgc3Ryb2tlLXdpZHRoPSI4IiBzdHJva2UtbGluZWpvaW49InJvdW5kIiBwYWludC1vcmRlcj0ic3Ryb2tlIj5CRVNULVJvdXRlPC90ZXh0PjwvZz48ZyBkYXRhLW5hbWU9IlBsYW4iPjx0aXRsZT5QbGFuIMK3IDE0NC4zNyDCtyAzNy4xOCU8L3RpdGxlPjxjaXJjbGUgY3g9IjIxNy42MzQiIGN5PSI0NzkuNDQxIiByPSI2IiBmaWxsPSIjNTA2OTg2IiBzdHJva2U9IndoaXRlIiBzdHJva2Utd2lkdGg9IjEuNyIvPjx0ZXh0IHg9IjE5MSIgeT0iNDc5IiBmaWxsPSIjMTIzYjQwIiBmb250LXNpemU9IjE4IiBmb250LXdlaWdodD0iNTAwIiB0ZXh0LWFuY2hvcj0iZW5kIiBzdHJva2U9IiNmNWZhZjkiIHN0cm9rZS13aWR0aD0iOCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIgcGFpbnQtb3JkZXI9InN0cm9rZSI+UGxhbjwvdGV4dD48L2c+PGcgZGF0YS1uYW1lPSJDTEVBUiI+PHRpdGxlPkNMRUFSIMK3IDE1Ni4zMCDCtyAzNi4zMiU8L3RpdGxlPjxjaXJjbGUgY3g9IjI0OC4wNzQiIGN5PSI0OTQuNjg0IiByPSI2IiBmaWxsPSIjNTA2OTg2IiBzdHJva2U9IndoaXRlIiBzdHJva2Utd2lkdGg9IjEuNyIvPjx0ZXh0IHg9IjI4MCIgeT0iNTExIiBmaWxsPSIjMTIzYjQwIiBmb250LXNpemU9IjE4IiBmb250LXdlaWdodD0iNTAwIiB0ZXh0LWFuY2hvcj0ic3RhcnQiIHN0cm9rZT0iI2Y1ZmFmOSIgc3Ryb2tlLXdpZHRoPSI4IiBzdHJva2UtbGluZWpvaW49InJvdW5kIiBwYWludC1vcmRlcj0ic3Ryb2tlIj5DTEVBUjwvdGV4dD48L2c+PGcgZGF0YS1uYW1lPSJEaXJlY3QiPjx0aXRsZT5EaXJlY3QgwrcgMTg2LjAyIMK3IDQyLjY4JTwvdGl0bGU+PGNpcmNsZSBjeD0iMzIzLjg1MiIgY3k9IjM4Mi4zNjYiIHI9IjciIGZpbGw9IiMwMDZhNTgiIHN0cm9rZT0id2hpdGUiIHN0cm9rZS13aWR0aD0iMS43Ii8+PHRleHQgeD0iMzQ3IiB5PSI0MzQiIGZpbGw9IiMwMDZhNTgiIGZvbnQtc2l6ZT0iMjAiIGZvbnQtd2VpZ2h0PSI3MDAiIHRleHQtYW5jaG9yPSJzdGFydCIgc3Ryb2tlPSIjZjVmYWY5IiBzdHJva2Utd2lkdGg9IjgiIHN0cm9rZS1saW5lam9pbj0icm91bmQiIHBhaW50LW9yZGVyPSJzdHJva2UiPkRpcmVjdDwvdGV4dD48L2c+PGcgZGF0YS1uYW1lPSJQSUxPVCI+PHRpdGxlPlBJTE9UIMK3IDE5Mi4zMyDCtyA0My41MyU8L3RpdGxlPjxjaXJjbGUgY3g9IjMzOS45NTMiIGN5PSIzNjcuMzYzIiByPSI3IiBmaWxsPSIjMDA2YTU4IiBzdHJva2U9IndoaXRlIiBzdHJva2Utd2lkdGg9IjEuNyIvPjx0ZXh0IHg9IjMxNSIgeT0iMzIwIiBmaWxsPSIjMDA2YTU4IiBmb250LXNpemU9IjIwIiBmb250LXdlaWdodD0iNzAwIiB0ZXh0LWFuY2hvcj0iZW5kIiBzdHJva2U9IiNmNWZhZjkiIHN0cm9rZS13aWR0aD0iOCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIgcGFpbnQtb3JkZXI9InN0cm9rZSI+UElMT1Q8L3RleHQ+PC9nPjxnIGRhdGEtbmFtZT0iQ0FSTCI+PHRpdGxlPkNBUkwgwrcgMTk1LjE1IMK3IDQzLjMyJTwvdGl0bGU+PGNpcmNsZSBjeD0iMzQ3LjEyMiIgY3k9IjM3MS4xMzQiIHI9IjUiIGZpbGw9IiM1MDY5ODYiIHN0cm9rZT0id2hpdGUiIHN0cm9rZS13aWR0aD0iMS43Ii8+PHRleHQgeD0iMzkzIiB5PSIzODciIGZpbGw9IiMxMjNiNDAiIGZvbnQtc2l6ZT0iMTgiIGZvbnQtd2VpZ2h0PSI1MDAiIHRleHQtYW5jaG9yPSJzdGFydCIgc3Ryb2tlPSIjZjVmYWY5IiBzdHJva2Utd2lkdGg9IjgiIHN0cm9rZS1saW5lam9pbj0icm91bmQiIHBhaW50LW9yZGVyPSJzdHJva2UiPkNBUkw8L3RleHQ+PC9nPjxnIGRhdGEtbmFtZT0iRHluYW1pYyI+PHRpdGxlPkR5bmFtaWMgKE91cnMpIMK3IDIyNi4wNSDCtyA1NC4zNSU8L3RpdGxlPjxwb2x5Z29uIHRyYW5zZm9ybT0idHJhbnNsYXRlKDQyNS45MzQgMTc2LjUwMykiIHBvaW50cz0iMCwtMTUgMy44OCwtNS4zNCAxNC4yNywtNC42NCA2LjI4LDIuMDQgOC44MiwxMi4xNCAwLDYuNiAtOC44MiwxMi4xNCAtNi4yOCwyLjA0IC0xNC4yNywtNC42NCAtMy44OCwtNS4zNCIgZmlsbD0iIzAwNmE1OCIgc3Ryb2tlPSJ3aGl0ZSIgc3Ryb2tlLXdpZHRoPSIxLjciIHN0cm9rZS1saW5lam9pbj0icm91bmQiLz48dGV4dCB4PSIzOTQiIHk9IjE2NSIgZmlsbD0iIzAwNmE1OCIgZm9udC1zaXplPSIyMCIgZm9udC13ZWlnaHQ9IjcwMCIgdGV4dC1hbmNob3I9ImVuZCIgc3Ryb2tlPSIjZjVmYWY5IiBzdHJva2Utd2lkdGg9IjgiIHN0cm9rZS1saW5lam9pbj0icm91bmQiIHBhaW50LW9yZGVyPSJzdHJva2UiPkR5bmFtaWMgKE91cnMpPC90ZXh0PjwvZz48ZyBkYXRhLW5hbWU9IlNvbG8iPjx0aXRsZT5Tb2xvIMK3IDI1Ni4yMyDCtyA1Mi40MCU8L3RpdGxlPjxjaXJjbGUgY3g9IjUwMi44OTMiIGN5PSIyMTAuOTIiIHI9IjYiIGZpbGw9IiM1MDY5ODYiIHN0cm9rZT0id2hpdGUiIHN0cm9rZS13aWR0aD0iMS43Ii8+PHRleHQgeD0iNTM2IiB5PSIyNDAiIGZpbGw9IiMxMjNiNDAiIGZvbnQtc2l6ZT0iMTgiIGZvbnQtd2VpZ2h0PSI1MDAiIHRleHQtYW5jaG9yPSJzdGFydCIgc3Ryb2tlPSIjZjVmYWY5IiBzdHJva2Utd2lkdGg9IjgiIHN0cm9rZS1saW5lam9pbj0icm91bmQiIHBhaW50LW9yZGVyPSJzdHJva2UiPlNvbG88L3RleHQ+PC9nPjxnIGRhdGEtbmFtZT0iTWFzUm91dGVyIj48dGl0bGU+TWFzUm91dGVyIMK3IDMxOC44OSDCtyA1NS4yOSU8L3RpdGxlPjxjaXJjbGUgY3g9IjY2Mi42NjQiIGN5PSIxNTkuODE1IiByPSI3IiBmaWxsPSIjMDA2YTU4IiBzdHJva2U9IndoaXRlIiBzdHJva2Utd2lkdGg9IjEuNyIvPjx0ZXh0IHg9IjY4NyIgeT0iMTU3IiBmaWxsPSIjMDA2YTU4IiBmb250LXNpemU9IjIwIiBmb250LXdlaWdodD0iNzAwIiB0ZXh0LWFuY2hvcj0ic3RhcnQiIHN0cm9rZT0iI2Y1ZmFmOSIgc3Ryb2tlLXdpZHRoPSI4IiBzdHJva2UtbGluZWpvaW49InJvdW5kIiBwYWludC1vcmRlcj0ic3Ryb2tlIj5NYXNSb3V0ZXI8L3RleHQ+PC9nPjxnIGRhdGEtbmFtZT0iUmVwZWF0Ij48dGl0bGU+UmVwZWF0IMK3IDQxNy45MiDCtyAzNC44MiU8L3RpdGxlPjxjaXJjbGUgY3g9IjkxNS4xOTIiIGN5PSI1MjEuMTU5IiByPSI2IiBmaWxsPSIjNTA2OTg2IiBzdHJva2U9IndoaXRlIiBzdHJva2Utd2lkdGg9IjEuNyIvPjx0ZXh0IHg9Ijg4MiIgeT0iNTI5IiBmaWxsPSIjMTIzYjQwIiBmb250LXNpemU9IjE4IiBmb250LXdlaWdodD0iNTAwIiB0ZXh0LWFuY2hvcj0iZW5kIiBzdHJva2U9IiNmNWZhZjkiIHN0cm9rZS13aWR0aD0iOCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIgcGFpbnQtb3JkZXI9InN0cm9rZSI+UmVwZWF0PC90ZXh0PjwvZz48ZyBkYXRhLW5hbWU9IkNhc2NhZGUgUm91dGluZyI+PHRpdGxlPkNhc2NhZGUgUm91dGluZyDCtyA0MjUuMjUgwrcgNTMuODMlPC90aXRsZT48Y2lyY2xlIGN4PSI5MzMuODkyIiBjeT0iMTg1LjY0OSIgcj0iNiIgZmlsbD0iIzUwNjk4NiIgc3Ryb2tlPSJ3aGl0ZSIgc3Ryb2tlLXdpZHRoPSIxLjciLz48dGV4dCB4PSI5MzQiIHk9IjE1NiIgZmlsbD0iIzEyM2I0MCIgZm9udC1zaXplPSIxOCIgZm9udC13ZWlnaHQ9IjUwMCIgdGV4dC1hbmNob3I9Im1pZGRsZSIgc3Ryb2tlPSIjZjVmYWY5IiBzdHJva2Utd2lkdGg9IjgiIHN0cm9rZS1saW5lam9pbj0icm91bmQiIHBhaW50LW9yZGVyPSJzdHJva2UiPkNhc2NhZGUgUm91dGluZzwvdGV4dD48L2c+PGcgZGF0YS1uYW1lPSJVbmlTY2FsZSI+PHRpdGxlPlVuaVNjYWxlIMK3IDQzNi4wNSDCtyA0NC4yNyU8L3RpdGxlPjxjaXJjbGUgY3g9Ijk2MS40MjgiIGN5PSIzNTQuMzY3IiByPSIzLjUiIGZpbGw9IiM1MDY5ODYiIHN0cm9rZT0id2hpdGUiIHN0cm9rZS13aWR0aD0iMS43Ii8+PHRleHQgeD0iODg2IiB5PSIzODUiIGZpbGw9IiMxMjNiNDAiIGZvbnQtc2l6ZT0iMTgiIGZvbnQtd2VpZ2h0PSI1MDAiIHRleHQtYW5jaG9yPSJlbmQiIHN0cm9rZT0iI2Y1ZmFmOSIgc3Ryb2tlLXdpZHRoPSI4IiBzdHJva2UtbGluZWpvaW49InJvdW5kIiBwYWludC1vcmRlcj0ic3Ryb2tlIj5VbmlTY2FsZTwvdGV4dD48L2c+PGcgZGF0YS1uYW1lPSJGaXhlZCI+PHRpdGxlPkZpeGVkIMK3IDQzNi42OCDCtyA0NC4zMiU8L3RpdGxlPjxjaXJjbGUgY3g9Ijk2My4wMjMiIGN5PSIzNTMuNDg0IiByPSI4IiBzdHJva2U9IiM1MDY5ODYiIHN0cm9rZS13aWR0aD0iMiIgZmlsbD0ibm9uZSIvPjx0ZXh0IHg9IjkwNSIgeT0iMzI2IiBmaWxsPSIjMTIzYjQwIiBmb250LXNpemU9IjE4IiBmb250LXdlaWdodD0iNTAwIiB0ZXh0LWFuY2hvcj0iZW5kIiBzdHJva2U9IiNmNWZhZjkiIHN0cm9rZS13aWR0aD0iOCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIgcGFpbnQtb3JkZXI9InN0cm9rZSI+Rml4ZWQ8L3RleHQ+PC9nPjxnIGRhdGEtbmFtZT0iU2VsZWN0LVRoZW4tRGVjb21wb3NlIj48dGl0bGU+U2VsZWN0LVRoZW4tRGVjb21wb3NlIMK3IDQ3Mi4xMCDCtyA0NC42MyU8L3RpdGxlPjxjaXJjbGUgY3g9IjEwNTMuMzQ1IiBjeT0iMzQ4LjAyOSIgcj0iNiIgZmlsbD0iIzUwNjk4NiIgc3Ryb2tlPSJ3aGl0ZSIgc3Ryb2tlLXdpZHRoPSIxLjciLz48dGV4dCB4PSIxMDkzIiB5PSIyODUiIGZpbGw9IiMxMjNiNDAiIGZvbnQtc2l6ZT0iMTgiIGZvbnQtd2VpZ2h0PSI1MDAiIHRleHQtYW5jaG9yPSJlbmQiIHN0cm9rZT0iI2Y1ZmFmOSIgc3Ryb2tlLXdpZHRoPSI4IiBzdHJva2UtbGluZWpvaW49InJvdW5kIiBwYWludC1vcmRlcj0ic3Ryb2tlIj5TZWxlY3QtVGhlbi1EZWNvbXBvc2U8L3RleHQ+PC9nPjxwYXRoIGQ9Ik0zMiA2MzhIMTEyOCIgc3Ryb2tlPSIjYzRkYmQ2IiBzdHJva2Utd2lkdGg9IjEiIGZpbGw9Im5vbmUiIC8+PHRleHQgeD0iMzIiIHk9IjY2MyIgZmlsbD0iIzQ3NjM2YSIgZm9udC1zaXplPSIxNiIgZm9udC13ZWlnaHQ9IjQwMCIgdGV4dC1hbmNob3I9InN0YXJ0Ij5TdGVwcyB1c2Ugb2JzZXJ2ZWQgZmVlcyBvbmx5LiBDQVAgc3VibWl0dGVkIG9uIDU2LjkxJSBvZiB0YXNrcy4gRml4ZWQgYW5kIFVuaVNjYWxlIG5lYXJseSBvdmVybGFwIChyaW5nIGFuZCBkb3QpLjwvdGV4dD48L2c+PC9zdmc+Cg=="></a></p>
+<p>Green identifies the six cost–accuracy Pareto frontier points <strong>among the 15 displayed methods</strong>. The frontier depends on which methods are included. Fees and calls cover all arrivals, including failures and abstentions. Submission means a final contract result was available. A missing submission earns zero. A paid first answer may survive a blocked follow-up.</p>
+<p><a href="results/index.html?lang=en#frontier">Filter by mean spending and submission</a> · <a href="data/fixed_service.csv">Plot data</a> · <a href="data/fixed_seeds.csv">Seed totals</a> · <a href="data/fixed_panels.csv">Split results</a> · <a href="data/fixed_intervals.csv">Paired intervals</a></p>
+<p><strong>Bold</strong> and <ins>underline</ins> mark the best and second-best values in each column, including ties. We average task results within each seed, then average the five paired seeds. Interpret costs and calls alongside submission rates.</p>
+<div class="scroll" tabindex="0"><table data-fixed="true">
+<thead>
+<tr>
+<th>Method</th>
+<th>Decision</th>
+<th align="right">Accuracy ↑</th>
+<th align="right">Fee per task ↓</th>
+<th align="right">Calls per task ↓</th>
+<th align="right">Submitted ↑</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Direct</td>
+<td>Always use Qwen3.5-27B directly</td>
+<td data-metric="Accuracy ↑" align="right">42.68%</td>
+<td data-metric="Fee ↓" align="right">186.02</td>
+<td data-metric="Calls ↓" align="right">1.00</td>
+<td data-metric="Submitted ↑" align="right"><strong>100.00%</strong></td>
+</tr>
+<tr>
+<td>Plan</td>
+<td>Plan and answer in one Qwen3-8B call</td>
+<td data-metric="Accuracy ↑" align="right">37.18%</td>
+<td data-metric="Fee ↓" align="right">144.37</td>
+<td data-metric="Calls ↓" align="right">1.00</td>
+<td data-metric="Submitted ↑" align="right"><strong>100.00%</strong></td>
+</tr>
+<tr>
+<td>Fixed</td>
+<td>Extract and synthesize with Qwen3.5-9B</td>
+<td data-metric="Accuracy ↑" align="right">44.32%</td>
+<td data-metric="Fee ↓" align="right">436.68</td>
+<td data-metric="Calls ↓" align="right">2.00</td>
+<td data-metric="Submitted ↑" align="right"><strong>100.00%</strong></td>
+</tr>
+<tr>
+<td>Repeat</td>
+<td>Pay for two samples and a final selection or revision</td>
+<td data-metric="Accuracy ↑" align="right">34.82%</td>
+<td data-metric="Fee ↓" align="right">417.92</td>
+<td data-metric="Calls ↓" align="right">3.00</td>
+<td data-metric="Submitted ↑" align="right"><strong>100.00%</strong></td>
+</tr>
+<tr>
+<td><a href="https://proceedings.mlr.press/v267/dekoninck25a.html">Cascade Routing</a></td>
+<td>Use correlated quality estimates to decide whether to ask again</td>
+<td data-metric="Accuracy ↑" align="right">53.83%</td>
+<td data-metric="Fee ↓" align="right">425.25</td>
+<td data-metric="Calls ↓" align="right">1.80</td>
+<td data-metric="Submitted ↑" align="right"><strong>100.00%</strong></td>
+</tr>
+<tr>
+<td><a href="https://proceedings.mlr.press/v267/ding25d.html">BEST-Route</a></td>
+<td>Choose a low-cost route likely to match the reference model</td>
+<td data-metric="Accuracy ↑" align="right">42.18%</td>
+<td data-metric="Fee ↓" align="right"><ins>139.20</ins></td>
+<td data-metric="Calls ↓" align="right">1.00</td>
+<td data-metric="Submitted ↑" align="right"><strong>100.00%</strong></td>
+</tr>
+<tr>
+<td><a href="https://aclanthology.org/2025.acl-long.757/">MasRouter</a></td>
+<td>Choose a workflow, then assign roles and models</td>
+<td data-metric="Accuracy ↑" align="right"><strong>55.29%</strong></td>
+<td data-metric="Fee ↓" align="right">318.89</td>
+<td data-metric="Calls ↓" align="right">1.56</td>
+<td data-metric="Submitted ↑" align="right"><ins>99.995%</ins></td>
+</tr>
+<tr>
+<td><a href="https://aclanthology.org/2026.emnlp-main.2214/">CARL</a></td>
+<td>Estimate gains from logged exploration and fall back to direct answers</td>
+<td data-metric="Accuracy ↑" align="right">43.32%</td>
+<td data-metric="Fee ↓" align="right">195.15</td>
+<td data-metric="Calls ↓" align="right">1.03</td>
+<td data-metric="Submitted ↑" align="right"><strong>100.00%</strong></td>
+</tr>
+<tr>
+<td><a href="https://aclanthology.org/2026.findings-emnlp.1275/">CAP</a></td>
+<td>Choose one of four protocols or abstain</td>
+<td data-metric="Accuracy ↑" align="right">33.93%</td>
+<td data-metric="Fee ↓" align="right"><strong>109.88</strong></td>
+<td data-metric="Calls ↓" align="right"><strong>0.69</strong></td>
+<td data-metric="Submitted ↑" align="right">56.91%</td>
+</tr>
+<tr>
+<td><a href="https://proceedings.mlr.press/v306/huang26bd.html">UniScale</a></td>
+<td>Learn a model and effort choice from selected actions</td>
+<td data-metric="Accuracy ↑" align="right">44.27%</td>
+<td data-metric="Fee ↓" align="right">436.05</td>
+<td data-metric="Calls ↓" align="right">2.00</td>
+<td data-metric="Submitted ↑" align="right"><strong>100.00%</strong></td>
+</tr>
+<tr>
+<td><a href="https://aclanthology.org/2025.emnlp-main.278/">Select-Then-Decompose</a></td>
+<td>Select a workflow and optionally switch after a paid single answer</td>
+<td data-metric="Accuracy ↑" align="right">44.63%</td>
+<td data-metric="Fee ↓" align="right">472.10</td>
+<td data-metric="Calls ↓" align="right">2.06</td>
+<td data-metric="Submitted ↑" align="right">99.66%</td>
+</tr>
+<tr>
+<td><a href="https://proceedings.mlr.press/v306/wan26p.html">CLEAR</a></td>
+<td>Use a shadow price to select one of three contracts or abstain</td>
+<td data-metric="Accuracy ↑" align="right">36.32%</td>
+<td data-metric="Fee ↓" align="right">156.30</td>
+<td data-metric="Calls ↓" align="right"><ins>0.89</ins></td>
+<td data-metric="Submitted ↑" align="right">89.39%</td>
+</tr>
+<tr>
+<td><a href="https://arxiv.org/abs/2508.21141">PILOT</a></td>
+<td>Initialize from prior responses and update on chosen direct answers</td>
+<td data-metric="Accuracy ↑" align="right">43.53%</td>
+<td data-metric="Fee ↓" align="right">192.33</td>
+<td data-metric="Calls ↓" align="right">1.00</td>
+<td data-metric="Submitted ↑" align="right"><strong>100.00%</strong></td>
+</tr>
+<tr>
+<td>Solo</td>
+<td>Forecast quality and cost for at most one order</td>
+<td data-metric="Accuracy ↑" align="right">52.40%</td>
+<td data-metric="Fee ↓" align="right">256.23</td>
+<td data-metric="Calls ↓" align="right">1.00</td>
+<td data-metric="Submitted ↑" align="right"><strong>100.00%</strong></td>
+</tr>
+<tr>
+<td>Dynamic (Ours)</td>
+<td>Weigh cost and quality for the first order, division of work and review</td>
+<td data-metric="Accuracy ↑" align="right"><ins>54.35%</ins></td>
+<td data-metric="Fee ↓" align="right">226.05</td>
+<td data-metric="Calls ↓" align="right">1.27</td>
+<td data-metric="Submitted ↑" align="right"><strong>100.00%</strong></td>
+</tr>
+</tbody></table></div>
+<p><strong>Two ways to spend less.</strong> CAP abstained on 1,895 tasks per seed and had one more task with no submission. Its mean fee was lowest, with just 56.91% submitted. Among buyers submitting on every task, BEST-Route cost the least at 139.20 per task. It could choose paid double sampling but used single orders throughout.</p>
+<p><strong>Where does Dynamic save?</strong> Relative to Solo, Dynamic gains <strong>1.95 percentage points</strong> in accuracy and saves <strong>30.18</strong> simulated micro-CNY per task, or 11.78%. In 10,000 paired resamples of material clusters and seeds, the 95% interval is 0.97 to 2.94 percentage points for accuracy gain and 25.50 to 34.65 for savings. These pointwise intervals do not adjust for comparisons across the full table.</p>
+<div class="scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th>Control</th>
+<th align="right">Accuracy</th>
+<th align="right">Fee per task</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Solo</td>
+<td align="right">52.40%</td>
+<td align="right">256.23</td>
+</tr>
+<tr>
+<td>Low-cost single order</td>
+<td align="right">50.67%</td>
+<td align="right">176.20</td>
+</tr>
+<tr>
+<td>Dynamic (Ours)</td>
+<td align="right">54.35%</td>
+<td align="right">226.05</td>
+</tr>
+</tbody></table></div>
+<p>Cheaper initial choices lower spending and accuracy. Allowing multiple orders with that initial policy recovers <strong>3.67 percentage points</strong> at an additional <strong>49.85</strong> per task. The middle row is a diagnostic outside the frontier. <a href="data/economy.csv">Single-order control</a></p>
+<p><strong>Where do the savings hold?</strong> Relative to Solo, Dynamic gains 2.59 percentage points on new materials and spends 41.05 less per task. On held-out sources it matches Solo’s accuracy and spends 48.07 less. On unseen combinations it gains 2.83 points and spends 5.82 more. Only the new-material split shows both higher mean accuracy and lower mean spending.</p>
+<h3 id="how-six-seats-compete">How six seats compete</h3>
+<p>In the public shared market, seat 0 runs your buyer. Seats 1, 3 and 5 buy direct answers from Qwen3.5-9B. Seat 2 uses Qwen3.5-27B and seat 4 uses Qwen3-8B. Each seat keeps a separate wallet. A shared seed sets round priority. Once a shop has sold two slots, it may reject further orders in that round. Match opponents, task order, seed and initial budget when comparing buyers.</p>
+<p><strong>How is a wallet scored?</strong> In the archived audited market each correct task earns one point only if every filled order complied. Even if the initial answer was correct, a breached paid review voids the point when discarded or missed by the auditor. Sum over 40 tasks. More openings measure market variation without adding independent materials.</p>
+<p><strong>Public replay and archived research use different conditions.</strong> The public <code>shared</code> track defaults to 12,000 micro-CNY per seat with full compliance. The chart uses the archived audited market. Six seats share supply and each handles 40 tasks. The standard wallet is 15,200 micro-CNY per seat. The other budgets are half and twice this amount. All 24 rotations reuse the same tasks.</p>
+<p><a class="figure-link" href="assets/wallet-en.svg" title="Open original figure"><img alt="Changes in wallet scores and fees for Dynamic versus Solo. The half-budget fee interval crosses zero." data-source="assets/wallet-en.svg" data-sha256="3bcff8aa95350c42bcd716ad2df22028fe723807759cbdbd18c5859d58d2bf77" src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIxMTYwIiBoZWlnaHQ9IjQ4NSIgdmlld0JveD0iMCAwIDExNjAgNDg1IiByb2xlPSJpbWciPjx0aXRsZT5Ib3cgZG8gcXVhbGl0eSBhbmQgc3BlbmRpbmcgY2hhbmdlIGFjcm9zcyB3YWxsZXQgc2l6ZXM/PC90aXRsZT48ZGVzYz5EeW5hbWljIChPdXJzKSBtaW51cyBTb2xvICAgLyAgIFNpeCBzZWF0cyAgIC8gICA0LDQwMCB0YXNrcyAgIC8gICAyNCByb3RhdGlvbnMgICAvICAgTWVhbnMgYW5kIHBhaXJlZCA5NSUgaW50ZXJ2YWxzPC9kZXNjPjxyZWN0IHdpZHRoPSIxMTYwIiBoZWlnaHQ9IjQ4NSIgcng9IjE2IiBmaWxsPSIjZjVmYWY5Ii8+PGcgZm9udC1mYW1pbHk9IkFyaWFsLCBQaW5nRmFuZyBTQywgTWljcm9zb2Z0IFlhSGVpLCBzYW5zLXNlcmlmIiBmb250LXZhcmlhbnQtbnVtZXJpYz0idGFidWxhci1udW1zIj48dGV4dCB4PSIzMiIgeT0iNDMiIGZvbnQtc2l6ZT0iMjgiIGZpbGw9IiMxMzNiNDAiIGZvbnQtd2VpZ2h0PSI3MDAiIHRleHQtYW5jaG9yPSJzdGFydCI+SG93IGRvIHF1YWxpdHkgYW5kIHNwZW5kaW5nIGNoYW5nZSBhY3Jvc3Mgd2FsbGV0IHNpemVzPzwvdGV4dD48dGV4dCB4PSIzMiIgeT0iNzciIGZvbnQtc2l6ZT0iMTgiIGZpbGw9IiM0OTY1NjkiIGZvbnQtd2VpZ2h0PSI0MDAiIHRleHQtYW5jaG9yPSJzdGFydCI+RHluYW1pYyAoT3VycykgbWludXMgU29sbyAgIC8gICBTaXggc2VhdHMgICAvICAgNCw0MDAgdGFza3MgICAvICAgMjQgcm90YXRpb25zICAgLyAgIE1lYW5zIGFuZCBwYWlyZWQgOTUlIGludGVydmFsczwvdGV4dD48cGF0aCBkPSJNMzIgOThMMTEyOCA5OCIgc3Ryb2tlPSIjZDRlNGUyIiBzdHJva2Utd2lkdGg9IjEiLz48dGV4dCB4PSIzNCIgeT0iMTM0IiBmb250LXNpemU9IjE4IiBmaWxsPSIjMTMzYjQwIiBmb250LXdlaWdodD0iNjAwIiB0ZXh0LWFuY2hvcj0ic3RhcnQiPlBlciBzZWF0PC90ZXh0Pjx0ZXh0IHg9IjM0IiB5PSIxNjMiIGZvbnQtc2l6ZT0iMTUiIGZpbGw9IiM0OTY1NjkiIGZvbnQtd2VpZ2h0PSI0MDAiIHRleHQtYW5jaG9yPSJzdGFydCI+bWljcm8tQ05ZPC90ZXh0Pjx0ZXh0IHg9IjM0IiB5PSIyMDYiIGZvbnQtc2l6ZT0iMTgiIGZpbGw9IiMxMzNiNDAiIGZvbnQtd2VpZ2h0PSI2MDAiIHRleHQtYW5jaG9yPSJzdGFydCI+SGFsZjwvdGV4dD48dGV4dCB4PSIzNCIgeT0iMjMwIiBmb250LXNpemU9IjE4IiBmaWxsPSIjNDk2NTY5IiBmb250LXdlaWdodD0iNDAwIiB0ZXh0LWFuY2hvcj0ic3RhcnQiPjcsNjAwPC90ZXh0Pjx0ZXh0IHg9IjM0IiB5PSIyODkiIGZvbnQtc2l6ZT0iMTgiIGZpbGw9IiMxMzNiNDAiIGZvbnQtd2VpZ2h0PSI2MDAiIHRleHQtYW5jaG9yPSJzdGFydCI+U3RhbmRhcmQ8L3RleHQ+PHRleHQgeD0iMzQiIHk9IjMxMyIgZm9udC1zaXplPSIxOCIgZmlsbD0iIzQ5NjU2OSIgZm9udC13ZWlnaHQ9IjQwMCIgdGV4dC1hbmNob3I9InN0YXJ0Ij4xNSwyMDA8L3RleHQ+PHRleHQgeD0iMzQiIHk9IjM3MiIgZm9udC1zaXplPSIxOCIgZmlsbD0iIzEzM2I0MCIgZm9udC13ZWlnaHQ9IjYwMCIgdGV4dC1hbmNob3I9InN0YXJ0Ij5Eb3VibGU8L3RleHQ+PHRleHQgeD0iMzQiIHk9IjM5NiIgZm9udC1zaXplPSIxOCIgZmlsbD0iIzQ5NjU2OSIgZm9udC13ZWlnaHQ9IjQwMCIgdGV4dC1hbmNob3I9InN0YXJ0Ij4zMCw0MDA8L3RleHQ+PHRleHQgeD0iNDA4LjUiIHk9IjEzNCIgZm9udC1zaXplPSIxOSIgZmlsbD0iIzEzM2I0MCIgZm9udC13ZWlnaHQ9IjYwMCIgdGV4dC1hbmNob3I9Im1pZGRsZSI+UXVhbGlmaWVkIGFuc3dlcnMgcGVyIDQwIHRhc2tzICAg4oaRPC90ZXh0Pjx0ZXh0IHg9IjIzOS4yNiIgeT0iMTY0IiBmb250LXNpemU9IjE2IiBmaWxsPSIjMTMzYjQwIiBmb250LXdlaWdodD0iNjAwIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIj4wPC90ZXh0PjxwYXRoIGQ9Ik0yMzkuMjYgMTczTDIzOS4yNiAzOTQiIHN0cm9rZT0iIzZiOTM5MiIgc3Ryb2tlLXdpZHRoPSIyIi8+PHRleHQgeD0iMzQwLjI5OSIgeT0iMTY0IiBmb250LXNpemU9IjE2IiBmaWxsPSIjNDk2NTY5IiBmb250LXdlaWdodD0iNDAwIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIj4xPC90ZXh0PjxwYXRoIGQ9Ik0zNDAuMjk5IDE3M0wzNDAuMjk5IDM5NCIgc3Ryb2tlPSIjZDhlNmUzIiBzdHJva2Utd2lkdGg9IjEiLz48dGV4dCB4PSI0NDEuMzM4IiB5PSIxNjQiIGZvbnQtc2l6ZT0iMTYiIGZpbGw9IiM0OTY1NjkiIGZvbnQtd2VpZ2h0PSI0MDAiIHRleHQtYW5jaG9yPSJtaWRkbGUiPjI8L3RleHQ+PHBhdGggZD0iTTQ0MS4zMzggMTczTDQ0MS4zMzggMzk0IiBzdHJva2U9IiNkOGU2ZTMiIHN0cm9rZS13aWR0aD0iMSIvPjx0ZXh0IHg9IjU0Mi4zNzciIHk9IjE2NCIgZm9udC1zaXplPSIxNiIgZmlsbD0iIzQ5NjU2OSIgZm9udC13ZWlnaHQ9IjQwMCIgdGV4dC1hbmNob3I9Im1pZGRsZSI+MzwvdGV4dD48cGF0aCBkPSJNNTQyLjM3NyAxNzNMNTQyLjM3NyAzOTQiIHN0cm9rZT0iI2Q4ZTZlMyIgc3Ryb2tlLXdpZHRoPSIxIi8+PHBhdGggZD0iTTQ3OC4yNTMgMjAxTDU1OS42NDIgMjAxIiBzdHJva2U9IiMwMDZjNWQiIHN0cm9rZS13aWR0aD0iMyIvPjxwYXRoIGQ9Ik00NzguMjUzIDE5NUw0NzguMjUzIDIwNyIgc3Ryb2tlPSIjMDA2YzVkIiBzdHJva2Utd2lkdGg9IjIiLz48cGF0aCBkPSJNNTU5LjY0MiAxOTVMNTU5LjY0MiAyMDciIHN0cm9rZT0iIzAwNmM1ZCIgc3Ryb2tlLXdpZHRoPSIyIi8+PGNpcmNsZSBjeD0iNTE5LjE2OCIgY3k9IjIwMSIgcj0iNyIgZmlsbD0iIzAwNmM1ZCIgc3Ryb2tlPSIjZmZmIiBzdHJva2Utd2lkdGg9IjEuNSIvPjxyZWN0IHg9IjI4Mi41IiB5PSIyMTMiIHdpZHRoPSIyNTIiIGhlaWdodD0iMjgiIGZpbGw9IiNmNWZhZjkiLz48dGV4dCB4PSI0MDguNSIgeT0iMjMzIiBmb250LXNpemU9IjE4IiBmaWxsPSIjMDA2YzVkIiBmb250LXdlaWdodD0iNjAwIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIj4rMi43NyAgIFsyLjM3LCAzLjE3XTwvdGV4dD48cGF0aCBkPSJNMjgxLjA1OSAyODRMMzcyLjA1OCAyODQiIHN0cm9rZT0iIzAwNmM1ZCIgc3Ryb2tlLXdpZHRoPSIzIi8+PHBhdGggZD0iTTI4MS4wNTkgMjc4TDI4MS4wNTkgMjkwIiBzdHJva2U9IiMwMDZjNWQiIHN0cm9rZS13aWR0aD0iMiIvPjxwYXRoIGQ9Ik0zNzIuMDU4IDI3OEwzNzIuMDU4IDI5MCIgc3Ryb2tlPSIjMDA2YzVkIiBzdHJva2Utd2lkdGg9IjIiLz48Y2lyY2xlIGN4PSIzMjYuNjI4IiBjeT0iMjg0IiByPSI3IiBmaWxsPSIjMDA2YzVkIiBzdHJva2U9IiNmZmYiIHN0cm9rZS13aWR0aD0iMS41Ii8+PHJlY3QgeD0iMjgyLjUiIHk9IjI5NiIgd2lkdGg9IjI1MiIgaGVpZ2h0PSIyOCIgZmlsbD0iI2Y1ZmFmOSIvPjx0ZXh0IHg9IjQwOC41IiB5PSIzMTYiIGZvbnQtc2l6ZT0iMTgiIGZpbGw9IiMwMDZjNWQiIGZvbnQtd2VpZ2h0PSI2MDAiIHRleHQtYW5jaG9yPSJtaWRkbGUiPiswLjg2ICAgWzAuNDEsIDEuMzFdPC90ZXh0PjxwYXRoIGQ9Ik0yODEuMDU5IDM2N0wzNzIuMDU4IDM2NyIgc3Ryb2tlPSIjMDA2YzVkIiBzdHJva2Utd2lkdGg9IjMiLz48cGF0aCBkPSJNMjgxLjA1OSAzNjFMMjgxLjA1OSAzNzMiIHN0cm9rZT0iIzAwNmM1ZCIgc3Ryb2tlLXdpZHRoPSIyIi8+PHBhdGggZD0iTTM3Mi4wNTggMzYxTDM3Mi4wNTggMzczIiBzdHJva2U9IiMwMDZjNWQiIHN0cm9rZS13aWR0aD0iMiIvPjxjaXJjbGUgY3g9IjMyNi42MjgiIGN5PSIzNjciIHI9IjciIGZpbGw9IiMwMDZjNWQiIHN0cm9rZT0iI2ZmZiIgc3Ryb2tlLXdpZHRoPSIxLjUiLz48cmVjdCB4PSIyODIuNSIgeT0iMzc5IiB3aWR0aD0iMjUyIiBoZWlnaHQ9IjI4IiBmaWxsPSIjZjVmYWY5Ii8+PHRleHQgeD0iNDA4LjUiIHk9IjM5OSIgZm9udC1zaXplPSIxOCIgZmlsbD0iIzAwNmM1ZCIgZm9udC13ZWlnaHQ9IjYwMCIgdGV4dC1hbmNob3I9Im1pZGRsZSI+KzAuODYgICBbMC40MSwgMS4zMV08L3RleHQ+PHRleHQgeD0iOTA4LjUiIHk9IjEzNCIgZm9udC1zaXplPSIxOSIgZmlsbD0iIzEzM2I0MCIgZm9udC13ZWlnaHQ9IjYwMCIgdGV4dC1hbmNob3I9Im1pZGRsZSI+RmVlIHBlciB0YXNrLCBzaW11bGF0ZWQgbWljcm8tQ05ZICAg4oaTPC90ZXh0Pjx0ZXh0IHg9Ijc2My44NTQiIHk9IjE2NCIgZm9udC1zaXplPSIxNiIgZmlsbD0iIzQ5NjU2OSIgZm9udC13ZWlnaHQ9IjQwMCIgdGV4dC1hbmNob3I9Im1pZGRsZSI+4oiSMzA8L3RleHQ+PHBhdGggZD0iTTc2My44NTQgMTczTDc2My44NTQgMzk0IiBzdHJva2U9IiNkOGU2ZTMiIHN0cm9rZS13aWR0aD0iMSIvPjx0ZXh0IHg9Ijg2My42MSIgeT0iMTY0IiBmb250LXNpemU9IjE2IiBmaWxsPSIjNDk2NTY5IiBmb250LXdlaWdodD0iNDAwIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIj7iiJIyMDwvdGV4dD48cGF0aCBkPSJNODYzLjYxIDE3M0w4NjMuNjEgMzk0IiBzdHJva2U9IiNkOGU2ZTMiIHN0cm9rZS13aWR0aD0iMSIvPjx0ZXh0IHg9Ijk2My4zNjYiIHk9IjE2NCIgZm9udC1zaXplPSIxNiIgZmlsbD0iIzQ5NjU2OSIgZm9udC13ZWlnaHQ9IjQwMCIgdGV4dC1hbmNob3I9Im1pZGRsZSI+4oiSMTA8L3RleHQ+PHBhdGggZD0iTTk2My4zNjYgMTczTDk2My4zNjYgMzk0IiBzdHJva2U9IiNkOGU2ZTMiIHN0cm9rZS13aWR0aD0iMSIvPjx0ZXh0IHg9IjEwNjMuMTIyIiB5PSIxNjQiIGZvbnQtc2l6ZT0iMTYiIGZpbGw9IiMxMzNiNDAiIGZvbnQtd2VpZ2h0PSI2MDAiIHRleHQtYW5jaG9yPSJtaWRkbGUiPjA8L3RleHQ+PHBhdGggZD0iTTEwNjMuMTIyIDE3M0wxMDYzLjEyMiAzOTQiIHN0cm9rZT0iIzZiOTM5MiIgc3Ryb2tlLXdpZHRoPSIyIi8+PHBhdGggZD0iTTEwMTAuNjkyIDIwMUwxMDgwLjQxOCAyMDEiIHN0cm9rZT0iIzJiNWQ4YiIgc3Ryb2tlLXdpZHRoPSIzIi8+PHBhdGggZD0iTTEwMTAuNjkyIDE5NUwxMDEwLjY5MiAyMDciIHN0cm9rZT0iIzJiNWQ4YiIgc3Ryb2tlLXdpZHRoPSIyIi8+PHBhdGggZD0iTTEwODAuNDE4IDE5NUwxMDgwLjQxOCAyMDciIHN0cm9rZT0iIzJiNWQ4YiIgc3Ryb2tlLXdpZHRoPSIyIi8+PGNpcmNsZSBjeD0iMTA0NS41MTkiIGN5PSIyMDEiIHI9IjciIGZpbGw9IiMyYjVkOGIiIHN0cm9rZT0iI2ZmZiIgc3Ryb2tlLXdpZHRoPSIxLjUiLz48cmVjdCB4PSI3ODIuNSIgeT0iMjEzIiB3aWR0aD0iMjUyIiBoZWlnaHQ9IjI4IiBmaWxsPSIjZjVmYWY5Ii8+PHRleHQgeD0iOTA4LjUiIHk9IjIzMyIgZm9udC1zaXplPSIxOCIgZmlsbD0iIzJiNWQ4YiIgZm9udC13ZWlnaHQ9IjYwMCIgdGV4dC1hbmNob3I9Im1pZGRsZSI+4oiSMS43NiAgIFviiJI1LjI2LCAxLjczXTwvdGV4dD48cGF0aCBkPSJNNzQwLjYwNCAyODRMODM2LjQ1IDI4NCIgc3Ryb2tlPSIjMmI1ZDhiIiBzdHJva2Utd2lkdGg9IjMiLz48cGF0aCBkPSJNNzQwLjYwNCAyNzhMNzQwLjYwNCAyOTAiIHN0cm9rZT0iIzJiNWQ4YiIgc3Ryb2tlLXdpZHRoPSIyIi8+PHBhdGggZD0iTTgzNi40NSAyNzhMODM2LjQ1IDI5MCIgc3Ryb2tlPSIjMmI1ZDhiIiBzdHJva2Utd2lkdGg9IjIiLz48Y2lyY2xlIGN4PSI3ODguODMyIiBjeT0iMjg0IiByPSI3IiBmaWxsPSIjMmI1ZDhiIiBzdHJva2U9IiNmZmYiIHN0cm9rZS13aWR0aD0iMS41Ii8+PHJlY3QgeD0iNzgyLjUiIHk9IjI5NiIgd2lkdGg9IjI1MiIgaGVpZ2h0PSIyOCIgZmlsbD0iI2Y1ZmFmOSIvPjx0ZXh0IHg9IjkwOC41IiB5PSIzMTYiIGZvbnQtc2l6ZT0iMTgiIGZpbGw9IiMyYjVkOGIiIGZvbnQtd2VpZ2h0PSI2MDAiIHRleHQtYW5jaG9yPSJtaWRkbGUiPuKIkjI3LjUwICAgW+KIkjMyLjMzLCDiiJIyMi43Ml08L3RleHQ+PHBhdGggZD0iTTc0MC42MDQgMzY3TDgzNi40NSAzNjciIHN0cm9rZT0iIzJiNWQ4YiIgc3Ryb2tlLXdpZHRoPSIzIi8+PHBhdGggZD0iTTc0MC42MDQgMzYxTDc0MC42MDQgMzczIiBzdHJva2U9IiMyYjVkOGIiIHN0cm9rZS13aWR0aD0iMiIvPjxwYXRoIGQ9Ik04MzYuNDUgMzYxTDgzNi40NSAzNzMiIHN0cm9rZT0iIzJiNWQ4YiIgc3Ryb2tlLXdpZHRoPSIyIi8+PGNpcmNsZSBjeD0iNzg4LjgzMiIgY3k9IjM2NyIgcj0iNyIgZmlsbD0iIzJiNWQ4YiIgc3Ryb2tlPSIjZmZmIiBzdHJva2Utd2lkdGg9IjEuNSIvPjxyZWN0IHg9Ijc4Mi41IiB5PSIzNzkiIHdpZHRoPSIyNTIiIGhlaWdodD0iMjgiIGZpbGw9IiNmNWZhZjkiLz48dGV4dCB4PSI5MDguNSIgeT0iMzk5IiBmb250LXNpemU9IjE4IiBmaWxsPSIjMmI1ZDhiIiBmb250LXdlaWdodD0iNjAwIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIj7iiJIyNy41MCAgIFviiJIzMi4zMywg4oiSMjIuNzJdPC90ZXh0PjxwYXRoIGQ9Ik0zMiA0MjJMMTEyOCA0MjIiIHN0cm9rZT0iI2Q0ZTRlMiIgc3Ryb2tlLXdpZHRoPSIxIi8+PHRleHQgeD0iMzIiIHk9IjQ1MSIgZm9udC1zaXplPSIxNyIgZmlsbD0iIzEzM2I0MCIgZm9udC13ZWlnaHQ9IjUwMCIgdGV4dC1hbmNob3I9InN0YXJ0Ij5BdCBoYWxmIGJ1ZGdldCwgdGhlIGZlZSBpbnRlcnZhbCBjcm9zc2VzIHplcm8uIFN0YW5kYXJkIGFuZCBkb3VibGUgYnVkZ2V0cyBoYXZlIGlkZW50aWNhbCBwYWlyZWQgZXN0aW1hdGVzLjwvdGV4dD48dGV4dCB4PSIzMiIgeT0iNDc1IiBmb250LXNpemU9IjE2IiBmaWxsPSIjNDk2NTY5IiBmb250LXdlaWdodD0iNDAwIiB0ZXh0LWFuY2hvcj0ic3RhcnQiPkF0IHN0YW5kYXJkIGJ1ZGdldCwgdGhlIGFkanVzdGVkIGpvaW50IHRlc3QgZm9yIHF1YWxpdHkgYW5kIHNhdmluZ3MgZ2l2ZXMgcCA9IDAuMDU4LjwvdGV4dD48L2c+PC9zdmc+Cg=="></a></p>
+<p>At standard budget, Dynamic gains 0.86 qualified answers per 40 tasks and saves 27.50 micro-CNY per task relative to Solo. At half budget, it gains 2.77 and saves 1.76, with a 95% interval of −5.26 to +1.73 for the fee difference. The standard-budget joint test of quality, spending and safeguards including compliance gives p ≈ 0.058 after adjustment for four exploratory comparisons. This misses the 0.05 threshold. The six additional adaptations were evaluated under fixed service only. <a href="data/wallet.csv">Paired intervals</a> · <a href="data/economic.csv">Joint test</a> · <a href="examples/wallet_figure.py">Plot script</a></p>
+<h3 id="transfer-and-memory">Transfer and memory</h3>
+<p><strong>Static mixing and chained training differ in what each batch contains.</strong> Both use 3,200 training slots, eight exposures per item and 640 updates. Static mixing draws five tasks from each of eight domains in every batch. The operation-based chain divides tasks into eight groups by operation mix. For seven passes it runs ten consecutive batches per group before switching. Both schedules share the final 80 mixed batches. The buyer retains its parameters and optimizer state across switches.</p>
+<p><strong>Does the order of experience matter?</strong> A buyer that trains on consecutive batches of financial reports might learn which service handles numerical checks well. It might also remember what worked on one familiar question. We probe these possibilities separately. A separate buyer predictor chooses contracts by predicted quality on 2,000 of the 4,400 evaluation tasks. This probe and the paid procurement comparison have different objectives.</p>
+<p><a class="figure-link" href="assets/learning-en.svg" title="Open original figure"><img alt="Four training schedules. Static mixing has the highest mean accuracy on new materials. Operation-based chains have the smallest item-specific effect." data-source="assets/learning-en.svg" data-sha256="f78817548ecea0314bee196931eb9ec44087458b7c33e958a69744a73ed6ddd7" src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIxMTQwIiBoZWlnaHQ9IjUwNiIgdmlld0JveD0iMCAwIDExNDAgNTA2IiByb2xlPSJpbWciPjx0aXRsZT5NZW1vcnkgYW5kIGdlbmVyYWxpemF0aW9uIHVuZGVyIGNoYWluZWQgdHJhaW5pbmcgYW5kIHN0YXRpYyBtaXhpbmc8L3RpdGxlPjxyZWN0IHdpZHRoPSIxMTQwIiBoZWlnaHQ9IjUwNiIgZmlsbD0iI2Y3ZmFmOSIgcng9IjE2Ii8+PGcgZm9udC1mYW1pbHk9IkFyaWFsLCBQaW5nRmFuZyBTQywgc2Fucy1zZXJpZiIgZmlsbD0iIzE1M2I0MiI+PHRleHQgeD0iMzIiIHk9IjQzIiBmaWxsPSIjMTUzYjQyIiBmb250LXNpemU9IjI4IiBmb250LXdlaWdodD0iNzAwIiB0ZXh0LWFuY2hvcj0ic3RhcnQiPk1lbW9yeSBhbmQgZ2VuZXJhbGl6YXRpb24gdW5kZXIgY2hhaW5lZCB0cmFpbmluZyBhbmQgc3RhdGljIG1peGluZzwvdGV4dD48dGV4dCB4PSIzMiIgeT0iNzciIGZpbGw9IiM0NTY0NmIiIGZvbnQtc2l6ZT0iMTgiIGZvbnQtd2VpZ2h0PSI0MDAiIHRleHQtYW5jaG9yPSJzdGFydCI+Qm90aCBwYW5lbHMgdXNlIHN0YXRpYyBtaXhpbmcgYXMgemVybyAgIC8gICBTYW1lIHRhc2tzICAgLyAgIDggZXhwb3N1cmVzIHBlciB0YXNrICAgLyAgIDY0MCB1cGRhdGVzICAgLyAgIDUgcGFpcmVkIHNlZWRzPC90ZXh0PjxwYXRoIGQ9Ik0zMiwxMDAgTDExMDgsMTAwIiBzdHJva2U9IiNjNWQ4ZDciIHN0cm9rZS13aWR0aD0iMSIvPjx0ZXh0IHg9IjMyIiB5PSIxNDMiIGZpbGw9IiM0NTY0NmIiIGZvbnQtc2l6ZT0iMTgiIGZvbnQtd2VpZ2h0PSI2MDAiIHRleHQtYW5jaG9yPSJzdGFydCI+U2NoZWR1bGU8L3RleHQ+PHRleHQgeD0iMzcwIiB5PSIxNDMiIGZpbGw9IiMwMDZlNjkiIGZvbnQtc2l6ZT0iMjMiIGZvbnQtd2VpZ2h0PSI3MDAiIHRleHQtYW5jaG9yPSJtaWRkbGUiPk1lbW9yaXphdGlvbjwvdGV4dD48dGV4dCB4PSI4MjUiIHk9IjE0MyIgZmlsbD0iI2FkNDgyNyIgZm9udC1zaXplPSIyMyIgZm9udC13ZWlnaHQ9IjcwMCIgdGV4dC1hbmNob3I9Im1pZGRsZSI+R2VuZXJhbGl6YXRpb248L3RleHQ+PHBhdGggZD0iTTI1MS44NTE4NTE4NTE4NTE4NSwxNjYgTDI1MS44NTE4NTE4NTE4NTE4NSw0MTAiIHN0cm9rZT0iI2Q3ZTRlMiIgc3Ryb2tlLXdpZHRoPSIxIi8+PHRleHQgeD0iMjUxLjg1MTg1MTg1MTg1MTg1IiB5PSI0MzUiIGZpbGw9IiM0NTY0NmIiIGZvbnQtc2l6ZT0iMTUiIGZvbnQtd2VpZ2h0PSI0MDAiIHRleHQtYW5jaG9yPSJtaWRkbGUiPi00MDwvdGV4dD48cGF0aCBkPSJNMzA1LjU1NTU1NTU1NTU1NTU0LDE2NiBMMzA1LjU1NTU1NTU1NTU1NTU0LDQxMCIgc3Ryb2tlPSIjZDdlNGUyIiBzdHJva2Utd2lkdGg9IjEiLz48dGV4dCB4PSIzMDUuNTU1NTU1NTU1NTU1NTQiIHk9IjQzNSIgZmlsbD0iIzQ1NjQ2YiIgZm9udC1zaXplPSIxNSIgZm9udC13ZWlnaHQ9IjQwMCIgdGV4dC1hbmNob3I9Im1pZGRsZSI+LTMwPC90ZXh0PjxwYXRoIGQ9Ik0zNTkuMjU5MjU5MjU5MjU5MjQsMTY2IEwzNTkuMjU5MjU5MjU5MjU5MjQsNDEwIiBzdHJva2U9IiNkN2U0ZTIiIHN0cm9rZS13aWR0aD0iMSIvPjx0ZXh0IHg9IjM1OS4yNTkyNTkyNTkyNTkyNCIgeT0iNDM1IiBmaWxsPSIjNDU2NDZiIiBmb250LXNpemU9IjE1IiBmb250LXdlaWdodD0iNDAwIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIj4tMjA8L3RleHQ+PHBhdGggZD0iTTQxMi45NjI5NjI5NjI5NjI5MywxNjYgTDQxMi45NjI5NjI5NjI5NjI5Myw0MTAiIHN0cm9rZT0iI2Q3ZTRlMiIgc3Ryb2tlLXdpZHRoPSIxIi8+PHRleHQgeD0iNDEyLjk2Mjk2Mjk2Mjk2MjkzIiB5PSI0MzUiIGZpbGw9IiM0NTY0NmIiIGZvbnQtc2l6ZT0iMTUiIGZvbnQtd2VpZ2h0PSI0MDAiIHRleHQtYW5jaG9yPSJtaWRkbGUiPi0xMDwvdGV4dD48cGF0aCBkPSJNNDY2LjY2NjY2NjY2NjY2NjcsMTY2IEw0NjYuNjY2NjY2NjY2NjY2Nyw0MTAiIHN0cm9rZT0iIzUzNzc3YiIgc3Ryb2tlLXdpZHRoPSIyIi8+PHRleHQgeD0iNDY2LjY2NjY2NjY2NjY2NjciIHk9IjQzNSIgZmlsbD0iIzQ1NjQ2YiIgZm9udC1zaXplPSIxNSIgZm9udC13ZWlnaHQ9IjQwMCIgdGV4dC1hbmNob3I9Im1pZGRsZSI+MDwvdGV4dD48cGF0aCBkPSJNNTA5LjYyOTYyOTYyOTYyOTYsMTY2IEw1MDkuNjI5NjI5NjI5NjI5Niw0MTAiIHN0cm9rZT0iI2Q3ZTRlMiIgc3Ryb2tlLXdpZHRoPSIxIi8+PHRleHQgeD0iNTA5LjYyOTYyOTYyOTYyOTYiIHk9IjQzNSIgZmlsbD0iIzQ1NjQ2YiIgZm9udC1zaXplPSIxNSIgZm9udC13ZWlnaHQ9IjQwMCIgdGV4dC1hbmNob3I9Im1pZGRsZSI+ODwvdGV4dD48cGF0aCBkPSJNNjg5LjY2NjY2NjY2NjY2NjYsMTY2IEw2ODkuNjY2NjY2NjY2NjY2Niw0MTAiIHN0cm9rZT0iI2Q3ZTRlMiIgc3Ryb2tlLXdpZHRoPSIxIi8+PHRleHQgeD0iNjg5LjY2NjY2NjY2NjY2NjYiIHk9IjQzNSIgZmlsbD0iIzQ1NjQ2YiIgZm9udC1zaXplPSIxNSIgZm9udC13ZWlnaHQ9IjQwMCIgdGV4dC1hbmNob3I9Im1pZGRsZSI+LTEuMjwvdGV4dD48cGF0aCBkPSJNNzY3LjAsMTY2IEw3NjcuMCw0MTAiIHN0cm9rZT0iI2Q3ZTRlMiIgc3Ryb2tlLXdpZHRoPSIxIi8+PHRleHQgeD0iNzY3LjAiIHk9IjQzNSIgZmlsbD0iIzQ1NjQ2YiIgZm9udC1zaXplPSIxNSIgZm9udC13ZWlnaHQ9IjQwMCIgdGV4dC1hbmNob3I9Im1pZGRsZSI+LTAuODwvdGV4dD48cGF0aCBkPSJNODQ0LjMzMzMzMzMzMzMzMzQsMTY2IEw4NDQuMzMzMzMzMzMzMzMzNCw0MTAiIHN0cm9rZT0iI2Q3ZTRlMiIgc3Ryb2tlLXdpZHRoPSIxIi8+PHRleHQgeD0iODQ0LjMzMzMzMzMzMzMzMzQiIHk9IjQzNSIgZmlsbD0iIzQ1NjQ2YiIgZm9udC1zaXplPSIxNSIgZm9udC13ZWlnaHQ9IjQwMCIgdGV4dC1hbmNob3I9Im1pZGRsZSI+LTAuNDwvdGV4dD48cGF0aCBkPSJNOTIxLjY2NjY2NjY2NjY2NjcsMTY2IEw5MjEuNjY2NjY2NjY2NjY2Nyw0MTAiIHN0cm9rZT0iIzUzNzc3YiIgc3Ryb2tlLXdpZHRoPSIyIi8+PHRleHQgeD0iOTIxLjY2NjY2NjY2NjY2NjciIHk9IjQzNSIgZmlsbD0iIzQ1NjQ2YiIgZm9udC1zaXplPSIxNSIgZm9udC13ZWlnaHQ9IjQwMCIgdGV4dC1hbmNob3I9Im1pZGRsZSI+MDwvdGV4dD48cGF0aCBkPSJNOTYwLjMzMzMzMzMzMzMzMzMsMTY2IEw5NjAuMzMzMzMzMzMzMzMzMyw0MTAiIHN0cm9rZT0iI2Q3ZTRlMiIgc3Ryb2tlLXdpZHRoPSIxIi8+PHRleHQgeD0iOTYwLjMzMzMzMzMzMzMzMzMiIHk9IjQzNSIgZmlsbD0iIzQ1NjQ2YiIgZm9udC1zaXplPSIxNSIgZm9udC13ZWlnaHQ9IjQwMCIgdGV4dC1hbmNob3I9Im1pZGRsZSI+MC4yPC90ZXh0Pjx0ZXh0IHg9IjMyIiB5PSIxOTkiIGZpbGw9IiMxNTNiNDIiIGZvbnQtc2l6ZT0iMTgiIGZvbnQtd2VpZ2h0PSI2MDAiIHRleHQtYW5jaG9yPSJzdGFydCI+U3RhdGljIG1peGluZzwvdGV4dD48cGF0aCBkPSJNNDY2LjY2NjY2NjY2NjY2NjcgMTg1bDggOCAtOCA4IC04IC04WiIgZmlsbD0iIzAwNmU2OSIvPjx0ZXh0IHg9IjYyMyIgeT0iMTk5IiBmaWxsPSIjMDA2ZTY5IiBmb250LXNpemU9IjE2IiBmb250LXdlaWdodD0iNzAwIiB0ZXh0LWFuY2hvcj0iZW5kIj4wLjAwJTwvdGV4dD48cGF0aCBkPSJNOTIxLjY2NjY2NjY2NjY2NjcgMTg1bDggOCAtOCA4IC04IC04WiIgZmlsbD0iI2FkNDgyNyIvPjx0ZXh0IHg9IjExMDgiIHk9IjE5OSIgZmlsbD0iI2FkNDgyNyIgZm9udC1zaXplPSIxNiIgZm9udC13ZWlnaHQ9IjcwMCIgdGV4dC1hbmNob3I9ImVuZCI+MC4wMCBwcDwvdGV4dD48dGV4dCB4PSIzMiIgeT0iMjYyIiBmaWxsPSIjMTUzYjQyIiBmb250LXNpemU9IjE4IiBmb250LXdlaWdodD0iNDAwIiB0ZXh0LWFuY2hvcj0ic3RhcnQiPk9wZXJhdGlvbiBjaGFpbjwvdGV4dD48Y2lyY2xlIGN4PSIyNjAuODc4MDMzMzk1MTI5IiBjeT0iMjQyIiByPSI0LjUiIGZpbGw9IndoaXRlIiBzdHJva2U9IiMwMDZlNjkiIHN0cm9rZS13aWR0aD0iMiIvPjxjaXJjbGUgY3g9IjI2Ni4yMDg4OTQwMzYwMDU3NCIgY3k9IjI2NiIgcj0iNC41IiBmaWxsPSJ3aGl0ZSIgc3Ryb2tlPSIjMDA2ZTY5IiBzdHJva2Utd2lkdGg9IjIiLz48Y2lyY2xlIGN4PSIyNDkuOTU5NTUzODk0NDcyMyIgY3k9IjI0OSIgcj0iNC41IiBmaWxsPSJ3aGl0ZSIgc3Ryb2tlPSIjMDA2ZTY5IiBzdHJva2Utd2lkdGg9IjIiLz48Y2lyY2xlIGN4PSIyNjYuNzUzMzM3OTU4MTg0MjYiIGN5PSIyNzIiIHI9IjQuNSIgZmlsbD0id2hpdGUiIHN0cm9rZT0iIzAwNmU2OSIgc3Ryb2tlLXdpZHRoPSIyIi8+PGNpcmNsZSBjeD0iMjY1LjM4Nzc3MDkwMjA2MjciIGN5PSIyNjEiIHI9IjQuNSIgZmlsbD0id2hpdGUiIHN0cm9rZT0iIzAwNmU2OSIgc3Ryb2tlLXdpZHRoPSIyIi8+PHBhdGggZD0iTTI2MS43MzMwMDA0NTQzNDkyIDI0OGw4IDggLTggOCAtOCAtOFoiIGZpbGw9IiMwMDZlNjkiLz48dGV4dCB4PSI2MjMiIHk9IjI2MiIgZmlsbD0iIzAwNmU2OSIgZm9udC1zaXplPSIxNiIgZm9udC13ZWlnaHQ9IjcwMCIgdGV4dC1hbmNob3I9ImVuZCI+LTM4LjE2JTwvdGV4dD48Y2lyY2xlIGN4PSI4NjMuMDYyNTAwMDAwMDEzNCIgY3k9IjI0MiIgcj0iNC41IiBmaWxsPSJ3aGl0ZSIgc3Ryb2tlPSIjYWQ0ODI3IiBzdHJva2Utd2lkdGg9IjIiLz48Y2lyY2xlIGN4PSI5NDQuOTE1MDAwMDAwMDAxMSIgY3k9IjI2NiIgcj0iNC41IiBmaWxsPSJ3aGl0ZSIgc3Ryb2tlPSIjYWQ0ODI3IiBzdHJva2Utd2lkdGg9IjIiLz48Y2lyY2xlIGN4PSI4OTkuMDgyOTE2NjY2NjY0OSIgY3k9IjI0OSIgcj0iNC41IiBmaWxsPSJ3aGl0ZSIgc3Ryb2tlPSIjYWQ0ODI3IiBzdHJva2Utd2lkdGg9IjIiLz48Y2lyY2xlIGN4PSI4NTkuNTk0NTgzMzMzMzM1NCIgY3k9IjI3MiIgcj0iNC41IiBmaWxsPSJ3aGl0ZSIgc3Ryb2tlPSIjYWQ0ODI3IiBzdHJva2Utd2lkdGg9IjIiLz48Y2lyY2xlIGN4PSI4ODIuNjk3OTE2NjY2NjgxNSIgY3k9IjI2MSIgcj0iNC41IiBmaWxsPSJ3aGl0ZSIgc3Ryb2tlPSIjYWQ0ODI3IiBzdHJva2Utd2lkdGg9IjIiLz48cGF0aCBkPSJNODg5Ljg3MDU4MzMzMzMzOTMgMjQ4bDggOCAtOCA4IC04IC04WiIgZmlsbD0iI2FkNDgyNyIvPjx0ZXh0IHg9IjExMDgiIHk9IjI2MiIgZmlsbD0iI2FkNDgyNyIgZm9udC1zaXplPSIxNiIgZm9udC13ZWlnaHQ9IjcwMCIgdGV4dC1hbmNob3I9ImVuZCI+LTAuMTYgcHA8L3RleHQ+PHRleHQgeD0iMzIiIHk9IjMyNSIgZmlsbD0iIzE1M2I0MiIgZm9udC1zaXplPSIxOCIgZm9udC13ZWlnaHQ9IjQwMCIgdGV4dC1hbmNob3I9InN0YXJ0Ij5EaXNwZXJzZWQgc2hvcnQgYmxvY2tzPC90ZXh0PjxjaXJjbGUgY3g9IjM0My4zOTU1MTM5Nzg1MzA4NiIgY3k9IjMwNSIgcj0iNC41IiBmaWxsPSJ3aGl0ZSIgc3Ryb2tlPSIjMDA2ZTY5IiBzdHJva2Utd2lkdGg9IjIiLz48Y2lyY2xlIGN4PSIzNDQuNjE5ODMzMDk3MTk5OCIgY3k9IjMyOSIgcj0iNC41IiBmaWxsPSJ3aGl0ZSIgc3Ryb2tlPSIjMDA2ZTY5IiBzdHJva2Utd2lkdGg9IjIiLz48Y2lyY2xlIGN4PSIyOTguODgxNTc4ODc3OTk2NSIgY3k9IjMxMiIgcj0iNC41IiBmaWxsPSJ3aGl0ZSIgc3Ryb2tlPSIjMDA2ZTY5IiBzdHJva2Utd2lkdGg9IjIiLz48Y2lyY2xlIGN4PSIzMDQuNDc1NTI1NDc3MTcwNyIgY3k9IjMzNSIgcj0iNC41IiBmaWxsPSJ3aGl0ZSIgc3Ryb2tlPSIjMDA2ZTY5IiBzdHJva2Utd2lkdGg9IjIiLz48Y2lyY2xlIGN4PSIzMzYuMjgwNDI1ODcwNzc4MjMiIGN5PSIzMjQiIHI9IjQuNSIgZmlsbD0id2hpdGUiIHN0cm9rZT0iIzAwNmU2OSIgc3Ryb2tlLXdpZHRoPSIyIi8+PHBhdGggZD0iTTMyNS4wNzAwNTg2MjE4NzYzNCAzMTFsOCA4IC04IDggLTggLThaIiBmaWxsPSIjMDA2ZTY5Ii8+PHRleHQgeD0iNjIzIiB5PSIzMjUiIGZpbGw9IiMwMDZlNjkiIGZvbnQtc2l6ZT0iMTYiIGZvbnQtd2VpZ2h0PSI3MDAiIHRleHQtYW5jaG9yPSJlbmQiPi0yNi4zNyU8L3RleHQ+PGNpcmNsZSBjeD0iODExLjU5OTU4MzMzMzM0NjYiIGN5PSIzMDUiIHI9IjQuNSIgZmlsbD0id2hpdGUiIHN0cm9rZT0iI2FkNDgyNyIgc3Ryb2tlLXdpZHRoPSIyIi8+PGNpcmNsZSBjeD0iODk0LjkzODMzMzMzMzMzNjIiIGN5PSIzMjkiIHI9IjQuNSIgZmlsbD0id2hpdGUiIHN0cm9rZT0iI2FkNDgyNyIgc3Ryb2tlLXdpZHRoPSIyIi8+PGNpcmNsZSBjeD0iODQxLjg1NjI1MDAwMDAwMTIiIGN5PSIzMTIiIHI9IjQuNSIgZmlsbD0id2hpdGUiIHN0cm9rZT0iI2FkNDgyNyIgc3Ryb2tlLXdpZHRoPSIyIi8+PGNpcmNsZSBjeD0iODM5Ljk4MzMzMzMzMzMyNzkiIGN5PSIzMzUiIHI9IjQuNSIgZmlsbD0id2hpdGUiIHN0cm9rZT0iI2FkNDgyNyIgc3Ryb2tlLXdpZHRoPSIyIi8+PGNpcmNsZSBjeD0iODQ2LjA4NTQxNjY2NjY3NjMiIGN5PSIzMjQiIHI9IjQuNSIgZmlsbD0id2hpdGUiIHN0cm9rZT0iI2FkNDgyNyIgc3Ryb2tlLXdpZHRoPSIyIi8+PHBhdGggZD0iTTg0Ni44OTI1ODMzMzMzMzc2IDMxMWw4IDggLTggOCAtOCAtOFoiIGZpbGw9IiNhZDQ4MjciLz48dGV4dCB4PSIxMTA4IiB5PSIzMjUiIGZpbGw9IiNhZDQ4MjciIGZvbnQtc2l6ZT0iMTYiIGZvbnQtd2VpZ2h0PSI3MDAiIHRleHQtYW5jaG9yPSJlbmQiPi0wLjM5IHBwPC90ZXh0Pjx0ZXh0IHg9IjMyIiB5PSIzODgiIGZpbGw9IiMxNTNiNDIiIGZvbnQtc2l6ZT0iMTgiIGZvbnQtd2VpZ2h0PSI0MDAiIHRleHQtYW5jaG9yPSJzdGFydCI+RG9tYWluIGNoYWluPC90ZXh0PjxjaXJjbGUgY3g9IjM1MC4yODk1NTkxOTk0MDAyIiBjeT0iMzY4IiByPSI0LjUiIGZpbGw9IndoaXRlIiBzdHJva2U9IiMwMDZlNjkiIHN0cm9rZS13aWR0aD0iMiIvPjxjaXJjbGUgY3g9IjMzNy40MzM3MDk1Nzk5Nzk3IiBjeT0iMzkyIiByPSI0LjUiIGZpbGw9IndoaXRlIiBzdHJva2U9IiMwMDZlNjkiIHN0cm9rZS13aWR0aD0iMiIvPjxjaXJjbGUgY3g9IjMxNS41NDcxNDQ1MjIyMTMiIGN5PSIzNzUiIHI9IjQuNSIgZmlsbD0id2hpdGUiIHN0cm9rZT0iIzAwNmU2OSIgc3Ryb2tlLXdpZHRoPSIyIi8+PGNpcmNsZSBjeD0iMzUxLjMwNjEwMDEwODMxMTg1IiBjeT0iMzk4IiByPSI0LjUiIGZpbGw9IndoaXRlIiBzdHJva2U9IiMwMDZlNjkiIHN0cm9rZS13aWR0aD0iMiIvPjxjaXJjbGUgY3g9IjMyMi40NDEyMTkxMDQ2NjgxIiBjeT0iMzg3IiByPSI0LjUiIGZpbGw9IndoaXRlIiBzdHJva2U9IiMwMDZlNjkiIHN0cm9rZS13aWR0aD0iMiIvPjxwYXRoIGQ9Ik0zMzUuMjgwNTI3Mzk0ODg3NyAzNzRsOCA4IC04IDggLTggLThaIiBmaWxsPSIjMDA2ZTY5Ii8+PHRleHQgeD0iNjIzIiB5PSIzODgiIGZpbGw9IiMwMDZlNjkiIGZvbnQtc2l6ZT0iMTYiIGZvbnQtd2VpZ2h0PSI3MDAiIHRleHQtYW5jaG9yPSJlbmQiPi0yNC40NyU8L3RleHQ+PGNpcmNsZSBjeD0iNzM4LjM5ODc1MDAwMDAxMzQiIGN5PSIzNjgiIHI9IjQuNSIgZmlsbD0id2hpdGUiIHN0cm9rZT0iI2FkNDgyNyIgc3Ryb2tlLXdpZHRoPSIyIi8+PGNpcmNsZSBjeD0iNzk5LjUwNDE2NjY2NjY4MyIgY3k9IjM5MiIgcj0iNC41IiBmaWxsPSJ3aGl0ZSIgc3Ryb2tlPSIjYWQ0ODI3IiBzdHJva2Utd2lkdGg9IjIiLz48Y2lyY2xlIGN4PSI3NjcuMDYwNDE2NjY2NjU0OCIgY3k9IjM3NSIgcj0iNC41IiBmaWxsPSJ3aGl0ZSIgc3Ryb2tlPSIjYWQ0ODI3IiBzdHJva2Utd2lkdGg9IjIiLz48Y2lyY2xlIGN4PSI2OTAuMTEzNzUwMDAwMDI2IiBjeT0iMzk4IiByPSI0LjUiIGZpbGw9IndoaXRlIiBzdHJva2U9IiNhZDQ4MjciIHN0cm9rZS13aWR0aD0iMiIvPjxjaXJjbGUgY3g9Ijc2MC45OTQ1ODMzMzMzNTc3IiBjeT0iMzg3IiByPSI0LjUiIGZpbGw9IndoaXRlIiBzdHJva2U9IiNhZDQ4MjciIHN0cm9rZS13aWR0aD0iMiIvPjxwYXRoIGQ9Ik03NTEuMjE0MzMzMzMzMzQ3IDM3NGw4IDggLTggOCAtOCAtOFoiIGZpbGw9IiNhZDQ4MjciLz48dGV4dCB4PSIxMTA4IiB5PSIzODgiIGZpbGw9IiNhZDQ4MjciIGZvbnQtc2l6ZT0iMTYiIGZvbnQtd2VpZ2h0PSI3MDAiIHRleHQtYW5jaG9yPSJlbmQiPi0wLjg4IHBwPC90ZXh0Pjx0ZXh0IHg9IjMyIiB5PSI0ODEiIGZpbGw9IiM0NTY0NmIiIGZvbnQtc2l6ZT0iMTciIGZvbnQtd2VpZ2h0PSI0MDAiIHRleHQtYW5jaG9yPSJzdGFydCI+4peLIFBhaXJlZCBzZWVkICAgICDil4YgQ29tcGFyaXNvbiBvZiBtZWFucyAgICAgIExlZnQ6IHJlbGF0aXZlIGNoYW5nZSBpbiBpdGVtIGVmZmVjdC4gUmlnaHQ6IGFjY3VyYWN5IGdhcCBvbiAyLDAwMCBuZXcgdGFza3MuPC90ZXh0PjwvZz48L3N2Zz4="></a></p>
+<p><em>Both panels set static mixing to zero. On the left, negative values indicate less item dependence relative to 0.02471 MSE units. On the right, positive values indicate higher accuracy relative to 63.77%, measured in percentage points.</em></p>
+<p><strong>Left · Memorization.</strong> Train paired buyers with either the original question or a matched replacement in the same slot. Measure how much including the original reduces the buyer’s quality prediction error on it. Subtract the improvement on another question requiring the same operation on the same material. This item-specific effect fell from 0.02471 under static mixing to 0.01528 under operation-based chains, a reduction of about 38%. The probe measures how much the buyer depends on a particular example. The 38% figure describes a relative change in an error difference. It does not count forgotten questions.</p>
+<p><strong>Right · Generalization.</strong> Buyers chose contracts by predicted quality on the same 2,000 tasks from new materials. Accuracy averaged 63.77% with static mixing and 63.60% with operation-based chains. The difference from unrounded means was −0.16 percentage points, with four paired seeds down and one up. The means were close. We did not test statistical equivalence.</p>
+<p><strong>When did accuracy improve slightly?</strong> In a supplementary comparison, both operation-based chains and dispersed short blocks ended with one balanced pass. Long blocks showed a 16% smaller item-specific effect and 63.60% accuracy versus 63.38% for short blocks. Accuracy rose slightly in all five paired seeds. This comparison shows that lower item dependence and higher accuracy can coexist under these schedules.</p>
+<details><summary>Four schedules, sample sizes and reproduction</summary>
+
+<p><strong>Lowest static-mixing run.</strong> We selected seed index 5 post hoc because it had the lowest static-mixing accuracy on the 2,000 new-material tasks. At that same seed, accuracy was 63.28% for static mixing and 63.08% for the operation-based chain, a difference of −0.20 percentage points. The chain’s item-specific effect was 37.5% smaller. This sensitivity check supplements the five-seed comparison. Only the first schedule mixes statically throughout.</p>
+<p>Each fit uses 3,200 training slots, eight exposures per task and 640 batches of 40. Model deliveries stay fixed. Sequential schedules carry the buyer’s parameters across blocks.</p>
+<ul>
+<li><strong>Static mixing.</strong> Every batch contains five tasks from each of eight domains.</li>
+<li><strong>Operation-based chains.</strong> Group by operation mix and visit the groups in sequence for seven passes. End with one balanced pass.</li>
+<li><strong>Dispersed short blocks.</strong> Interleave batches from different groups. Repeat each five-batch block seven times, then finish with one balanced pass.</li>
+<li><strong>Domain-based chain.</strong> Complete seven passes within each domain before moving to the next. End with one balanced pass.</li>
+</ul>
+<p>Circles pair schedules by seed using 800 replacement pairs in 400 material groups. Diamonds compare five-seed means using the ratio minus one on the left and the accuracy difference on the right. All fits share the same new-material panel. The dots show seed variation. Grouping, batch composition and repetition spacing can change together, so the comparison cannot isolate one mechanism. Held-out sources and unseen operation combinations are separate panels.</p>
+<p><a href="data/learning.csv">Per-seed results</a> · <a href="examples/learning.py">Plot script</a> · <a href="docs/RESEARCH.md">Intervention details</a></p>
+<pre><code class="language-bash">python3 -I -B examples/learning.py --out ../learning-figures
+</code></pre>
+</details>
+
+<h3 id="reproduction">Reproduction</h3>
+<p>For aggregate verification, use the first two <a href="#quick-start">quick start</a> commands. The complete workflow below refits buyers and runs market evaluations.</p>
+<pre><code class="language-bash">python3 -I -B tm.py all --workers 5 --out ../token-market-run
+</code></pre>
+<p>Allow 4 GB of disk and 16 GB of RAM. This command refits fixed-service policies, reruns the public market, reconciles archived markets and repeats 48 intervention fits. The complete memory analysis reuses 48,000 recorded fits by default.</p>
+<p>To rerun just the six additional adaptations, use a fresh output directory. The command fits lightweight buyers, selects among three settings per method on development data and checks orders, refunds and scores against the existing service records.</p>
+<pre><code class="language-bash">python3 -I -B tm.py train-six --workers 4 --out ../six
+</code></pre>
+<p><a href="extensions/protocol.json">Six-method protocol</a> · <a href="data/extra_dev_selection.csv">Development selection</a> · <a href="data/extra_decisions.csv">Calls and adoption</a> · <a href="docs/METHODS.html#en">Reproduction notes</a> · <a href="data/fixed_provenance.json">Versions and hashes</a></p>
+<div class="scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th>Command</th>
+<th>Purpose</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>real</code></td>
+<td>Fixed-service feature evaluation with bills and split scores</td>
+</tr>
+<tr>
+<td><code>shared</code> / <code>thin</code></td>
+<td>Six-seat market under original or reduced supply</td>
+</tr>
+<tr>
+<td><code>train</code></td>
+<td>Refit archived buyers at frozen settings. The display keeps one setting per method. Use <code>train-six</code> for the six additions</td>
+</tr>
+<tr>
+<td><code>memory --pairs 800 --seeds 5</code></td>
+<td>Refit every memory intervention. Compute intensive</td>
+</tr>
+<tr>
+<td><code>audit-market</code></td>
+<td>Reconcile 56 market settings, external comparisons and memory effects</td>
+</tr>
+<tr>
+<td><code>reproduce</code> / <code>mix</code> / <code>evaluate</code></td>
+<td><a href="docs/PROTOCOL.md">Additional commands</a> for report generation with a sample run, fixed mixtures and synthetic practice</td>
+</tr>
+</tbody></table></div>
+<p><a href="LICENSE">Software license</a> · <a href="data/provenance.json">Input fingerprints</a> · <a href="docs/KDD.md">Reproduction limits</a>. Cite Token Market with the archive SHA-256, panel, budget and menu.</p>
+<h2 id="public-project-history-and-licenses">Public project history and licenses</h2>
+<p><a href="https://github.com/fuyanjie/token-market/blob/49f613c52a063ec112d8a2ee86476a59b5f518de/assets/market-overview-en.png">Earlier market diagram</a> · <a href="https://github.com/fuyanjie/token-market/blob/49f613c52a063ec112d8a2ee86476a59b5f518de/README.en.md#three-orders-for-one-report">Six questions and three orders</a> · <a href="https://github.com/fuyanjie/token-market/blob/49f613c52a063ec112d8a2ee86476a59b5f518de/experiments/b2/README.md">Historical figures and reproduction</a> · <a href="https://github.com/fuyanjie/token-market/blob/49f613c52a063ec112d8a2ee86476a59b5f518de/docs/buyers.md">Earlier buyer interface and isolation</a></p>
+<p>These links pin the earlier cross-border study. Geography, tariffs, buyer seats, tasks and scoring differ. Report the studies separately. Software licensing applies to the corresponding code. Check data, model and figure terms individually. The package excludes raw inference caches and model weights and offers no online blind leaderboard.</p>
+</article></html>

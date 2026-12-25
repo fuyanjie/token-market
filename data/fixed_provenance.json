@@ -1,0 +1,193 @@
+{
+  "study": "Token Market V12 R3",
+  "release": "fixed-service-15",
+  "scope": "Open reanalysis of frozen service outcomes. Simulated settlement. One cost-sensitive Dynamic. No fresh base inference or new market rollout.",
+  "base_manifest": "81b2246c063c48d5118f8058b4578f41d047ecd912260ec6064a016626ad7782",
+  "inputs": {
+    "market.json": "44cc0b3f06b713d9e9a3ddd823e4561a6be98c7c0b92f0ec5cec90089d1e0b5a",
+    "market.py": "6445996d2ce5eea1a45fc9aa9c06eb9caf13782d142bd2ad50a739c25cfecc87",
+    "open/context.npz": "d7d3f33c35cfd603c7e07c617b2657673d1301791c65d97fbad79682d24f879c",
+    "open/engine.npz": "983b169749b1ec5f20bb1019226bda695ca56e6fa084f6ab580048f743514d6e",
+    "open/spec.json": "e1324ba95eeeef026e56d86505b82af6b0c43abd2bcd81a36888cc54b672bc2d",
+    "open/usage.npz": "f2da4c91c1c36dee90c202a104a626302e7f905cfa1d72cab06bedce87064bff",
+    "real.py": "8eaa7a4a4107937c23a21524279fb0a231dd97547a1e1e3ada82fe7daf471be6"
+  },
+  "display": {
+    "rows": 15,
+    "archived": 9,
+    "extra": 6,
+    "source_keys": {
+      "Cascade Routing": "Cascade",
+      "Dynamic": "Econ90"
+    }
+  },
+  "splits": {
+    "core_eval": 1100,
+    "core_groups": 3600,
+    "evaluation": 4400,
+    "public_dim": 321,
+    "retained_groups": 1081,
+    "split": [
+      8000,
+      1200,
+      800,
+      2000,
+      1200,
+      1200
+    ],
+    "weak_clean": 4324,
+    "weak_eval": 1098,
+    "weak_groups": 3524
+  },
+  "frozen": {
+    "dev_seed_tasks": 108000,
+    "engine": "8eaa7a4a4107937c23a21524279fb0a231dd97547a1e1e3ada82fe7daf471be6",
+    "eval_seed_tasks": 132000,
+    "fit_count": 90,
+    "freeze": "bf8c7e7920ff76a7ac04338e91fda2080a776e6bc35ca633c4c763f8587dad5d",
+    "n": 4400,
+    "protocol": "e599b824fd11d2565de325a2e81e736c20ba300271c191301bfa359480ad9824",
+    "selected_count": 30,
+    "status": "PASS",
+    "tables": {
+      "decisions.csv": "3608b17d88eca3b17babe4fa949de04fe21808161f1c4fe0cf8c3aae7b7d228a",
+      "dev_selection.csv": "f5c23f561005e79a44a5199bf5a755ee3c360ffb3c8f726ff1fd56485d27c0a2",
+      "routes.csv": "c3783eef6ff22b477e8a0f075a779d64357b43c190163ad716acd3d699b348b0",
+      "scores.csv": "003fbf8c94aa3b0724d0a5751db3c5dd54f37f8ce77f30e457fa51ab9760f434",
+      "training.csv": "66a5d97c05e28a59bbbac642bd5c2ea06538d154617134bad5195484fe641789"
+    },
+    "weak_clean": 4324
+  },
+  "fit_signature": "6aa750e3611024eaf98fc0d91475bcc7e37ca256f3413ad3186e7b5d4238cc7c",
+  "distributed_signature": "6918a72b58c9bc02429b6bdadfdb3b59b1ec88623e4970c8c558690c4ed920b8",
+  "dev_grid_indices_zero_based": {
+    "BEST-Route": 2,
+    "CAP": 0,
+    "CLEAR": 2,
+    "PILOT": 2,
+    "Select-Then-Decompose": 0,
+    "UniScale": 2
+  },
+  "reconciliation": {
+    "actual_peak": 999.6020773970001,
+    "bootstrap": {
+      "replicates": 10000,
+      "seed": 122512
+    },
+    "core": 1100,
+    "cpu_seconds": 1.887394991,
+    "extra_prediction_logs": 30,
+    "in_scope_methods": 15,
+    "n": 4400,
+    "old": {
+      "fixed.csv": "b9331954e8799ed7085107f5461c65b06e0db9b2fbcc1774c4cf0221cdece227",
+      "observed.csv": "ba32a35e3592186795aa1f9b018f44bc6a029fa0818e97e555b9b51a531f095e",
+      "open_receipts.csv": "4b3ab86a61bef0ffa7a844af006dc676be442296f6968b93a9015ddd6f25e4fa"
+    },
+    "old_pilot_tolerance_equal": true,
+    "panels": 375,
+    "past_fit_logs": 5,
+    "seed_order": [
+      77135,
+      77136,
+      77137,
+      77138,
+      77139
+    ],
+    "seeds_checked": 5,
+    "software": {
+      "numpy": "1.25.0",
+      "python": "3.10.12"
+    },
+    "status": "PASS",
+    "summary_code": "136882eb5fe76dbe072fd5331b2208637724a418cb3fe6335110e27b86e67aa0",
+    "supplement": "bf8c7e7920ff76a7ac04338e91fda2080a776e6bc35ca633c4c763f8587dad5d",
+    "wall_seconds": 1.9266245365142822,
+    "workers": 1
+  },
+  "digest_algorithm": "SHA-256. Code signatures hash a sorted Python JSON map of extension .py and .json names to their file hashes.",
+  "note": "First CAP pilot stopped at 350 solver iterations. Retried with maxiter 2200, maxcor 26, unchanged ftol 1e-8 and grid. After evaluation the receipt writer needed pathlib.Path. The distributed audit adds this import only. No refit or repeated evaluation. Development choices were copied and the four remaining tables were rebuilt from frozen logs. All five checksums match.",
+  "cpu_stages": [
+    {
+      "stage": "inspect",
+      "workers": 1,
+      "seconds": 0.6865,
+      "cpu_seconds": 0.6293,
+      "exit_code": 0
+    },
+    {
+      "stage": "pilot",
+      "workers": 4,
+      "seconds": 9.1774,
+      "cpu_seconds": 14.7247,
+      "exit_code": 0
+    },
+    {
+      "stage": "develop",
+      "workers": 10,
+      "seconds": 17.1364,
+      "cpu_seconds": 154.8339,
+      "exit_code": 0
+    },
+    {
+      "stage": "freeze",
+      "workers": 1,
+      "seconds": 0.7988,
+      "cpu_seconds": 0.6642,
+      "exit_code": 0
+    },
+    {
+      "stage": "evaluate",
+      "workers": 10,
+      "seconds": 1.822,
+      "cpu_seconds": 8.0616,
+      "exit_code": 0
+    },
+    {
+      "stage": "audit",
+      "workers": 4,
+      "seconds": 3.2131,
+      "cpu_seconds": 3.0957,
+      "exit_code": 0
+    }
+  ],
+  "previous_stages": [
+    {
+      "stage": "inspect",
+      "workers": 1,
+      "seconds": 0.6934,
+      "cpu_seconds": 0.6352,
+      "exit_code": 0,
+      "phase": "initial build"
+    },
+    {
+      "stage": "pilot",
+      "workers": 4,
+      "seconds": 6.2022,
+      "cpu_seconds": 11.5881,
+      "exit_code": 1,
+      "phase": "initial build"
+    },
+    {
+      "stage": "audit",
+      "workers": 4,
+      "seconds": 3.2778,
+      "cpu_seconds": 3.1594,
+      "exit_code": 1,
+      "phase": "receipt correction"
+    }
+  ],
+  "pilot_policy_sha": "330456ba66bcf38f68d6046cf9e3c8a0d66eac9a7e93ca4c9d140863255a7ded",
+  "actual_fit_policy_sha": "c6aa531a58fd467642634ddbf83881990c444b2fe9469defa45e1129c54185c4",
+  "candidate_count": 18,
+  "candidate_seed_fits": 90,
+  "selected_runs": 30,
+  "underlying_model_requests": 0,
+  "market_reopens": 0,
+  "published": {
+    "fixed_intervals.csv": "745299b3f1a28cf97a2c40e7f5f7b3c125f52a73174006d8b919115961e5d834",
+    "fixed_panels.csv": "bbbc8216b3e2ffa29a58583d010ef95843cd17cbb6a0d38610ae17a3eeff5e82",
+    "fixed_seeds.csv": "6904f88f844e161a70907ab2010896f8d5b5d5fad0a449eae2cddf1e9244be4b",
+    "fixed_service.csv": "6e0d3ff4117453d4e24f132f0be25a5acdc198b14800c5aef9a304813b740813"
+  }
+}
