@@ -112,7 +112,7 @@ def main():
         score,trace=demo.play(load_buyer(example),a.seed,a.budget,a.stress)
         out=output(a.out)
     score.update(seed=a.seed,budget=a.budget,stress=a.stress,
-                 track='synthetic-practice-v1',buyer_sha256=evidence.hashlib.sha256(example.read_bytes()).hexdigest())
+                 track='synthetic-practice',buyer_sha256=evidence.hashlib.sha256(example.read_bytes()).hexdigest())
     (out/'practice.json').write_text(json.dumps(score,sort_keys=True,indent=2),encoding='utf8')
     (out/'practice.jsonl').write_text(''.join(json.dumps(t,sort_keys=True)+'\n' for t in trace),encoding='utf8')
     print('Synthetic practice only |',score)

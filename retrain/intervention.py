@@ -1,5 +1,5 @@
 from schedules import *
-from calendar12 import grouped
+from batch_groups import grouped
 def keyskill(d):
  return (d['op'].astype(int)@(1<<np.arange(10)))
 def four(dom,skill,seed,rot,mix):

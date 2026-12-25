@@ -1,4 +1,4 @@
-"""Summarize two sets of frozen V12 R3 predictions. No fitting or inference.
+"""Summarize two sets of frozen predictions. No fitting or inference.
 Use only outputs of retrain/score.py and extensions/run.py from this release.
 """
 import argparse,csv,hashlib,json,os,sys

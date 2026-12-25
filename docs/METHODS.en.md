@@ -2,7 +2,7 @@
 
 [Project](../README.en.md) · [中文](METHODS.md) · [Interactive report](../results/index.html) · [Main table](../data/fixed_service.csv)
 
-**V12 R3 compares executable fixed-service policies.** We show one setting per method. Four controls, three earlier literature adaptations, Solo and Dynamic use archived predictions. We fitted lightweight buyers for the six additional adaptations on the original split and checked their purchases against the same cached services. The nine research baselines describe the restricted implementations below. Their original services, training corpora and complete workflows were unavailable here.
+**This study compares executable fixed-service policies.** We show one setting per method. Four controls, three earlier literature adaptations, Solo and Dynamic use archived predictions. We fitted lightweight buyers for the six additional adaptations on the original split and checked their purchases against the same cached services. The nine research baselines describe the restricted implementations below. Their original services, training corpora and complete workflows were unavailable here.
 
 ## Common protocol
 

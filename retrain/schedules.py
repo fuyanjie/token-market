@@ -1,6 +1,6 @@
 from core import *
-from public12 import design
-from net12 import init,predict
+from public_features import design
+from buyer_network import init,predict
 from scipy.special import expit
 def init0(dim,outputs,seed):
  v=init(dim,seed)

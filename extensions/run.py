@@ -1,4 +1,4 @@
-"""Refit six restricted V12 R3 comparators, freezing on dev before any transfer scoring."""
+"""Refit six restricted comparators, freezing on dev before any transfer scoring."""
 import sys,os,json,csv,time,hashlib,argparse,resource,tempfile
 from collections import Counter
 from pathlib import Path

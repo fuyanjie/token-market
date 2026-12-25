@@ -203,7 +203,7 @@ python3 -I -B examples/compare_orders.py
 
 **MasRouter 的正确率最高，Dynamic 的平均费用更低。** 在下表 15 种方法中，MasRouter 答对 55.29%，每题实付 318.89 模拟微元。Dynamic 答对 54.35%，每题实付 226.05。按未舍入的均值计算，两者每题相差 92.84 模拟微元。
 
-V12 R3 的四种基础对照、九种文献方法和两种自研买家共用 **4,400 道开放复验题、1,100 个材料簇**。每题可用 1,000 模拟微元，逐步预授权、结算和返还。每种方法只列一行。Dynamic 采用经济策略。文献方法均为受限适配，点击方法名查看原论文。训练反馈、可用工作流和原生流程缺口见[方法说明](docs/METHODS.md)。
+四种基础对照、九种文献方法和两种自研买家共用 **4,400 道开放复验题、1,100 个材料簇**。每题可用 1,000 模拟微元，逐步预授权、结算和返还。每种方法只列一行。Dynamic 采用经济策略。文献方法均为受限适配，点击方法名查看原论文。训练反馈、可用工作流和原生流程缺口见[方法说明](docs/METHODS.md)。
 
 ![固定服务下 15 种方法的成本与正确率。绿色表示本表的六个帕累托前沿点。](assets/cost-zh.png)
 
@@ -253,7 +253,15 @@ V12 R3 的四种基础对照、九种文献方法和两种自研买家共用 **4
 
 **公开重开与归档研究分开读。** `shared` 默认每席 12,000 模拟微元，卖家全部履约。下图来自归档的受监管市场，每席连续处理 40 题，标准钱包为 15,200 模拟微元，另测半额与双倍。六席共享供给，24 次轮换沿用相同题目。
 
-![Dynamic 相对 Solo 的三档钱包得分和费用变化。半额钱包的实付差区间跨过零。](assets/wallet-zh.png)
+![Dynamic 相对 Solo 的三档钱包得分和费用变化。半额钱包的实付差区间跨过零。](assets/six-seats-zh.png)
+
+Dynamic 减 Solo，方括号内为 95% 置信区间。预算和实付以模拟微元计。 [查看矢量图](assets/wallet-zh.svg)
+
+| 每席预算 | 每 40 题得分差 | 每题实付差 |
+| ---: | ---: | ---: |
+| 7,600 | +2.77 [+2.37, +3.17] | −1.76 [−5.26, +1.73] |
+| 15,200 | +0.86 [+0.41, +1.31] | −27.50 [−32.33, −22.72] |
+| 30,400 | +0.86 [+0.41, +1.31] | −27.50 [−32.33, −22.72] |
 
 标准钱包下，Dynamic 相对 Solo 每 40 题多得 0.86 分，每题少付 27.50 模拟微元。半额钱包下多得 2.77 分，平均少付 1.76，但实付差的 95% 区间为 −5.26 至 +1.73。标准钱包下同时提质、省费并满足履约等条件的联合检验，经四项探索比较校正后 p≈0.058，未达到 0.05 门槛。新增六种方法只补测了固定服务。[钱包差值与区间](data/wallet.csv) · [联合检验](data/economic.csv) · [绘图脚本](examples/wallet_figure.py)
 
@@ -310,7 +318,7 @@ python3 -I -B tm.py all --workers 5 --out ../token-market-run
 python3 -I -B tm.py train-six --workers 4 --out ../six
 ```
 
-[六法协议](extensions/protocol.json) · [训练与选型](data/extra_dev_selection.csv) · [调用与采纳](data/extra_decisions.csv) · [复算方法](docs/METHODS.md) · [版本与签名](data/fixed_provenance.json)
+[六法协议](extensions/protocol.json) · [训练与选型](data/extra_dev_selection.csv) · [调用与采纳](data/extra_decisions.csv) · [复算方法](docs/METHODS.md) · [数据来源与校验](data/fixed_provenance.json)
 
 | 命令入口 | 用途 |
 |---|---|

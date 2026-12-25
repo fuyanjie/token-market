@@ -1,7 +1,7 @@
 """Numerical implementation of the existing offline Solo predictor (legacy controller).
 Caller passes fit features and training labels only. Evaluation functions are stateless.
 """
-from base12 import *
+from buyer_base import *
 def init(dim,seed,dtype=np.float32):
  r=rng(seed,'initial');w=[]
  for v,h in [(dim,128),(128,64),(64,18)]:
