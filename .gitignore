@@ -1,40 +1,8 @@
 __pycache__/
-*.pyc
+*.py[cod]
 .pytest_cache/
-results/transactions.jsonl
-results/experiments/
-results/long_math*/transactions.jsonl
-logs/
-
-# local reproduction / smoke outputs (scripts/reproduce_pi_dense.sh)
-results/_smoke_repro/
-results/_repro/
-
-# large smoke regression dumps
-results/_smoke/regress_*.json
-
-# Market82 local inputs and generated artifacts
-__pycache__/
-*.pyc
 .DS_Store
-**/private/
-**/work/
-**/bank/
-**/weights/
-**/models/
-**/staged/
-**/board/
-*.jsonl
-*.jsonl.gz
-*.safetensors
-*.bin
-*.pt
-model.json
-operator.json
-market82/data/*runtime.json
-market82/data/*batch.json
-market82/data/profile.json
-market82/data/policy.json
-market82/data/invoice.json
-market82/data/calibration.json
-market82/data/rollout.json
+.venv/
+.env
+private/
+work/

@@ -1,0 +1,7 @@
+H,hypothesis,p,adjusted,pass05
+1,Q fixed quality,9.999000099990002e-05,0.0005999400059994001,True
+2,Saver fixed quality NI plus fee and completion NI,0.12148785121487851,0.36446355364463556,False
+3,Q fixed joint win,1.0,1.0,False
+4,time organization interaction,0.23537646235376464,0.4707529247075293,False
+5,selective retention CL,0.0004999500049995,0.001999800019998,True
+6,E4 Q minus Solo full chain,9.999000099990002e-05,0.0005999400059994001,True

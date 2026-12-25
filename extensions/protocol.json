@@ -1,0 +1,69 @@
+{
+  "revision": "V12-R3-fixed-six-r1",
+  "source_manifest": "81b2246c063c48d5118f8058b4578f41d047ecd912260ec6064a016626ad7782",
+  "splits": [
+    8000,
+    1200,
+    800,
+    2000,
+    1200,
+    1200
+  ],
+  "scope": "Fixed service. Offline, no market, no model call. Calibration left unused. All open evaluation tasks.",
+  "seeds": [
+    77135,
+    77136,
+    77137,
+    77138,
+    77139
+  ],
+  "cash": 1000,
+  "currency": "simulated micro-CNY per task",
+  "scale": 1000000000,
+  "dev_penalty": 0.1,
+  "tiebreak": "maximum mean score minus 0.10 times mean fee divided by 1000, then lower mean fee, then grid order. Average over paired seeds. One setting per method. No tuning on evaluation.",
+  "grid": {
+    "BEST-Route": [
+      0.75,
+      0.85,
+      0.95
+    ],
+    "CAP": [
+      0.25,
+      1,
+      4
+    ],
+    "UniScale": [
+      0.1,
+      0.5,
+      1
+    ],
+    "Select-Then-Decompose": [
+      0,
+      0.1,
+      0.4
+    ],
+    "CLEAR": [
+      0.85,
+      1,
+      1.15
+    ],
+    "PILOT": [
+      0.1,
+      0.5,
+      1
+    ]
+  },
+  "feature_view": "Prepurchase x, extra, fmt, size. No source, label, hidden model, task ID or future length. Receipt statistics only after checkout.",
+  "methods": {
+    "BEST-Route": "D1..D9 and K88 paid two-draw route. Per-route logistic match >= D9. Cheapest estimated bill above threshold with D9 fallback. K88 includes third paid model selector that can revise. No external reward model.",
+    "CAP": "M8 only. D8,V88,G88,J888 in train group mean fee order. First correct else abstain label. Five-class softmax with L2 inverse C. No hidden difficulty/source. Cached fusion is a proxy, not full PER or Broadcast.",
+    "UniScale": "Online shared LinUCB on concatenated training-standardized context and action indicators. All same-model contracts. One chosen feedback per training task. Reward 0.90 correct plus 0.10 discount on log(1+fee) relative to log(1001). No verifier or search tree. Retain UCB, freeze updates at evaluation.",
+    "Select-Then-Decompose": "Choose D8,P8,H8,Y88,G88,F888,J888 by predicted quality minus price penalty. Validate D8/P8/H8 from purchased features, threshold .7. One legal independent switch from D8 to P8/H8, from P8/H8 to D9. Keep higher receipt confidence. Explicit workflows terminate. No unlogged LLM calls.",
+    "CLEAR": "M8 D8,P8,H8 at 96/224/352 caps with distinct prompts. Fit shifted-surge on predicted quality. Training-distribution shadow price via discrete bisection for a target multiple of estimated D8 spend. Same hard cash as all others. Zero allocation allowed. No future queries.",
+    "PILOT": "Nine direct models. Arm-specific ridge prior on 400 disjoint training core groups, then prior-informed LinUCB on remaining 6400 training tasks using only selected feedback. Predicted reserve gate at test, no updates or shared-wallet carry. No human preference data."
+  },
+  "inference": "cached only",
+  "observations": "Controller pilots on train/dev only. Pilot and gate checks before committing dev settings. Run once after freeze, only protocol fixes allow a new logged version.",
+  "other": "Primary measures accuracy, bill and calls per arrival. Completion, splits, exclusion of weak links to train/dev/cal and action counts are diagnostics. No winner claims beyond the reported descriptive means. Deterministic duplicates do not increase n."
+}

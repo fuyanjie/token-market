@@ -1,0 +1,324 @@
+<!doctype html><html lang="zh"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Token Market · Methods</title><style>
+ins{text-decoration:underline;text-underline-offset:3px}td strong{font-weight:800}img{width:100%;height:auto}blockquote{border-left:4px solid #008463;margin:1em 0;padding:8px 18px;background:#edf8f1}body{background:#f6f6f1;color:#173134;font:16px/1.72 system-ui,sans-serif;margin:0}nav{background:#11383a;padding:14px 5%;position:sticky;top:0;display:flex;gap:23px;z-index:1}nav a{color:#dffaf2}nav b{color:white;margin-right:auto}article{max-width:1080px;background:white;margin:auto;padding:2em 5%;scroll-margin-top:56px}h1{font-size:clamp(40px,6vw,66px);letter-spacing:-2px;line-height:1.1;margin:25px 0}h2{border-top:1px solid #bfd4ca;padding-top:26px;margin-top:40px;color:#125b50}h3{margin-top:30px}a{color:#04665c;text-underline-offset:4px}table{border-collapse:collapse;width:100%;font-size:14px;font-variant-numeric:tabular-nums}td,th{padding:9px 13px;border-bottom:1px solid #dce6df}th{background:#e7f1eb;color:#0d594b;white-space:nowrap}td:first-child{white-space:nowrap;font-weight:600}tr:nth-child(even){background:#f8faf9}td:nth-child(2),td:last-child{max-width:430px}td{vertical-align:top}.scroll,pre{overflow:auto}pre{background:#143638;color:#f2fffa;border-radius:10px;padding:18px}code{font:14px/1.8 monospace}#en{display:none}body:has(#en:target) #zh{display:none}body:has(#en :target) #zh{display:none}#en:target,#en:has(:target){display:block}h2,h3{scroll-margin-top:74px}li{margin:9px 0}p{max-width:85ch}@media(max-width:640px){table{min-width:620px}nav{gap:12px;font-size:14px}}
+html{scroll-padding-top:0}nav{align-items:center}
+a:hover{text-decoration-thickness:2px}
+a:focus-visible,summary:focus-visible,.scroll:focus-visible{outline:3px solid #e89636;outline-offset:3px}
+nav a{white-space:nowrap}nav a[href="#zh"],nav a[href="#en"]{text-decoration:none}
+body:has(#en:target) nav a[href="#en"],body:has(#en :target) nav a[href="#en"],body:not(:has(#en:target)):not(:has(#en :target)) nav a[href="#zh"]{text-decoration:underline;font-weight:700}
+#nav-en{display:none}
+body:has(#en:target) #nav-zh,body:has(#en :target) #nav-zh{display:none}
+body:has(#en:target) #nav-en,body:has(#en :target) #nav-en{display:inline}
+article{padding-bottom:60px}article p,article li{overflow-wrap:anywhere}
+article>p:first-of-type{margin-bottom:22px}
+article h2,article h3{line-height:1.36}article h3{color:#143e3a}
+blockquote p{margin:.6em 0}
+pre,article .scroll{max-width:100%}
+article .scroll{margin:16px 0 24px;border-radius:6px;overscroll-behavior-inline:contain}
+article .scroll td[align="right"]{white-space:nowrap;text-align:right}
+article .scroll th{text-align:left}
+article .scroll th[align="right"]{text-align:right}
+article .scroll td:first-child{max-width:340px;white-space:normal;min-width:96px}
+article .scroll td{line-height:1.63}
+article .scroll tbody tr:hover{background:#edf7f2}
+article summary{cursor:pointer;color:#006457;font-weight:650}
+article details{padding:14px 18px;border-radius:9px;border:1px solid #d4e3df}
+details[open] summary{margin-bottom:14px}
+article p code,li code,td code{padding:2px 4px;border-radius:4px;background:#eff5f3;overflow-wrap:anywhere}
+.figure-link{display:block;line-height:0;cursor:zoom-in}
+.figure-link img{border-radius:12px}
+article ul,article ol{padding-left:1.55rem} article pre{tab-size:4;line-height:1.5}
+@media(max-width:680px){article{padding-top:14px}article td,article th{padding:8px 10px}nav{padding:12px 4%;gap:10px}h1{margin:16px 0}
+article h2{font-size:22px}article h3{font-size:19px}body{font-size:15px}
+article .scroll{border-right:1px solid #e6f2ec}
+article .scroll td:first-child{min-width:120px}
+article pre{padding:14px}article code{font-size:13px}article p{line-height:1.76}
+article>p a{display:inline-block}
+article .scroll table:not(:has(thead th:nth-child(4))){min-width:0}
+article .scroll table:not(:has(thead th:nth-child(4))) td:first-child{min-width:0}
+article .scroll table:not(:has(thead th:nth-child(4))) :is(th,td){padding:7px;font-size:13px;white-space:normal}
+article .scroll:first-of-type table{table-layout:fixed}
+article .scroll:first-of-type table th:first-child{width:24%}
+article .scroll:first-of-type table th:last-child{width:31%}
+article .scroll:first-of-type td a{display:inline-block}
+article .scroll:has(th:nth-child(4))::before{display:block;text-align:right;padding:3px 2px;font-size:12px;color:#426662;content:'左右滑动查看完整表格 ↔'}
+#en .scroll:has(th:nth-child(4))::before{content:'Scroll sideways to see the full table ↔'}
+.figure-link{display:block}.figure-link img{min-width:0}
+.figure-link::after{display:block;text-align:right;font-size:12px;line-height:1.8;color:#426662;content:'查看大图 ↗'}
+#en .figure-link::after{content:'Open full figure ↗'}
+}
+@media screen and (max-width:749px){
+article .scroll:has(table[data-fixed]){border:1px solid #d9e5df;overflow:hidden}
+article .scroll:has(table[data-fixed])::before,#en .scroll:has(table[data-fixed])::before{display:none}
+article .scroll table[data-fixed],table[data-fixed] tbody{display:block;min-width:0;width:100%}
+table[data-fixed] thead{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+table[data-fixed] tr{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));padding:12px 9px;gap:0;align-items:start}
+table[data-fixed] tr+tr{border-top:1px solid #dce6df}
+article .scroll table[data-fixed] tr td{display:block;max-width:none;min-width:0;border:none;white-space:normal;padding:0 3px;line-height:1.5}
+article .scroll table[data-fixed] tr td:first-child{font-weight:680;font-size:16px;grid-column:1/-1}
+article .scroll table[data-fixed] tr td:nth-child(2){grid-column:1/-1;color:#3c5a5c;font-size:13.5px;padding-bottom:10px;padding-top:3px}
+article .scroll table[data-fixed] tr td[align=right]{font-size:14px;text-align:left;padding-right:0;letter-spacing:-.2px}
+table[data-fixed] td[data-metric]::before{content:attr(data-metric);display:block;font-weight:500;color:#51716c;letter-spacing:0;font-size:11px}
+}
+@media screen and (max-width:360px){article .scroll table[data-fixed] tr td[align=right]{font-size:12px}table[data-fixed] td[data-metric]::before{font-size:10px}}
+@media(max-width:350px){nav b{font-size:12px}nav{font-size:12px;gap:8px}}
+@media print{nav{display:none}article{padding:0}body{background:white}article img,article tr,article pre{break-inside:avoid}article h2,article h3{break-after:avoid}article pre{white-space:pre-wrap}article .scroll{overflow:visible}article table{min-width:0;font-size:10px}article td,article th{padding:5px}.figure-link img{min-width:0}h1{font-size:38px}}
+article li{max-width:88ch}article h2{color:#125b50}.methods table{table-layout:fixed}.methods table th:first-child{width:20%}.methods table th:nth-child(2){width:36%}@media(max-width:820px){.methods table{min-width:825px}}@media(max-width:680px){.methods .scroll::before{content:"左右滑动查看完整表格 ↔";display:block;text-align:right;font-size:12px;color:#426662}#en.methods .scroll::before{content:"Scroll sideways to see the full table ↔"}}</style>
+<nav><b>Token Market</b><a href="#zh">中文</a><a href="#en">English</a><a id="nav-zh" href="../results/index.html?lang=zh">交互报告 ↗</a><a id="nav-en" href="../results/index.html?lang=en">Results ↗</a></nav><article class="methods" id="zh" lang="zh" data-file="docs/METHODS.md" data-sha256="dbf30d748b9826d0c38e454526e277af42c7c6260ed14649b5104653dacec487"><h1>买方方法与实测边界</h1>
+<p><a href="../README.html#zh">返回项目</a> · <a href="#en">English</a> · <a href="../results/index.html?lang=zh">交互报告</a> · <a href="../data/fixed_service.csv">主表</a></p>
+<p><strong>V12 R3 只比较固定服务下可执行的策略。</strong> 每种方法展示一个设置。四种基础对照、三种既有文献适配及 Solo、Dynamic 取自同一批历史预测。另六种受限适配在原分区上实际拟合了轻量买家，并用相同的服务缓存完成下单。九种文献方法的数字仅代表下列实现。各论文使用的原始服务、训练数据和全部流程没有在这里复现。</p>
+<h2>统一口径</h2>
+<ul>
+<li><strong>数据。</strong> 8,000 题拟合，1,200 题开发，800 题校准。六种补测不使用校准区。开放复验包括 2,000 道新材料题、1,200 道留来源题和 1,200 道未见组合题，共 1,100 个材料簇。其中 186 道为来源原问，4,214 道为规则派生。沿用冻结的合同判分，没有重新审核原始答案。材料已分析，不能视作独立盲测。</li>
+<li><strong>信息。</strong> 选择首单时只能读公开任务特征、合同和余额。新增方法的输入最多 321 维，包括 267 维基础特征、40 个公开统计量、对数长度和 13 个格式指示量。训练分区内先拟合标准化。首答付费后才能读取回执。题号、隐藏来源、答案、实际输出和未来费用不作为买前特征。</li>
+<li><strong>结算。</strong> 每道题独立获得 1,000 模拟微元。每一步按上限预授权，按实际用量扣费并立即退回余额。分工、复核和择答都计费。无可提交合同结果计零，追加被拒时保留已购且可提交的首答。提交率只表示合同结果可用，不保证非空、格式可解析或答对。</li>
+<li><strong>分母。</strong> 每个种子内以全部 4,400 题计算，再平均五个种子。控制器的 CPU 成本单列，不折成服务费用。历史九种和补测六种的监督量、菜单和调参机会不同，均值比较同时反映这些差异。</li>
+</ul>
+<h2>既有九种方法</h2>
+<div class="scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th>方法</th>
+<th>本次决策规则</th>
+<th>覆盖范围或限制</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Direct</td>
+<td>固定买 D9</td>
+<td>M9 单笔直答</td>
+</tr>
+<tr>
+<td>Plan</td>
+<td>固定买 H5</td>
+<td>M5 在同一次生成中规划并回答</td>
+</tr>
+<tr>
+<td>Fixed</td>
+<td>固定买 G88</td>
+<td>M8 先提取、再汇总，两次计费</td>
+</tr>
+<tr>
+<td>Repeat</td>
+<td>固定买 K88</td>
+<td>M8 两次采样后付费选答或修订，第三步也计费</td>
+</tr>
+<tr>
+<td>Cascade Routing</td>
+<td>预测质量、费用与误差相关性，首答到手后判断是否再买一笔并择答</td>
+<td><a href="https://proceedings.mlr.press/v267/dekoninck25a.html">Dekoninck 等，ICML 2025</a>。本版最多两笔单题回答，费用权重 0.05</td>
+</tr>
+<tr>
+<td>MasRouter</td>
+<td>以协作方式、角色和模型为层次，训练后确定性选路</td>
+<td><a href="https://aclanthology.org/2025.acl-long.757/">Yue 等，ACL 2025</a>。限定已有工作流，训练打乱样本，费用权重 0.025</td>
+</tr>
+<tr>
+<td>CARL</td>
+<td>用带随机探测的日志估计协作相对直答的条件收益，保守回退</td>
+<td><a href="https://aclanthology.org/2026.emnlp-main.2214/">Wei 等，EMNLP 2026</a>。仅 D9 与 G88，随机探测混合权重 15%，保留倾向校正与校准</td>
+</tr>
+<tr>
+<td>Solo</td>
+<td>训练分组折外预测器，组合质量与费用预测，在单笔菜单内选择</td>
+<td>最多一单，保留现金门槛</td>
+</tr>
+<tr>
+<td>Dynamic (Ours)</td>
+<td>用费用敏感的单笔策略起步，比较直接购买与分工。买后可复核或保留首答</td>
+<td>展示归档经济设置 <code>Econ90</code>，首单和多单均用收缩预测及费用权重 0.4</td>
+</tr>
+</tbody></table></div>
+<p><a href="../open/spec.json">既有冻结配置</a> · <a href="../retrain/score.py">历史买方代码</a> · <a href="../retrain/decide.py">决策与结算</a></p>
+<h2>新增六种受限适配</h2>
+<p>先跑训练与开发检查。每种方法有三个预定候选，按五个种子的开发平均正确率减去 <code>0.10 × 平均实付 / 1000</code> 选型。并列时选较低费用，再按配置顺序。冻结后一次性评估全部开放复验题。六种方法的下列监督量均按单次拟合计算。</p>
+<div class="scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th>方法</th>
+<th>实际保留的机制</th>
+<th>缓存或协议缺口</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>BEST-Route</td>
+<td>对九个直答和 K88 学习追平 D9 的概率，达标后选预估账单最低者。阈值 0.95，平局含双方都错</td>
+<td><a href="https://proceedings.mlr.press/v267/ding25d.html">Ding 等，ICML 2025</a>。仅 M8 支持两次采样，另付费择答或修订，缺原奖励模型及任意采样次数。复验未选 K88</td>
+</tr>
+<tr>
+<td>CAP</td>
+<td>固定 M8。按训练平均费用排列 D8、V88、G88、J888，以最先成功的协议或停购为五分类标签。正则参数 C 为 0.25</td>
+<td><a href="https://aclanthology.org/2026.findings-emnlp.1275/">Yang 等，EMNLP Findings 2026</a>。CAP 是本文对成本感知协议路由的简称。替换了规划执行审查和并行协商流程。停购类别直接影响覆盖率</td>
+</tr>
+<tr>
+<td>UniScale</td>
+<td>同款模型的 21 种合同共享线性置信上界模型。训练逐题读取所选动作反馈，探索系数 1。奖励中正确性占 90%，对数费用折扣占 10%</td>
+<td><a href="https://proceedings.mlr.press/v306/huang26bd.html">Huang 等，ICML 2026</a>。工作流替代原推理强度，缺搜索与验证器。上下文和动作以拼接特征表示，线性均值没有二者的交互项。复验冻结更新</td>
+</tr>
+<tr>
+<td>Select-Then-Decompose</td>
+<td>在 D8、P8、H8、Y88、G88、F888、J888 选择首单，开发选定费用权重 0。前三种的付费回执置信度低于 0.70 时最多换答一次，保留置信度较高者</td>
+<td><a href="https://aclanthology.org/2025.emnlp-main.278/">Liu 等，EMNLP 2025</a>。选择器和验证器用训练数据拟合。D8 可改买 P8 或 H8，P8、H8 可改买 D9。显式分工结束即停，缺原提示式选择、开放分解和重复验证</td>
+</tr>
+<tr>
+<td>CLEAR</td>
+<td>M8 的 D8、P8、H8 对应 96、224、352 上限。拟合效用曲线，用训练分布二分求全局影子价格，允许零分配。训练均费目标为预估 D8 的 1.15 倍</td>
+<td><a href="https://proceedings.mlr.press/v306/wan26p.html">Wan 等，ICML 2026</a>。三个合同的提示也不同，无法单独识别长度效应。没有未来任务清单或跨题总量求解。H8 的五次尝试每种子均未成交</td>
+</tr>
+<tr>
+<td>PILOT</td>
+<td>从互不重叠的 400 个训练组共 1,600 题学习九款直答先验。其余 6,400 题仅获所选模型反馈，逐款更新线性置信上界模型。探索系数 1，复验使用冻结均值和预计预授权</td>
+<td><a href="https://arxiv.org/abs/2508.21141">Panda 等，2025</a>。缺人类偏好先验及跨题背包预算。评测期间不学习</td>
+</tr>
+</tbody></table></div>
+<p><strong>监督量与交付量不同。</strong> BEST-Route、CAP、Select-Then-Decompose、CLEAR 分别访问 80,000、32,000、64,000、24,000 个题与合同监督格。格中包括受阻后的零分或首答回退。CLEAR 在这些格中只有 16,003 次实付。Select-Then-Decompose 的验证器使用 D8、P8、H8、D9 的 24,003 份已付款训练回执。UniScale 用 8,000 个已选动作反馈，PILOT 用 14,400 个先验格和 6,400 个已选反馈。训练账单按访问的合同步骤记录，共享前序可能重复出现，底层服务均来自已有缓存。</p>
+<p><strong>实际决策。</strong> 下列计数合并五个种子的 22,000 题次。相同原题会反复出现。</p>
+<ul>
+<li>Select-Then-Decompose 请求换答 3,005 次，实付 1,109 次。实付后保留首答 762 次、采用后答 347 次，其中改对 24 次、改坏 11 次。1,896 次换答未成交且保留首答，另有 75 题次没有可提交结果。</li>
+<li>UniScale 在 21,926 题次上选择 G88。这一结果主要反映固定分工的表现。BEST-Route 没有使用双采样，因此不能用本次成绩判断多次采样是否有效。</li>
+<li>每个种子 CAP 主动停止 1,895 题，另有 1 题未提交。CLEAR 主动停止 462 题，另有 5 题因预授权受阻。BEST-Route、CAP、CLEAR 的模型与复验账本在五种子间完全相同。Select-Then-Decompose 的拟合相同，换答使用不同随机流。</li>
+</ul>
+<p><a href="../extensions/protocol.json">预定候选与信息权限</a> · <a href="../extensions/policies.py">决策实现</a> · <a href="../data/extra_dev_selection.csv">开发选择</a> · <a href="../data/extra_training.csv">监督量与训练成本</a> · <a href="../data/extra_routes.csv">首单分布</a> · <a href="../data/extra_decisions.csv">买后行为</a></p>
+<h2>怎样读帕累托前沿和区间</h2>
+<p>前沿只比较本表 15 个点的平均实付与正确率。排除未展示的历史质量设置会改变前沿，例如把该设置放回去，MasRouter 将退出前沿。原始归档键保留于<a href="../data/reference.csv">历史表</a>供复算。若要求各题都能提交，本表的前沿依次为 BEST-Route、Direct、PILOT 和 Dynamic。按均费筛选不会重开市场，也不保证单题满足相同额度。</p>
+<p>统计复核先核对三个分区的计数、得分、提交、账单和预授权上界。按新材料、留来源与新组合三组分别有放回重抽 500、300、300 个材料簇，并交叉重抽五个配对种子。每次所有方法使用相同的簇与种子，重复 10,000 次，取第 2.5 和 97.5 百分位。相对 Solo 的差值先在同一次重抽内相减。这是开放复验的探索性逐项区间，不支持整榜同时显著或原生算法优劣的主张。</p>
+<p>另按宽口径关联剔除与训练、开发或校准相连的 76 题，保留 4,324 题。分区及敏感性结果均从同一条完整轨迹筛选。换答策略使用共享随机流，单跑子集时结果可能变化。独立题量仍是 4,400 题，不能把各层重复相加。</p>
+<p><a href="../data/fixed_panels.csv">逐种子分区</a> · <a href="../data/fixed_intervals.csv">配对源表</a> · <a href="../examples/fixed_intervals.py">复算脚本</a> · <a href="DATA.md">数据卡</a></p>
+<h2>离线复算</h2>
+<p>在完整包根目录使用 Python 3.10 的 Linux 环境，按 <a href="../requirements.txt">依赖清单</a> 安装版本。前两条只需标准库。已有历史重训目录时，可以直接用它替换 <code>../base</code>。</p>
+<pre><code class="language-bash">python3 -I -B tm.py check
+python3 -I -B examples/check_results.py
+python3 -I -B tm.py train-six --workers 4 --out ../six
+python3 -I -B tm.py train --workers 4 --out ../base
+python3 -I -B examples/fixed_intervals.py --base ../base --six ../six --out ../paired
+</code></pre>
+<p>每次使用新目录。<code>train-six</code> 自动核对冻结设置、分区和交易汇总。<code>train</code> 保留历史配置用于比对。不同浮点库可能改变临界决策，复算脚本会报告偏差。没有新增市场成绩或原生论文复现。</p>
+</article><article class="methods" id="en" lang="en" data-file="docs/METHODS.en.md" data-sha256="c5dc0c1b007eceaaaf08945ad786b73f61b932ea63e33b6f384b97d1212c290b"><h1>Buyer methods and limits</h1>
+<p><a href="../README.html#en">Project</a> · <a href="#zh">中文</a> · <a href="../results/index.html?lang=en">Interactive report</a> · <a href="../data/fixed_service.csv">Main table</a></p>
+<p><strong>V12 R3 compares executable fixed-service policies.</strong> We show one setting per method. Four controls, three earlier literature adaptations, Solo and Dynamic use archived predictions. We fitted lightweight buyers for the six additional adaptations on the original split and checked their purchases against the same cached services. The nine research baselines describe the restricted implementations below. Their original services, training corpora and complete workflows were unavailable here.</p>
+<h2>Common protocol</h2>
+<ul>
+<li><strong>Data.</strong> The splits reserve 8,000 tasks for fitting, 1,200 for development and 800 for calibration. The six additions skip calibration. Open evaluation has 2,000 new-material, 1,200 held-source and 1,200 new-combination tasks from 1,100 core material groups. Only 186 of these are original upstream questions. Rules produced the other 4,214. The evaluator reuses frozen contract grades without independently regrading the underlying answers. The materials have been studied previously.</li>
+<li><strong>Information.</strong> Before purchase, a buyer observes public task features, offers and available funds. The additions use at most 321 features including 267 base features, 40 public statistics, log length and 13 format indicators. Fitting data determine scaling. The first payment unlocks a receipt. Pre-purchase inputs exclude task IDs, hidden source labels, outcomes, realized outputs and future charges.</li>
+<li><strong>Accounting.</strong> Each task starts with 1,000 simulated micro-CNY. Each step reserves its limit, charges its usage and releases the excess immediately. Split workflows, reviews and paid answer selection all count. A task without a submitted contract result scores zero. A blocked follow-up can leave a paid first answer intact. Submission alone cannot guarantee a nonempty, parseable or correct response.</li>
+<li><strong>Denominator.</strong> We average over all 4,400 arrivals per seed and then over five paired seeds. Controller CPU time is separate from service charges. The historical runs and six additions differ in supervision, menus and tuning opportunities. All three differences can affect the results.</li>
+</ul>
+<h2>Nine archived buyers</h2>
+<div class="scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th>Method</th>
+<th>Decision</th>
+<th>Coverage or limit</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Direct</td>
+<td>Always buy D9</td>
+<td>A direct answer from M9</td>
+</tr>
+<tr>
+<td>Plan</td>
+<td>Always buy H5</td>
+<td>A plan and an answer from M5 within a single call</td>
+</tr>
+<tr>
+<td>Fixed</td>
+<td>Always buy G88</td>
+<td>M8 extracts and then synthesizes in two paid calls</td>
+</tr>
+<tr>
+<td>Repeat</td>
+<td>Always buy K88</td>
+<td>M8 samples twice and selects or revises in a third paid call</td>
+</tr>
+<tr>
+<td>Cascade Routing</td>
+<td>Estimate quality, price and error correlations, then decide whether to buy again and which result to keep</td>
+<td><a href="https://proceedings.mlr.press/v267/dekoninck25a.html">Dekoninck et al., ICML 2025</a>. At most two single answers, fee weight 0.05</td>
+</tr>
+<tr>
+<td>MasRouter</td>
+<td>Choose a coordination pattern, roles and models hierarchically, then deploy deterministically</td>
+<td><a href="https://aclanthology.org/2025.acl-long.757/">Yue et al., ACL 2025</a>. Finite workflow tree, shuffled training, fee weight 0.025</td>
+</tr>
+<tr>
+<td>CARL</td>
+<td>Estimate the conditional gain over a direct answer from logged actions and randomized probes, with a conservative fallback</td>
+<td><a href="https://aclanthology.org/2026.emnlp-main.2214/">Wei et al., EMNLP 2026</a>. Only D9 and G88, 15% random probe mixture, propensity adjustment and calibration</td>
+</tr>
+<tr>
+<td>Solo</td>
+<td>Stack grouped out-of-fold predictions of quality and price to choose a single contract</td>
+<td>At most one order under the cash gate</td>
+</tr>
+<tr>
+<td>Dynamic (Ours)</td>
+<td>Use a cost-sensitive initial choice, consider a split, and allow review or retention after purchase</td>
+<td>The display uses the archived <code>Econ90</code> setting, with shrinkage predictors and fee weight 0.4 on both sides</td>
+</tr>
+</tbody></table></div>
+<p><a href="../open/spec.json">Archived settings</a> · <a href="../retrain/score.py">Archived buyer refit</a> · <a href="../retrain/decide.py">Decisions and settlement</a></p>
+<h2>Six additional restricted adaptations</h2>
+<p>After training and development checks, each method chose from three predefined settings. The criterion was five-seed mean development accuracy minus <code>0.10 × mean fee / 1000</code>. Lower fees broke ties, followed by grid order. All choices were frozen before evaluating the full open panel once. Supervision counts below refer to one fit.</p>
+<div class="scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th>Method</th>
+<th>Implemented decision</th>
+<th>Missing native capability or restriction</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>BEST-Route</td>
+<td>Estimate the probability of matching or beating D9 for nine direct actions and K88. Choose the cheapest predicted bill meeting 0.95. Ties include two wrong answers</td>
+<td><a href="https://proceedings.mlr.press/v267/ding25d.html">Ding et al., ICML 2025</a>. Only M8 can sample twice, followed by paid selection or revision. The original reward model and general sample counts are unavailable. K88 was never selected</td>
+</tr>
+<tr>
+<td>CAP</td>
+<td>Fix M8. Sort D8, V88, G88 and J888 by mean training cost. Classify the first successful protocol or abstain. Inverse regularization C is 0.25</td>
+<td><a href="https://aclanthology.org/2026.findings-emnlp.1275/">Yang et al., Findings of EMNLP 2026</a>. CAP is our shorthand for cost-aware protocol routing. Cached flows stand in for plan-execute-review and broadcast. Abstention reduces coverage</td>
+</tr>
+<tr>
+<td>UniScale</td>
+<td>Shared LinUCB over 21 same-model contracts. Observe only the selected training action. Exploration coefficient 1. Reward weights correctness at 90% and a log fee discount at 10%</td>
+<td><a href="https://proceedings.mlr.press/v306/huang26bd.html">Huang et al., ICML 2026</a>. Workflows proxy inference effort. Search and a verifier are absent. The additive linear mean on concatenated context and action features lacks interaction terms. No evaluation updates</td>
+</tr>
+<tr>
+<td>Select-Then-Decompose</td>
+<td>Start with D8, P8, H8, Y88, G88, F888 or J888. Development selected zero fee penalty. For the first three, paid receipt confidence below 0.70 allows one switch. Keep the more confident answer</td>
+<td><a href="https://aclanthology.org/2025.emnlp-main.278/">Liu et al., EMNLP 2025</a>. Fitted selector and validator. D8 may switch to P8 or H8, and P8 or H8 to D9. Explicit workflows terminate. The original prompting, free-form decomposition and repeated verification are unavailable</td>
+</tr>
+<tr>
+<td>CLEAR</td>
+<td>Fit a shifted-surge curve on D8, P8 and H8 with caps of 96, 224 and 352. Solve for a shadow price on the training distribution. The target is 1.15 times predicted D8 spending. Zero allocation is allowed</td>
+<td><a href="https://proceedings.mlr.press/v306/wan26p.html">Wan et al., ICML 2026</a>. Prompts change along with caps. No future query list or online global allocation. All five H8 attempts per seed were blocked</td>
+</tr>
+<tr>
+<td>PILOT</td>
+<td>Form a nine-arm prior on 1,600 tasks from 400 disjoint training groups. Update arm-specific LinUCB from 6,400 selected-only responses. Exploration coefficient 1. Use frozen mean rewards and predicted holds at evaluation</td>
+<td><a href="https://arxiv.org/abs/2508.21141">Panda et al., 2025</a>. No human preference prior, cross-task knapsack or evaluation updates</td>
+</tr>
+</tbody></table></div>
+<p><strong>Supervision and delivery counts differ.</strong> BEST-Route, CAP, Select-Then-Decompose and CLEAR use 80,000, 32,000, 64,000 and 24,000 task–contract cells per fit. These include denials scoring zero and first-answer fallbacks. CLEAR records 16,003 paid steps. The Select-Then-Decompose validator uses 24,003 paid training receipts from D8, P8, H8 and D9. UniScale gets 8,000 chosen outcomes. PILOT gets 14,400 prior cells and 6,400 chosen outcomes. Training charges count accessed contract steps. Shared prefixes can recur. All underlying calls came from the cache.</p>
+<p><strong>Observed decisions.</strong> These counts cover 22,000 task–seed observations for each buyer. Each task appears five times.</p>
+<ul>
+<li>Select-Then-Decompose requested 3,005 switches and paid for 1,109. It kept the first answer 762 times and adopted the second 347 times. Of these changes, 24 fixed an error and 11 spoiled a correct answer. Another 1,896 blocked switches left the first answer intact. There were 75 observations with no submission.</li>
+<li>UniScale chose G88 in 21,926 observations. The result largely reflects a fixed split. BEST-Route never sampled twice, so these runs cannot establish the value of repeated sampling.</li>
+<li>Per seed, CAP abstained on 1,895 tasks and missed one more submission. CLEAR abstained on 462 and lost another five at authorization. BEST-Route, CAP and CLEAR produced identical models and evaluation records across seeds. Select-Then-Decompose fitted the same model and varied the random switch stream.</li>
+</ul>
+<p><a href="../extensions/protocol.json">Grid and access rules</a> · <a href="../extensions/policies.py">Decisions</a> · <a href="../data/extra_dev_selection.csv">Selection</a> · <a href="../data/extra_training.csv">Supervision and cost</a> · <a href="../data/extra_routes.csv">Initial routes</a> · <a href="../data/extra_decisions.csv">Paid follow-ups</a></p>
+<h2>Pareto frontiers and uncertainty</h2>
+<p>The frontier covers mean fee and accuracy for the 15 displayed points. Adding the omitted archived quality setting would remove MasRouter from the frontier. <a href="../data/reference.csv">Archive keys</a> remain for reproducing previous studies. Requiring a submission for every task leaves BEST-Route, Direct, PILOT and Dynamic on this frontier. The fee filter changes which means are displayed. It does not enforce a new per-task cap or reopen a market.</p>
+<p>We checked tasks, correct answers, submissions, charges and peak holds for each split. Within the three splits we resampled 500, 300 and 300 material clusters with replacement and crossed them with resampled paired seeds. Each of 10,000 draws used the same clusters and seeds for all methods. The intervals use the 2.5th and 97.5th percentiles. Contrasts against Solo use differences within a draw. The intervals are exploratory and pointwise. They do not establish simultaneous wins or a ranking of native methods.</p>
+<p>A broader linkage filter removes 76 tasks associated with fitting, development or calibration, leaving 4,324 tasks. All split and sensitivity results filter the recorded full-panel trajectories. Replaying only a subset could change random switches because they use a shared stream. The primary denominator remains 4,400 tasks.</p>
+<p><a href="../data/fixed_panels.csv">Per-seed results</a> · <a href="../data/fixed_intervals.csv">Intervals</a> · <a href="../examples/fixed_intervals.py">Computation</a> · <a href="DATA.md">Data card</a></p>
+<h2>Offline reproduction</h2>
+<p>Run these commands in the complete release directory with Python 3.10 on Linux and the <a href="../requirements.txt">pinned dependencies</a>. The first two commands need only the standard library. A matching archived refit can replace <code>../base</code>.</p>
+<pre><code class="language-bash">python3 -I -B tm.py check
+python3 -I -B examples/check_results.py
+python3 -I -B tm.py train-six --workers 4 --out ../six
+python3 -I -B tm.py train --workers 4 --out ../base
+python3 -I -B examples/fixed_intervals.py --base ../base --six ../six --out ../paired
+</code></pre>
+<p>Use fresh directories. <code>train-six</code> checks settings, split summaries and settlement. <code>train</code> preserves historical settings for reconciliation. Numerical libraries may change borderline choices and the scripts report deviations. This supplement adds fixed-service measurements only.</p>
+</article></html>
