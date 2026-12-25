@@ -86,7 +86,7 @@ python3 -I -B tm.py real --panel transfer --buyer ../buyer.py --out ../mine
 
 **公开包的评测范围。** 每道题对应真实任务的买前特征、模型推理结果派生的得分及逐步账单。外部买家可以据此评测路由、分工和停购，无法在此接口直接阅读原文、重新提示模型或生成任意后继。原始交付、标准答案和隐藏店铺映射留在评测端。离线数据可由本地用户检查，禁止用未购结果决策。成绩属于开放复验。
 
-![卖家报价、买家拆单、市场结算和连续钱包评分](assets/market-overview-zh.png)
+[![卖家报价、买家拆单、市场结算和连续钱包评分](https://cdn.jsdelivr.net/gh/fuyanjie/token-market@a538c17d3e74f7bd8d7ea3c47c0f6c8b83ff4af9/assets/market-overview-zh.png)](assets/market-overview-zh.png)
 
 ## 贡献一 · 卖方策略行为模拟器
 
@@ -205,7 +205,7 @@ python3 -I -B examples/compare_orders.py
 
 四种基础对照、九种文献方法和两种自研买家共用 **4,400 道开放复验题、1,100 个材料簇**。每题可用 1,000 模拟微元，逐步预授权、结算和返还。每种方法只列一行。Dynamic 采用经济策略。文献方法均为受限适配，点击方法名查看原论文。训练反馈、可用工作流和原生流程缺口见[方法说明](docs/METHODS.md)。
 
-![固定服务下 15 种方法的成本与正确率。绿色表示本表的六个帕累托前沿点。](assets/cost-zh.png)
+[![固定服务下 15 种方法的成本与正确率。绿色表示本表的六个帕累托前沿点。](https://cdn.jsdelivr.net/gh/fuyanjie/token-market@a538c17d3e74f7bd8d7ea3c47c0f6c8b83ff4af9/assets/cost-zh.png)](assets/cost-zh.png)
 
 绿色标出**本表 15 种方法中**位于帕累托前沿的六个点，依据每题平均实付和正确率计算。前沿会随纳入的方法变化。费用和调用数都按全部到达题计算，含主动停购和失败。提交率表示有可交付的合同结果，未提交计错。追加受阻时可以保留已经买到的首答。
 
@@ -253,7 +253,7 @@ python3 -I -B examples/compare_orders.py
 
 **公开重开与归档研究分开读。** `shared` 默认每席 12,000 模拟微元，卖家全部履约。下图来自归档的受监管市场，每席连续处理 40 题，标准钱包为 15,200 模拟微元，另测半额与双倍。六席共享供给，24 次轮换沿用相同题目。
 
-![Dynamic 相对 Solo 的三档钱包得分和费用变化。半额钱包的实付差区间跨过零。](assets/six-seats-zh.png)
+[![Dynamic 相对 Solo 的三档钱包得分和费用变化。半额钱包的实付差区间跨过零。](https://cdn.jsdelivr.net/gh/fuyanjie/token-market@a538c17d3e74f7bd8d7ea3c47c0f6c8b83ff4af9/assets/six-seats-zh.png)](assets/six-seats-zh.png)
 
 Dynamic 减 Solo，方括号内为 95% 置信区间。预算和实付以模拟微元计。 [查看矢量图](assets/wallet-zh.svg)
 
@@ -271,7 +271,7 @@ Dynamic 减 Solo，方括号内为 95% 置信区间。预算和实付以模拟�
 
 **同样的采购经验，按什么顺序学？** 想象买家连续做了几批财报核验，再转到其他任务。它可能学会判断哪种服务擅长核验数字，也可能只记住了某一题上哪家店答对了。我们用两项测量区分这两种情况。这里单独训练买方预测器，按预测质量选合同。图中的 2,000 题属于前述 4,400 题，评测目标与计费榜不同。
 
-![四种训练顺序的原题特异效应与新材料正确率变化。静态混合的平均正确率最高，按操作链式训练的原题特异效应最低。](assets/learning-zh.png)
+[![四种训练顺序的原题特异效应与新材料正确率变化。静态混合的平均正确率最高，按操作链式训练的原题特异效应最低。](https://cdn.jsdelivr.net/gh/fuyanjie/token-market@a538c17d3e74f7bd8d7ea3c47c0f6c8b83ff4af9/assets/learning-zh.png)](assets/learning-zh.png)
 
 *两图都将静态混合设为零。左图为原题特异效应的相对变化，负值表示原题依赖减弱。右图为新材料正确率差，正值表示泛化提高。原始基线分别为 0.02471 和 63.77%。*
 
