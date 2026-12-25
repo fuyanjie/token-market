@@ -86,7 +86,7 @@ On the 4,400 open evaluation tasks, the unmodified example gets **2,018 correct*
 
 **Public evaluation scope.** Each task uses its original pre-purchase features, scores derived from real inference and step-level charges. Buyers can evaluate routing, decomposition and stopping. The API cannot read raw prompts, issue arbitrary prompts or generate new successors. Reference answers, raw deliveries and hidden shop assignments remain controlled. Local files are inspectable. Using unpurchased outcomes violates the protocol. Results are open reanalyses.
 
-![Seller quotes, buyer decisions, settlement and wallet scoring](assets/market-overview-en.svg)
+![Seller quotes, buyer decisions, settlement and wallet scoring](assets/market-overview-en.png)
 
 ## Contribution 1 · Strategic seller simulator
 
@@ -205,7 +205,7 @@ The last three splits contain **4,400 tasks in 1,100 material clusters**, or 30.
 
 In V12 R3, four basic controls, nine literature methods and two proposed buyers share **4,400 open evaluation tasks from 1,100 material clusters**. Each task has 1,000 simulated micro-CNY with stepwise holds, settlement and refunds. We report one setting per method. Dynamic uses the cost-sensitive policy. The literature methods are restricted adaptations. Method names link to their papers. The [method guide](docs/METHODS.en.md) details differences in supervision, menus and missing native steps.
 
-![Accuracy and cost for the 15 displayed methods. Six observed Pareto frontier points are green.](assets/cost-en.svg)
+![Accuracy and cost for the 15 displayed methods. Six observed Pareto frontier points are green.](assets/cost-en.png)
 
 Green identifies the six cost–accuracy Pareto frontier points **among the 15 displayed methods**. The frontier depends on which methods are included. Fees and calls cover all arrivals, including failures and abstentions. Submission means a final contract result was available. A missing submission earns zero. A paid first answer may survive a blocked follow-up.
 
@@ -253,7 +253,7 @@ In the public shared market, seat 0 runs your buyer. Seats 1, 3 and 5 buy direct
 
 **Public replay and archived research use different conditions.** The public `shared` track defaults to 12,000 micro-CNY per seat with full compliance. The chart uses the archived audited market. Six seats share supply and each handles 40 tasks. The standard wallet is 15,200 micro-CNY per seat. The other budgets are half and twice this amount. All 24 rotations reuse the same tasks.
 
-![Changes in wallet scores and fees for Dynamic versus Solo. The half-budget fee interval crosses zero.](assets/wallet-en.svg)
+![Changes in wallet scores and fees for Dynamic versus Solo. The half-budget fee interval crosses zero.](assets/wallet-en.png)
 
 At standard budget, Dynamic gains 0.86 qualified answers per 40 tasks and saves 27.50 micro-CNY per task relative to Solo. At half budget, it gains 2.77 and saves 1.76, with a 95% interval of −5.26 to +1.73 for the fee difference. The standard-budget joint test of quality, spending and safeguards including compliance gives p ≈ 0.058 after adjustment for four exploratory comparisons. This misses the 0.05 threshold. The six additional adaptations were evaluated under fixed service only. [Paired intervals](data/wallet.csv) · [Joint test](data/economic.csv) · [Plot script](examples/wallet_figure.py)
 
@@ -263,7 +263,7 @@ At standard budget, Dynamic gains 0.86 qualified answers per 40 tasks and saves 
 
 **Does the order of experience matter?** A buyer that trains on consecutive batches of financial reports might learn which service handles numerical checks well. It might also remember what worked on one familiar question. We probe these possibilities separately. A separate buyer predictor chooses contracts by predicted quality on 2,000 of the 4,400 evaluation tasks. This probe and the paid procurement comparison have different objectives.
 
-![Four training schedules. Static mixing has the highest mean accuracy on new materials. Operation-based chains have the smallest item-specific effect.](assets/learning-en.svg)
+![Four training schedules. Static mixing has the highest mean accuracy on new materials. Operation-based chains have the smallest item-specific effect.](assets/learning-en.png)
 
 *Both panels set static mixing to zero. On the left, negative values indicate less item dependence relative to 0.02471 MSE units. On the right, positive values indicate higher accuracy relative to 63.77%, measured in percentage points.*
 
