@@ -18,7 +18,7 @@
 2. **Multi-order tasks and baselines.** Compare planned single calls, repeated sampling, evidence collection, synthesis and review on the same materials. Track how actual predecessors affect downstream deliveries and total cost.
 3. **Buyer benchmark.** A buyer may remember which service worked for a particular financial report. Can it choose well on a new report? Our [training-order experiment](#transfer-and-memory) measures item dependence and performance on unseen materials. Separate wallet evaluations track spending and compliance.
 
-> **Less item-specific memorization, similar accuracy on new materials.** Compared with static mixing, operation-based chains reduced the item-specific effect by about 38%, with accuracy just 0.16 percentage points lower. Compared with dispersed short blocks, long blocks showed both lower item dependence and slightly higher accuracy, up 0.22 points.
+> **The effect of training order depends on how buyers predict quality.** Compared with ten mixed passes, nine chained passes followed by one mixed pass reduced the item effect by 19.24% for Hybrid Solo and 21.11% for Hybrid Dynamic. Accuracy on new materials rose by 0.472 and 0.465 percentage points, respectively. Both buyers spent more on average. The ensemble still had the highest accuracy.
 
 **Why evaluate a sequence?** Dynamic saves 30.18 simulated micro-CNY per task relative to Solo under fixed service. In the six-seat market the saving is 27.50 at the standard wallet and 1.76 at half budget. The interval at half budget crosses zero. A sequence reveals how much spending changes as cash runs low.
 
@@ -267,37 +267,69 @@ At standard budget, Dynamic gains 0.86 qualified answers per 40 tasks and saves 
 
 ### Transfer and memory
 
-**Static mixing and chained training differ in what each batch contains.** Both use 3,200 training slots, eight exposures per item and 640 updates. Static mixing draws five tasks from each of eight domains in every batch. The operation-based chain divides tasks into eight groups by operation mix. For seven passes it runs ten consecutive batches per group before switching. Both schedules share the final 80 mixed batches. The buyer retains its parameters and optimizer state across switches.
+#### Ten passes with domain groups
 
-**Does the order of experience matter?** A buyer that trains on consecutive batches of financial reports might learn which service handles numerical checks well. It might also remember what worked on one familiar question. We probe these possibilities separately. A separate buyer predictor chooses contracts by predicted quality on 2,000 of the 4,400 evaluation tasks. This probe and the paid procurement comparison have different objectives.
+**Does weaker dependence on individual items help buyers choose more accurately on new materials?** Here all three schedules group by domain. Static mixing takes five tasks from each of eight domains per batch. Chained training runs ten consecutive batches per domain before switching. The 9 + 1 schedule shares the first nine passes with the pure chain and mixes domains in the final pass. All three use 3,200 training slots and 800 updates.
 
-[![Four training schedules. Static mixing has the highest mean accuracy on new materials. Operation-based chains have the smallest item-specific effect.](https://cdn.jsdelivr.net/gh/fuyanjie/token-market@a538c17d3e74f7bd8d7ea3c47c0f6c8b83ff4af9/assets/learning-en.png)](assets/learning-en.png)
+[![Standalone predictor after ten passes of static mixing, pure domain chains or nine chained passes and a final mixed pass.](https://cdn.jsdelivr.net/gh/fuyanjie/token-market@9da68503b1dfa148fa26cb3435d2b4d4a2602239/assets/predictor-order-en.png)](assets/predictor-order-en.png)
 
-*Both panels set static mixing to zero. On the left, negative values indicate less item dependence relative to 0.02471 MSE units. On the right, positive values indicate higher accuracy relative to 63.77%, measured in percentage points.*
+**Memory on the left, generalization on the right.** We replace a matched training example with the original item in the same slot. From the reduction in prediction error on that item, we subtract the improvement on another question using the same material and operation. A smaller effect indicates less dependence on the original item. The right panel shows accuracy when the predictor selects contracts by quality on 2,000 in-domain tasks from new materials. The pure chain has the smallest item effect. The 9 + 1 schedule has the highest mean accuracy.
 
-**Left · Memorization.** Train paired buyers with either the original question or a matched replacement in the same slot. Measure how much including the original reduces the buyer’s quality prediction error on it. Subtract the improvement on another question requiring the same operation on the same material. This item-specific effect fell from 0.02471 under static mixing to 0.01528 under operation-based chains, a reduction of about 38%. The probe measures how much the buyer depends on a particular example. The 38% figure describes a relative change in an error difference. It does not count forgotten questions.
+The standalone predictor chooses among 30 contracts by predicted quality alone. The 9 + 1 schedule gained 0.841 percentage points over the pure chain and 0.203 over static mixing. The latter difference did not survive multiplicity correction. [Seed results](data/predictor_order.csv) · [Paired tests](data/predictor_contrasts.csv)
 
-**Right · Generalization.** Buyers chose contracts by predicted quality on the same 2,000 tasks from new materials. Accuracy averaged 63.77% with static mixing and 63.60% with operation-based chains. The difference from unrounded means was −0.16 percentage points, with four paired seeds down and one up. The means were close. We did not test statistical equivalence.
+#### Solo and Dynamic across 18 configurations
 
-**When did accuracy improve slightly?** In a supplementary comparison, both operation-based chains and dispersed short blocks ended with one balanced pass. Long blocks showed a 16% smaller item-specific effect and 63.60% accuracy versus 63.38% for short blocks. Accuracy rose slightly in all five paired seeds. This comparison shows that lower item dependence and higher accuracy can coexist under these schedules.
+**Does weaker dependence on individual items improve procurement on new materials?** We tested three pre-purchase quality predictors under all three schedules for each buyer. Solo can place at most one order from 13 contracts. Dynamic has 30 contracts and can follow up after a paid response. Each task has a cap of 1,000 simulated micro-CNY. We score the answer the buyer adopts.
 
-<details><summary>Four schedules, sample sizes and reproduction</summary>
+- **Neural** predicts contract quality directly with a neural network.
+- **Hybrid** estimates average quality by contract and response format on other materials. A neural network learns how far the current task departs from that average.
+- **Ensemble** retains the original buyer. Only its neural components change schedule. Trees, text models and other components stay fixed.
 
-**Lowest static-mixing run.** We selected seed index 5 post hoc because it had the lowest static-mixing accuracy on the 2,000 new-material tasks. At that same seed, accuracy was 63.28% for static mixing and 63.08% for the operation-based chain, a difference of −0.20 percentage points. The chain’s item-specific effect was 37.5% smaller. This sensitivity check supplements the five-seed comparison. Only the first schedule mixes statically throughout.
+[![Relative to static mixing, 9 + 1 reduced the item effect in all six comparisons. Both Hybrid buyers gained accuracy. Ensemble accuracy changed little.](https://cdn.jsdelivr.net/gh/fuyanjie/token-market@9da68503b1dfa148fa26cb3435d2b4d4a2602239/assets/buyer-order-en.png)](assets/buyer-order-en.png)
 
-Each fit uses 3,200 training slots, eight exposures per task and 640 batches of 40. Model deliveries stay fixed. Sequential schedules carry the buyer’s parameters across blocks.
+**Which architecture benefited?** For Hybrid Solo and Dynamic, 9 + 1 reduced the item effect by **19.24% and 21.11%** and raised accuracy on new in-domain materials by **0.472 and 0.465 percentage points**, respectively. Accuracy rose for all five seeds in each buyer. All four tests survived Holm correction. Neural Solo also passed both tests. Neural Dynamic’s accuracy gain did not survive correction. Neither buyer showed a significant difference between the Hybrid and Neural gains after correction. We cannot conclude that the prior amplified the schedule effect.
 
-- **Static mixing.** Every batch contains five tasks from each of eight domains.
-- **Operation-based chains.** Group by operation mix and visit the groups in sequence for seven passes. End with one balanced pass.
-- **Dispersed short blocks.** Interleave batches from different groups. Repeat each five-batch block seven times, then finish with one balanced pass.
-- **Domain-based chain.** Complete seven passes within each domain before moving to the next. End with one balanced pass.
+**Which architecture achieved the highest accuracy?** Ensemble led within each buyer, although accuracy changed little across schedules. Relative to static mixing, 9 + 1 changed the selected contract on 40.87% and 44.71% of tasks for Hybrid Solo and Dynamic, versus 4.73% and 3.56% for Ensemble. Hybrid buyers spent an extra 7.61 and 1.38 simulated micro-CNY per task. The two schedules shared the same cap but differed in actual spending.
 
-Circles pair schedules by seed using 800 replacement pairs in 400 material groups. Diamonds compare five-seed means using the ratio minus one on the left and the accuracy difference on the right. All fits share the same new-material panel. The dots show seed variation. Grouping, batch composition and repetition spacing can change together, so the comparison cannot isolate one mechanism. Held-out sources and unseen operation combinations are separate panels.
+<details><summary>All 18 results · item dependence, accuracy and cost</summary>
 
-[Per-seed results](data/learning.csv) · [Plot script](examples/learning.py) · [Intervention details](docs/RESEARCH.md)
+Accuracy and mean cost cover the 2,000 in-domain tasks from new materials within the 4,400-task open evaluation above. A separate intervention estimates item dependence. Compare memory within each architecture and buyer because prediction scales and historical information differ.
+
+| Buyer | Architecture | Domain schedule | Item effect ↓ | Accuracy ↑ | Mean cost ↓ |
+|---|---|---|---:|---:|---:|
+| Solo | Neural | 10 mixed | 0.024207 | 57.385% | 235.56 |
+| Solo | Neural | 10 chained | 0.018076 | 56.922% | 234.48 |
+| Solo | Neural | 9 chained + 1 mixed | 0.019058 | 57.707% | 240.82 |
+| Solo | Hybrid | 10 mixed | 0.025800 | 57.207% | 232.91 |
+| Solo | Hybrid | 10 chained | 0.020127 | 57.114% | 236.48 |
+| Solo | Hybrid | 9 chained + 1 mixed | 0.020835 | 57.679% | 240.53 |
+| Solo | Ensemble | 10 mixed | 0.002052 | 60.069% | 253.44 |
+| Solo | Ensemble | 10 chained | 0.001670 | 60.042% | 253.61 |
+| Solo | Ensemble | 9 chained + 1 mixed | 0.001675 | 60.068% | 253.39 |
+| Dynamic | Neural | 10 mixed | 0.031342 | 59.406% | 200.15 |
+| Dynamic | Neural | 10 chained | 0.023364 | 58.541% | 198.21 |
+| Dynamic | Neural | 9 chained + 1 mixed | 0.024313 | 59.640% | 201.70 |
+| Dynamic | Hybrid | 10 mixed | 0.034265 | 59.271% | 202.58 |
+| Dynamic | Hybrid | 10 chained | 0.026752 | 58.755% | 201.50 |
+| Dynamic | Hybrid | 9 chained + 1 mixed | 0.027032 | 59.736% | 203.96 |
+| Dynamic | Ensemble | 10 mixed | 0.002667 | 62.589% | 211.06 |
+| Dynamic | Ensemble | 10 chained | 0.002138 | 62.595% | 211.80 |
+| Dynamic | Ensemble | 9 chained + 1 mixed | 0.002215 | 62.583% | 210.94 |
+
+</details>
+
+<details><summary>Inference and reproduction</summary>
+
+Each intervention keeps 3,199 shared training slots and swaps the original item for a matched alternative at the same position. Hybrid uses five-fold cross-fitting by material cluster on the shared data, excluding both swapped items. Solo and Dynamic share quality predictions within Neural and within Hybrid. Each buyer retains its cost estimates, authorization rules and post-purchase decisions. We reused the six archived Ensemble runs. This study did not rerun the six-seat market.
+
+The 800 swaps share 400 material blocks. The 2,000 in-domain tasks cover 500 material clusters. We used five paired seeds and 10,000 paired bootstrap draws. Bars show unadjusted 95% intervals. The standalone predictor retains the 124-test correction from the training-length study. For buyers, we applied Holm correction separately to 24 primary tests and 12 architecture interactions. These previously analyzed open materials cannot establish that weaker item dependence caused better generalization or that template dependence disappeared.
+
+[Means and transfer panels](data/buyer_order_means.csv) · [Per-seed results](data/buyer_order_seeds.csv) · [Paired tests](data/buyer_order_tests.csv) · [Interactions](data/buyer_order_interaction.csv) · [Script](examples/buyer_order.py)
+
+M, C and T denote static mixing, the pure chain and 9 + 1. This command checks means and contrasts against seed records and redraws the buyer chart with archived intervals. Estimating the intervals again requires item-level records.
 
 ```bash
-python3 -I -B examples/learning.py --out ../learning-figures
+python3 -I -B examples/buyer_order.py --out ../buyer-figures
 ```
 
 </details>
