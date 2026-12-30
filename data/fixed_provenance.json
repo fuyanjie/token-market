@@ -4,7 +4,7 @@
   "scope": "Open reanalysis of frozen service outcomes. Simulated settlement. One cost-sensitive Dynamic. No fresh base inference or new market rollout.",
   "base_manifest": "81b2246c063c48d5118f8058b4578f41d047ecd912260ec6064a016626ad7782",
   "inputs": {
-    "market.json": "44cc0b3f06b713d9e9a3ddd823e4561a6be98c7c0b92f0ec5cec90089d1e0b5a",
+    "market.json": "f404bafa217611ad70ba5c0474f518f60eb53e96a5002d3cf29f7a08e7eedc69",
     "market.py": "7ed9dc3d6c3b9af9ffd241fccb4a9f5d50fe959bad1f59915ce52a1ffaec0bf7",
     "open/context.npz": "d7d3f33c35cfd603c7e07c617b2657673d1301791c65d97fbad79682d24f879c",
     "open/engine.npz": "983b169749b1ec5f20bb1019226bda695ca56e6fa084f6ab580048f743514d6e",
@@ -59,7 +59,7 @@
     "weak_clean": 4324
   },
   "fit_signature": "6aa750e3611024eaf98fc0d91475bcc7e37ca256f3413ad3186e7b5d4238cc7c",
-  "distributed_signature": "781dcb02a5585a4b4d1132c0d9e7f2884d5c1feac25000e4d9f40be7010c8143",
+  "distributed_signature": "566fdff4d780c04aa476508e3acecf6c4095a5288a7f16ee335b3e2b7fb3e982",
   "dev_grid_indices_zero_based": {
     "BEST-Route": 2,
     "CAP": 0,

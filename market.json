@@ -5,6 +5,7 @@
   "period": 4,
   "rounds": 40,
   "rotations": 24,
+
   "variable": [
     "M6",
     "M8",
