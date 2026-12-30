@@ -44,7 +44,7 @@ def options(argv=None):
         'thin': 'six-seat buyer replay with restricted supply',
         'audit-market': 'check archived wallet and eight-pass intervention summaries',
         'train': 'refit the original fixed-service controllers on Linux',
-        'train-six': 'refit the six additional restricted adaptations on Linux',
+        'train-six': 'refit the six restricted adaptations on Linux',
         'memory': 'refit eight-pass intervention pairs on Linux',
         'all': 'run the public refit and replay pipeline on Linux',
         'mix': 'compute an uncapped, task-independent contract mixture',
