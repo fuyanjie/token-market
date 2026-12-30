@@ -13,6 +13,3 @@ SHA256SUMS text eol=lf
 data/*.csv -text
 open/*.npz binary
 open/*.gz binary
-
-# Keep historical experiments in Git and outside the benchmark archive.
-legacy export-ignore
