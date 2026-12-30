@@ -1,3 +1,4 @@
+# 合成任务与六席交易示例
 """Transparent practice track. Generated tasks, replies and seller states only."""
 import hashlib
 import random
