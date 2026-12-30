@@ -2,16 +2,16 @@
 
 [Project](../README.en.md) · [中文](METHODS.md) · [Interactive report](../results/index.html) · [Main table](../data/fixed_service.csv)
 
-**This study compares executable fixed-service policies.** We show one setting per method. Four controls, three earlier literature adaptations, Solo and Dynamic use archived predictions. We fitted lightweight buyers for the six additional adaptations on the original split and checked their purchases against the same cached services. The nine research baselines describe the restricted implementations below. Their original services, training corpora and complete workflows were unavailable here.
+**This study compares executable fixed-service policies.** We show one setting per method. Four controls, three literature adaptations, Solo and Dynamic use archived predictions. We fitted lightweight buyers for the six contract-restricted adaptations on the original split and checked their purchases against the same cached services. The nine research baselines describe the restricted implementations below. Their original services, training corpora and complete workflows were unavailable here.
 
 ## Common protocol
 
-- **Data.** The splits reserve 8,000 tasks for fitting, 1,200 for development and 800 for calibration. The six additions skip calibration. Open evaluation has 2,000 new-material, 1,200 held-source and 1,200 new-combination tasks from 1,100 core material groups. Only 186 of these are original upstream questions. Rules produced the other 4,214. The evaluator reuses frozen contract grades without independently regrading the underlying answers. The materials have been studied previously.
-- **Information.** Before purchase, a buyer observes public task features, offers and available funds. The additions use at most 321 features including 267 base features, 40 public statistics, log length and 13 format indicators. Fitting data determine scaling. The first payment unlocks a receipt. Pre-purchase inputs exclude task IDs, hidden source labels, outcomes, realized outputs and future charges.
+- **Data.** The splits reserve 8,000 tasks for fitting, 1,200 for development and 800 for calibration. The six restricted policies skip calibration. Open evaluation has 2,000 new-material, 1,200 held-source and 1,200 new-combination tasks from 1,100 core material groups. Only 186 of these are original upstream questions. Rules produced the other 4,214. The evaluator reuses frozen contract grades without independently regrading the underlying answers. The materials have been studied previously.
+- **Information.** Before purchase, a buyer observes public task features, offers and available funds. The six restricted policies use at most 321 features including 267 base features, 40 public statistics, log length and 13 format indicators. Fitting data determine scaling. The first payment unlocks a receipt. Pre-purchase inputs exclude task IDs, hidden source labels, outcomes, realized outputs and future charges.
 - **Accounting.** Each task starts with 1,000 simulated micro-CNY. Each step reserves its limit, charges its usage and releases the excess immediately. Split workflows, reviews and paid answer selection all count. A task without a submitted contract result scores zero. A blocked follow-up can leave a paid first answer intact. Submission alone cannot guarantee a nonempty, parseable or correct response.
-- **Denominator.** We average over all 4,400 arrivals per seed and then over five paired seeds. Controller CPU time is separate from service charges. The historical runs and six additions differ in supervision, menus and tuning opportunities. All three differences can affect the results.
+- **Denominator.** We average over all 4,400 arrivals per seed and then over five paired seeds. Controller CPU time is separate from service charges. The historical runs and six restricted policies differ in supervision, menus and tuning opportunities. All three differences can affect the results.
 
-## Nine archived buyers
+## Nine buyer policies
 
 | Method | Decision | Coverage or limit |
 |---|---|---|
@@ -27,7 +27,7 @@
 
 [Archived settings](../open/spec.json) · [Archived buyer refit](../retrain/score.py) · [Decisions and settlement](../retrain/decide.py)
 
-## Six additional restricted adaptations
+## Six restricted literature adaptations
 
 After training and development checks, each method chose from three predefined settings. The criterion was five-seed mean development accuracy minus `0.10 × mean fee / 1000`. Lower fees broke ties, followed by grid order. All choices were frozen before evaluating the full open panel once. Supervision counts below refer to one fit.
 

@@ -22,11 +22,11 @@ The planned extraction and fusion paths execute their registered steps on measur
 
 ## Refit and reconcile
 
-The [buyer guide](METHODS.en.md) and [中文方法说明](METHODS.md) describe each comparator, paper links, supported actions, training feedback and unimplemented native steps. The 15-row comparison reuses nine archived policies and evaluates six additional restricted literature adaptations. Only the cost-sensitive Dynamic appears in the comparison.
+The [buyer guide](METHODS.en.md) and [中文方法说明](METHODS.md) describe each comparator, paper links, supported actions, training feedback and unimplemented native steps. The 15-row comparison reuses nine archived policies and evaluates six restricted literature adaptations. Only the cost-sensitive Dynamic appears in the comparison.
 
 1. `tm.py train` uses the historically selected settings, refits the original predictors and checks every archived seed total to a tolerance of 1e-5. The archival files retain additional operating points for compatibility. Review `tables/deviations.json` and `run.json`.
-2. `tm.py train-six` fits the additions and freezes a single development-selected setting for each method across all five seeds. It calls the original fixed-service settlement code and independently reconstructs the resulting order records. A final [check](../examples/check_six.py) compares the refit against the distributed tables. Machine-dependent timings and file digests are excluded from the cross-machine numerical comparison.
-3. `tm.py all` includes both fits and a [paired summary](../examples/fixed_intervals.py). It also runs the public practice, research and archival checks described in the README. The six additional policies only have fixed-service measurements.
+2. `tm.py train-six` fits the six restricted policies and freezes a single development-selected setting for each method across all five seeds. It calls the original fixed-service settlement code and independently reconstructs the resulting order records. A final [check](../examples/check_six.py) compares the refit against the distributed tables. Machine-dependent timings and file digests are excluded from the cross-machine numerical comparison.
+3. `tm.py all` includes both fits and a [paired summary](../examples/fixed_intervals.py). It also runs the public practice, research and archival checks described in the README. The six contract-restricted policies only have fixed-service measurements.
 
 Do not inspect evaluation labels to tune a buyer. Numerical differences between BLAS libraries or solvers can change decisions at the boundary. The [frozen protocol](../extensions/protocol.json) lists candidate settings and feedback restrictions. Only training examples are supplied to the fitting logic. The bandit simulations receive the selected action’s outcome after each order. PILOT also has a disjoint prior set.
 

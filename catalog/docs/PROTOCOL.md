@@ -4,7 +4,7 @@
 
 ## Aggregate replay
 
-Use `reproduce` for arithmetic replay of the [15 displayed methods](METHODS.en.md). Within each of seeds 77135–77139, divide correct answers, payments, bills and submissions by all 4,400 arrivals. Then average the five seed means. A missing submission earns zero. A blocked follow-up can leave an earlier paid answer intact. Payments are simulated micro-CNY. The percentage-point contrast equals 100 × the difference in accuracy from Solo. Only the cost-sensitive setting of Dynamic is displayed. Historical input files preserve their original method identifiers for reconciliation. `train` refits the archived runs and `train-six` fits the six additional restricted adaptations.
+Use `reproduce` for arithmetic replay of the [15 displayed methods](METHODS.en.md). Within each of seeds 77135–77139, divide correct answers, payments, bills and submissions by all 4,400 arrivals. Then average the five seed means. A missing submission earns zero. A blocked follow-up can leave an earlier paid answer intact. Payments are simulated micro-CNY. The percentage-point contrast equals 100 × the difference in accuracy from Solo. Only the cost-sensitive setting of Dynamic is displayed. Historical input files preserve their original method identifiers for reconciliation. `train` refits the archived runs and `train-six` fits the six restricted adaptations.
 
 `mix` accepts a JSON object with nonnegative probabilities summing to one. Letters name workflows, digits name model slots. D is direct, P/H planned, K repeated, Y/G extraction then synthesis, F/J parallel then fusion and V review. See [supported keys](../data/contracts.csv). Unlisted paths are unavailable. Missing coverage does not count as failed purchases.
 

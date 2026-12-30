@@ -72,15 +72,15 @@ article li{max-width:88ch}article h2{color:#125b50}.methods table{table-layout:f
  </style>
 <nav><b>Token Market</b><a href="#zh">中文</a><a href="#en">English</a><a id="nav-zh" href="../results/index.html?lang=zh">交互报告 ↗</a><a id="nav-en" href="../results/index.html?lang=en">Results ↗</a></nav><article class="methods" id="zh" lang="zh" data-file="docs/METHODS.md" data-sha256="c5214cc6d9df268b62fd986ebac551d3136bdd558f0fb8b6efe447e003b5b799"><h1 id="zh-买方方法与实测边界">买方方法与实测边界</h1>
 <p><a href="../README.html#zh">返回项目</a> · <a href="#en">English</a> · <a href="../results/index.html?lang=zh">交互报告</a> · <a href="../data/fixed_service.csv">主表</a></p>
-<p><strong>本表只比较固定服务下可执行的策略。</strong> 每种方法展示一个设置。四种基础对照、三种既有文献适配及 Solo、Dynamic 取自同一批历史预测。另六种受限适配在原分区上实际拟合了轻量买家，并用相同的服务缓存完成下单。九种文献方法的数字仅代表下列实现。各论文使用的原始服务、训练数据和全部流程没有在这里复现。</p>
+<p><strong>本表只比较固定服务下可执行的策略。</strong> 每种方法展示一个设置。四种基础对照、三种文献适配及 Solo、Dynamic 取自同一批归档预测。六种受限适配在相同分区上拟合轻量买家，并用相同的服务缓存完成下单。九种文献方法的数字仅代表下列实现。各论文使用的原始服务、训练数据和全部流程没有在这里复现。</p>
 <h2 id="zh-统一口径">统一口径</h2>
 <ul>
 <li><strong>数据。</strong> 8,000 题拟合，1,200 题开发，800 题校准。六种补测不使用校准区。开放复验包括 2,000 道新材料题、1,200 道留来源题和 1,200 道未见组合题，共 1,100 个材料簇。其中 186 道为来源原问，4,214 道为规则派生。沿用冻结的合同判分，没有重新审核原始答案。材料已分析，不能视作独立盲测。</li>
-<li><strong>信息。</strong> 选择首单时只能读公开任务特征、合同和余额。新增方法的输入最多 321 维，包括 267 维基础特征、40 个公开统计量、对数长度和 13 个格式指示量。训练分区内先拟合标准化。首答付费后才能读取回执。题号、隐藏来源、答案、实际输出和未来费用不作为买前特征。</li>
+<li><strong>信息。</strong> 选择首单时只能读公开任务特征、合同和余额。六种受限适配的输入最多 321 维，包括 267 维基础特征、40 个公开统计量、对数长度和 13 个格式指示量。训练分区内先拟合标准化。首答付费后才能读取回执。题号、隐藏来源、答案、实际输出和未来费用不作为买前特征。</li>
 <li><strong>结算。</strong> 每道题独立获得 1,000 模拟微元。每一步按上限预授权，按实际用量扣费并立即退回余额。分工、复核和择答都计费。无可提交合同结果计零，追加被拒时保留已购且可提交的首答。提交率只表示合同结果可用，不保证非空、格式可解析或答对。</li>
 <li><strong>分母。</strong> 每个种子内以全部 4,400 题计算，再平均五个种子。控制器的 CPU 成本单列，不折成服务费用。历史九种和补测六种的监督量、菜单和调参机会不同，均值比较同时反映这些差异。</li>
 </ul>
-<h2 id="zh-既有九种方法">既有九种方法</h2>
+<h2 id="zh-九种买家策略">九种买家策略</h2>
 <div class="scroll" tabindex="0"><table>
 <thead>
 <tr>
@@ -135,8 +135,8 @@ article li{max-width:88ch}article h2{color:#125b50}.methods table{table-layout:f
 <td>展示归档经济设置 <code>Econ90</code>，首单和多单均用收缩预测及费用权重 0.4</td>
 </tr>
 </tbody></table></div>
-<p><a href="../open/spec.json">既有冻结配置</a> · <a href="../retrain/score.py">历史买方代码</a> · <a href="../retrain/decide.py">决策与结算</a></p>
-<h2 id="zh-新增六种受限适配">新增六种受限适配</h2>
+<p><a href="../open/spec.json">冻结配置</a> · <a href="../retrain/score.py">买家训练代码</a> · <a href="../retrain/decide.py">决策与结算</a></p>
+<h2 id="zh-六种文献方法的受限适配">六种文献方法的受限适配</h2>
 <p>先跑训练与开发检查。每种方法有三个预定候选，按五个种子的开发平均正确率减去 <code>0.10 × 平均实付 / 1000</code> 选型。并列时选较低费用，再按配置顺序。冻结后一次性评估全部开放复验题。六种方法的下列监督量均按单次拟合计算。</p>
 <div class="scroll" tabindex="0"><table>
 <thead>
@@ -198,18 +198,18 @@ python3 -I -B tm.py train-six --workers 4 --out ../six
 python3 -I -B tm.py train --workers 4 --out ../base
 python3 -I -B examples/fixed_intervals.py --base ../base --six ../six --out ../paired
 </code></pre>
-<p>每次使用新目录。<code>train-six</code> 自动核对冻结设置、分区和交易汇总。<code>train</code> 保留历史配置用于比对。不同浮点库可能改变临界决策，复算脚本会报告偏差。没有新增市场成绩或原生论文复现。</p>
+<p>每次使用新目录。<code>train-six</code> 自动核对冻结设置、分区和交易汇总。<code>train</code> 使用冻结配置进行评测。不同浮点库可能改变临界决策，复算脚本会报告偏差。这些结果限于固定服务下的合同适配。</p>
 </article><article class="methods" id="en" lang="en" data-file="docs/METHODS.en.md" data-sha256="14c771fefe0653ff49ad56eaf01fbfae168eb057ab7681d9197cd01132c3c57f"><h1 id="en-buyer-methods-and-limits">Buyer methods and limits</h1>
 <p><a href="../README.html#en">Project</a> · <a href="#zh">中文</a> · <a href="../results/index.html?lang=en">Interactive report</a> · <a href="../data/fixed_service.csv">Main table</a></p>
-<p><strong>This study compares executable fixed-service policies.</strong> We show one setting per method. Four controls, three earlier literature adaptations, Solo and Dynamic use archived predictions. We fitted lightweight buyers for the six additional adaptations on the original split and checked their purchases against the same cached services. The nine research baselines describe the restricted implementations below. Their original services, training corpora and complete workflows were unavailable here.</p>
+<p><strong>This study compares executable fixed-service policies.</strong> We show one setting per method. Four controls, three literature adaptations, Solo and Dynamic use archived predictions. We fitted lightweight buyers for the six contract-restricted adaptations on the original split and checked their purchases against the same cached services. The nine research baselines describe the restricted implementations below. Their original services, training corpora and complete workflows were unavailable here.</p>
 <h2 id="en-common-protocol">Common protocol</h2>
 <ul>
-<li><strong>Data.</strong> The splits reserve 8,000 tasks for fitting, 1,200 for development and 800 for calibration. The six additions skip calibration. Open evaluation has 2,000 new-material, 1,200 held-source and 1,200 new-combination tasks from 1,100 core material groups. Only 186 of these are original upstream questions. Rules produced the other 4,214. The evaluator reuses frozen contract grades without independently regrading the underlying answers. The materials have been studied previously.</li>
-<li><strong>Information.</strong> Before purchase, a buyer observes public task features, offers and available funds. The additions use at most 321 features including 267 base features, 40 public statistics, log length and 13 format indicators. Fitting data determine scaling. The first payment unlocks a receipt. Pre-purchase inputs exclude task IDs, hidden source labels, outcomes, realized outputs and future charges.</li>
+<li><strong>Data.</strong> The splits reserve 8,000 tasks for fitting, 1,200 for development and 800 for calibration. The six restricted policies skip calibration. Open evaluation has 2,000 new-material, 1,200 held-source and 1,200 new-combination tasks from 1,100 core material groups. Only 186 of these are original upstream questions. Rules produced the other 4,214. The evaluator reuses frozen contract grades without independently regrading the underlying answers. The materials have been studied previously.</li>
+<li><strong>Information.</strong> Before purchase, a buyer observes public task features, offers and available funds. The six restricted policies use at most 321 features including 267 base features, 40 public statistics, log length and 13 format indicators. Fitting data determine scaling. The first payment unlocks a receipt. Pre-purchase inputs exclude task IDs, hidden source labels, outcomes, realized outputs and future charges.</li>
 <li><strong>Accounting.</strong> Each task starts with 1,000 simulated micro-CNY. Each step reserves its limit, charges its usage and releases the excess immediately. Split workflows, reviews and paid answer selection all count. A task without a submitted contract result scores zero. A blocked follow-up can leave a paid first answer intact. Submission alone cannot guarantee a nonempty, parseable or correct response.</li>
-<li><strong>Denominator.</strong> We average over all 4,400 arrivals per seed and then over five paired seeds. Controller CPU time is separate from service charges. The historical runs and six additions differ in supervision, menus and tuning opportunities. All three differences can affect the results.</li>
+<li><strong>Denominator.</strong> We average over all 4,400 arrivals per seed and then over five paired seeds. Controller CPU time is separate from service charges. The historical runs and six restricted policies differ in supervision, menus and tuning opportunities. All three differences can affect the results.</li>
 </ul>
-<h2 id="en-nine-archived-buyers">Nine archived buyers</h2>
+<h2 id="en-nine-buyer-policies">Nine buyer policies</h2>
 <div class="scroll" tabindex="0"><table>
 <thead>
 <tr>
@@ -265,7 +265,7 @@ python3 -I -B examples/fixed_intervals.py --base ../base --six ../six --out ../p
 </tr>
 </tbody></table></div>
 <p><a href="../open/spec.json">Archived settings</a> · <a href="../retrain/score.py">Archived buyer refit</a> · <a href="../retrain/decide.py">Decisions and settlement</a></p>
-<h2 id="en-six-additional-restricted-adaptations">Six additional restricted adaptations</h2>
+<h2 id="en-six-restricted-literature-adaptations">Six restricted literature adaptations</h2>
 <p>After training and development checks, each method chose from three predefined settings. The criterion was five-seed mean development accuracy minus <code>0.10 × mean fee / 1000</code>. Lower fees broke ties, followed by grid order. All choices were frozen before evaluating the full open panel once. Supervision counts below refer to one fit.</p>
 <div class="scroll" tabindex="0"><table>
 <thead>
