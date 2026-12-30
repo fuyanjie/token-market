@@ -35,7 +35,8 @@ def check(stream, d, sources):
         parents = []
         for j,(role, receipt) in enumerate(zip(real.book[k], r['steps'])):
             a = real.roles[role]
-            expected = [] if k.startswith(('F','J')) and j==1 else parents
+            # Independent resampling and parallel evidence steps only meet at fusion.
+            expected = [] if k.startswith(('F','J','K')) and j==1 else parents
             if receipt['role']!=role or receipt['parents']!=expected:
                 raise ValueError('incorrect predecessor')
             for field in ['inputs','outputs']:
