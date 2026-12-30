@@ -1,4 +1,4 @@
-# 基准文件完整性检查与结果复算
+# 基准文件完整性检查与结果复算。文件名和文件内容分别校验。
 """Recompute public estimates. Never requires question-level records."""
 import json
 import csv
