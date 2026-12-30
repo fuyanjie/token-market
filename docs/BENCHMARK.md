@@ -2,7 +2,7 @@
 
 [项目首页](../README.md) · [English](#english) · [数据卡](DATA.md) · [买家回调](RESEARCH.md) · [可复核方法](METHODS.md)
 
-**主任务是离线采购决策。** 每题先给买家公开特征和现金上限。首单付费后，买家可以读取回执并选择合法后继。评测器按缓存得分、逐步预授权和实际使用量结算。下载者可以换自己的买家。任务原文、标准答案、模型原始回复及隐藏卖家映射未分发，不能任意改提示或使用菜单外的推理路径。
+**主任务是离线采购决策。** 每题先给买家公开特征和现金上限。首单付费后，买家可以读取回执并选择合法后继。评测器按缓存得分、逐步预授权和实际使用量结算。下载者可以换自己的买家。[核验材料](../materials/README.md)按来源提供题面、标签及部分回复。隐藏卖家映射不分发。更改提示或使用菜单外路径需要相应的真实交付。
 
 | 我想做什么 | 从哪里开始 | 能核对的内容 |
 |---|---|---|
@@ -12,7 +12,7 @@
 | 改变供给 | `tm.py shared` · `tm.py thin` | 六席连续钱包，默认每席 12,000 模拟微元，卖家履约，五席采用固定规则 |
 | 核对监管研究 | `tm.py audit-market` | 56 组已存市场记录的聚合值。标准钱包为 15,200 微元，归档区间用原表 |
 | 重训买家 | `tm.py train` · `tm.py train-six` | Linux 上用公开特征重训固定服务控制器。九种文献方法为合同受限适配 |
-| 复核记忆实验 | `tm.py memory` · `examples/buyer_order.py` | 八遍干预可重训。十遍的 18 组买家设置提供逐种子表、均值和归档区间 |
+| 复核记忆实验 | `tm.py memory` · `examples/buyer_order.py` | 八遍干预可重训。十遍的 [18 组买家重训](../refit/README.md)提供逐种子表、均值和归档区间 |
 | 调试接口 | `tm.py evaluate` · `tm.py mix` | 前者为合成练习，后者为无现金上限的固定组合。两者单独报告 |
 
 [十遍重训、六席账单监管、提交和原始材料核对 · Additional workflows](REPLICATION.md)
@@ -56,7 +56,7 @@ python3 -I -B tm.py compare --run ../evaluation --buyer ../buyer.py --out ../rep
 
 [Project](../README.en.md) · [Data](DATA.md) · [Buyer callbacks](RESEARCH.md) · [Methods](METHODS.en.md)
 
-**This is an offline buyer benchmark.** A buyer uses public features, selects a paid contract and may react to purchased receipts. The evaluator replays recorded outcomes and settles step costs. Raw questions, answer keys, original replies and private seller assignments are outside the download. Arbitrary prompting, new workflows, a live hidden leaderboard and original regulated-market execution require a separate environment.
+**This is an offline buyer benchmark.** A buyer uses public features, selects a paid contract and may react to purchased receipts. The evaluator replays recorded outcomes and settles step costs. [Audit materials](../materials/README.md#english) include task text, labels and a subset of replies. Private seller assignments remain restricted. Arbitrary prompting, new workflows, a live hidden leaderboard and original regulated-market execution require a separate environment.
 
 | Task | Entry point | Scope |
 |---|---|---|
