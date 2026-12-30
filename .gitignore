@@ -7,3 +7,8 @@ __pycache__/
 .env
 private/
 work/
+raw/
+rebuilt/
+joined/
+controlled/
+materials/*.part
