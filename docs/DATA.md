@@ -27,7 +27,7 @@ Transfer = tn + ts + to. Of its 4,400 tasks across 1,100 clusters, 186 are origi
 - [primary.csv](../data/primary.csv) and [transfer.csv](../data/transfer.csv) preserve separate historical six- and five-hypothesis families. The script recomputes their Holm corrections separately. The archived hypotheses use their original setting keys. Their test results do not transfer to the 15 displayed rows.
 - [provenance.json](../data/provenance.json) identifies upstream aggregates by SHA-256. SHA256SUMS covers distributed files. Verify the ZIP digest independently before use.
 
-**Access.** No task texts, original answers, hidden tests, private shop assignments, model weights, raw responses, raw order logs or trained checkpoints are distributed. The synthetic practice catalogue exposes only its own generated roles. No external service is contacted. Software terms are in [LICENSE](../LICENSE). They grant no rights to third-party source materials.
+**Access.** [Source packs](../materials/README.md#english) contain 10,012 tasks with labels and 430,362 replies. Scripts reconstruct 4,388 additional tasks and labels. Hidden tests, private shop assignments, model weights, full response archives, raw order logs and trained checkpoints are excluded. The synthetic practice catalogue exposes only its own generated roles. No external service is contacted. Software terms are in [LICENSE](../LICENSE). They grant no rights to third-party source materials.
 
 **解读。** 留来源、新材料和新组合用于观察不同形式的泛化。同一材料的多道题、五个种子与多次订单均不能扩充独立样本量。本包提供复验用的派生得分和参数指纹。记忆效应针对控制器，不能解释为底层模型记住原题。
 
