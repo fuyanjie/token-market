@@ -1,6 +1,6 @@
 # Token Market
 
-[中文](README.md) · [Evaluation scope](docs/BENCHMARK.md#english) · [Interactive report](results/index.html) · [Data card](docs/DATA.md) · [Buyer API](docs/RESEARCH.md) · [Market evidence](docs/VALIDITY.md) · [Ten-pass refits, invoice oversight and data-only submissions](docs/REPLICATION.md)
+[File index](docs/FILES.md) · [中文](README.md) · [Evaluation scope](docs/BENCHMARK.md#english) · [Interactive report](results/index.html) · [Data card](docs/DATA.md) · [Buyer API](docs/RESEARCH.md) · [Market evidence](docs/VALIDITY.md) · [Ten-pass refits, invoice oversight and data-only submissions](docs/REPLICATION.md)
 
 **A benchmark for buying LLM inference under a budget.** A buyer must decide which model and provider to use, whether to split a task across orders, and when to stop after a paid response. The buyer sees no reference answer, hidden backend or unpurchased result.
 
