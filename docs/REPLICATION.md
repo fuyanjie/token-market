@@ -21,6 +21,8 @@ Each seat starts with 15,200 simulated micro-CNY. Eligible listings apply a bill
 
 ## 十遍训练 · Ten-pass training
 
+[18 组重训的分片、加速与核对 · Shards, accelerator workers and checks](../refit/README.md)
+
 先在 Linux 上按 [参考依赖](../requirements.txt) 执行固定服务训练，用同一个输出目录作为基础预测库。下列默认试跑覆盖一个替换对与一个种子，产生 18 行。全量计算代价高，可按左闭右开的替换对编号拆分，分别写入新目录。
 
 On Linux install the [reference dependencies](../requirements.txt). Build the fixed-service bank once. The pilot writes 18 rows for one pair and one seed. The complete job is expensive. Shard by disjoint half-open pair ranges and use separate directories.
@@ -54,10 +56,10 @@ Keep `organizer.json` private and distribute only `questions.jsonl`. Each JSON l
 
 ## 原始材料与回执 · Authorized extracts
 
-[15 个来源及许可](../data/sources.csv)列出上游入口。公开包未包含原文、金标、完整回答或逐题来源映射。若已获授权且持有映射，可在本地用 `python3 -I -B source_check.py ../extract.jsonl` 对照核验。加 `--full` 要求全部 432,000 个题目与合同组合。不要提交本地材料。
+[15 个来源及许可](../data/sources.csv)列出上游入口。[按源分包](../materials/README.md)含 10,012 道题及答案、430,362 份可见回复。其余 4,388 道题和答案可在本地重建。若已获授权且持有映射，可在本地用 `python3 -I -B source_check.py ../extract.jsonl` 对照核验。加 `--full` 要求全部 432,000 个题目与合同组合。不要提交本地材料。
 
-The [source register](../data/sources.csv) lists upstream access and terms. Raw text, gold answers, full replies and row-level provenance are excluded. Authorized holders with the row mapping may run `python3 -I -B source_check.py ../extract.jsonl` locally. Add `--full` for all 432,000 task-contract cells. Keep extracts private.
+The [source register](../data/sources.csv) lists upstream access and terms. [Source packs and reconstruction](../materials/README.md#english) cover all 14,400 tasks. Historical replies are only partially distributed. Authorized holders with the row mapping may run `python3 -I -B source_check.py ../extract.jsonl` locally. Add `--full` for all 432,000 task-contract cells. Keep extracts private.
 
 - Each JSON line contains row (zero-based), panel (train, dev, cal, tn, ts or to), source and snapshot from the source register, material_sha256, contract, integer grade and steps in billing order.
-- Each step has role, inputs, outputs, response and parents. Parents are ordered SHA-256 hashes of the UTF-8 parent responses. Parallel extractors have no parents. Their final fusion consumes both hashes.
+- Each step has role, inputs, outputs, response and parents. Parents are ordered SHA-256 hashes of the UTF-8 parent responses. Parallel extractors and the second independent sample in K88 have no parents. Their final fusion consumes both hashes.
 - The check compares grades, split, usage and within-extract consistency. It cannot authenticate private text, independently validate gold answers or reconstruct the benchmark from upstream downloads alone.
