@@ -1,3 +1,4 @@
+# 授权材料与服务回执的一致性核验
 """Cross-check licensed local extracts against open task usage and grades. No network access."""
 import argparse
 import csv
