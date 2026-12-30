@@ -70,7 +70,7 @@ article li{max-width:88ch}article h2{color:#125b50}.methods table{table-layout:f
  @media (max-width:440px){nav{flex-wrap:wrap;gap:6px 12px}nav b{font-size:14px}nav a{font-size:13px}article details{padding:12px}article h2{scroll-margin-top:96px}article{scroll-margin-top:96px}article h3{scroll-margin-top:96px}}
  @media (max-width:354px){nav b{flex-basis:100%;line-height:1.1}nav a{font-size:13px}article h1{font-size:36px}}
  </style>
-<nav><b>Token Market</b><a href="#zh">中文</a><a href="#en">English</a><a id="nav-zh" href="../results/index.html?lang=zh">交互报告 ↗</a><a id="nav-en" href="../results/index.html?lang=en">Results ↗</a></nav><article class="methods" id="zh" lang="zh" data-file="docs/METHODS.md" data-sha256="c5214cc6d9df268b62fd986ebac551d3136bdd558f0fb8b6efe447e003b5b799"><h1 id="zh-买方方法与实测边界">买方方法与实测边界</h1>
+<nav><b>Token Market</b><a href="#zh">中文</a><a href="#en">English</a><a id="nav-zh" href="../results/index.html?lang=zh">交互报告 ↗</a><a id="nav-en" href="../results/index.html?lang=en">Results ↗</a></nav><article class="methods" id="zh" lang="zh" data-file="docs/METHODS.md" data-sha256="4b96d6ebaefc2d0f13ffd34128c109d6457feb312027d98cb5f15aeefe4c7b08"><h1 id="zh-买方方法与实测边界">买方方法与实测边界</h1>
 <p><a href="../README.html#zh">返回项目</a> · <a href="#en">English</a> · <a href="../results/index.html?lang=zh">交互报告</a> · <a href="../data/fixed_service.csv">主表</a></p>
 <p><strong>本表只比较固定服务下可执行的策略。</strong> 每种方法展示一个设置。四种基础对照、三种文献适配及 Solo、Dynamic 取自同一批归档预测。六种受限适配在相同分区上拟合轻量买家，并用相同的服务缓存完成下单。九种文献方法的数字仅代表下列实现。各论文使用的原始服务、训练数据和全部流程没有在这里复现。</p>
 <h2 id="zh-统一口径">统一口径</h2>
@@ -199,7 +199,7 @@ python3 -I -B tm.py train --workers 4 --out ../base
 python3 -I -B examples/fixed_intervals.py --base ../base --six ../six --out ../paired
 </code></pre>
 <p>每次使用新目录。<code>train-six</code> 自动核对冻结设置、分区和交易汇总。<code>train</code> 使用冻结配置进行评测。不同浮点库可能改变临界决策，复算脚本会报告偏差。这些结果限于固定服务下的合同适配。</p>
-</article><article class="methods" id="en" lang="en" data-file="docs/METHODS.en.md" data-sha256="14c771fefe0653ff49ad56eaf01fbfae168eb057ab7681d9197cd01132c3c57f"><h1 id="en-buyer-methods-and-limits">Buyer methods and limits</h1>
+</article><article class="methods" id="en" lang="en" data-file="docs/METHODS.en.md" data-sha256="6644375db311f599b827140eaf08541647778ce013df672522c57437d99cd05e"><h1 id="en-buyer-methods-and-limits">Buyer methods and limits</h1>
 <p><a href="../README.html#en">Project</a> · <a href="#zh">中文</a> · <a href="../results/index.html?lang=en">Interactive report</a> · <a href="../data/fixed_service.csv">Main table</a></p>
 <p><strong>This study compares executable fixed-service policies.</strong> We show one setting per method. Four controls, three literature adaptations, Solo and Dynamic use archived predictions. We fitted lightweight buyers for the six contract-restricted adaptations on the original split and checked their purchases against the same cached services. The nine research baselines describe the restricted implementations below. Their original services, training corpora and complete workflows were unavailable here.</p>
 <h2 id="en-common-protocol">Common protocol</h2>
