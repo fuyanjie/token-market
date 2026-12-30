@@ -699,7 +699,7 @@ python3 -I -B tm.py compare --run ../mine --out ../comparison
 <td align="right">−27.50 [−32.33, −22.72]</td>
 </tr>
 </tbody></table></div>
-<p>标准钱包下，Dynamic 相对 Solo 每 40 题多得 0.86 分，每题少付 27.50 模拟微元。半额钱包下多得 2.77 分，平均少付 1.76，但实付差的 95% 区间为 −5.26 至 +1.73。标准钱包下同时提质、省费并满足履约等条件的联合检验，经四项探索比较校正后 p≈0.058，未达到 0.05 门槛。新增六种方法只补测了固定服务。<a href="data/wallet.csv">钱包差值与区间</a> · <a href="data/economic.csv">联合检验</a> · <a href="examples/wallet_figure.py">绘图脚本</a></p>
+<p>标准钱包下，Dynamic 相对 Solo 每 40 题多得 0.86 分，每题少付 27.50 模拟微元。半额钱包下多得 2.77 分，平均少付 1.76，但实付差的 95% 区间为 −5.26 至 +1.73。标准钱包下同时提质、省费并满足履约等条件的联合检验，经四项探索比较校正后 p≈0.058，未达到 0.05 门槛。六种受限适配仅评测固定服务。<a href="data/wallet.csv">钱包差值与区间</a> · <a href="data/economic.csv">联合检验</a> · <a href="examples/wallet_figure.py">绘图脚本</a></p>
 <h3 id="zh-泛化与记忆">泛化与记忆</h3>
 <h4 id="zh-按领域分组训练-10-遍">按领域分组，训练 10 遍</h4>
 <p><strong>降低原题依赖，能让买家在新材料上选得更准吗？</strong> 这里统一按领域分组，比较三种日程。静态混合每批从八个领域各取 5 题。纯链式每次连续学习同一领域的 10 批，再切换领域。9＋1 与纯链式共享前九遍，只把最后一遍改成静态混合。每组都用 3,200 个训练位置，共更新 800 步。</p>
@@ -922,7 +922,7 @@ python3 -I -B tm.py all --workers 5 --out ../token-market-run
 </tr>
 <tr>
 <td><code>train</code></td>
-<td>复算历史买家，展示时每种方法只保留一个设置。<code>train-six</code> 补充六种文献方法</td>
+<td>复算九种买家策略，展示时每种方法只保留一个设置。<code>train-six</code> 评测六种受限文献方法</td>
 </tr>
 <tr>
 <td><code>memory --pairs 800 --seeds 5</code></td>
@@ -1569,7 +1569,7 @@ python3 -I -B tm.py compare --run ../mine --out ../comparison
 <td align="right">−27.50 [−32.33, −22.72]</td>
 </tr>
 </tbody></table></div>
-<p>At standard budget, Dynamic gains 0.86 qualified answers per 40 tasks and saves 27.50 micro-CNY per task relative to Solo. At half budget, it gains 2.77 and saves 1.76, with a 95% interval of −5.26 to +1.73 for the fee difference. The standard-budget joint test of quality, spending and safeguards including compliance gives p ≈ 0.058 after adjustment for four exploratory comparisons. This misses the 0.05 threshold. The six additional adaptations were evaluated under fixed service only. <a href="data/wallet.csv">Paired intervals</a> · <a href="data/economic.csv">Joint test</a> · <a href="examples/wallet_figure.py">Plot script</a></p>
+<p>At standard budget, Dynamic gains 0.86 qualified answers per 40 tasks and saves 27.50 micro-CNY per task relative to Solo. At half budget, it gains 2.77 and saves 1.76, with a 95% interval of −5.26 to +1.73 for the fee difference. The standard-budget joint test of quality, spending and safeguards including compliance gives p ≈ 0.058 after adjustment for four exploratory comparisons. This misses the 0.05 threshold. The six contract-restricted adaptations were evaluated under fixed service only. <a href="data/wallet.csv">Paired intervals</a> · <a href="data/economic.csv">Joint test</a> · <a href="examples/wallet_figure.py">Plot script</a></p>
 <h3 id="en-transfer-and-memory">Transfer and memory</h3>
 <h4 id="en-ten-passes-with-domain-groups">Ten passes with domain groups</h4>
 <p><strong>Does weaker dependence on individual items help buyers choose more accurately on new materials?</strong> Here all three schedules group by domain. Static mixing takes five tasks from each of eight domains per batch. Chained training runs ten consecutive batches per domain before switching. The 9 + 1 schedule shares the first nine passes with the pure chain and mixes domains in the final pass. All three use 3,200 training slots and 800 updates.</p>
@@ -1763,7 +1763,7 @@ python3 -I -B tm.py compare --run ../mine --out ../comparison
 python3 -I -B tm.py all --workers 5 --out ../token-market-run
 </code></pre>
 <p>Allow 4 GB of disk and 16 GB of RAM. The pipeline refits fixed-service policies, runs the public market and reconciles archived audited markets. It checks records for 48,000 eight-pass fits and refits 48 of them by default. The ten-pass comparison of 18 buyer settings uses archived seed tables. <code>all</code> does not refit those settings or regenerate model outputs. <a href="docs/BENCHMARK.md#english">Scope by command</a></p>
-<p>To rerun just the six additional adaptations, use a fresh output directory. The command fits lightweight buyers, selects among three settings per method on development data and checks orders, refunds and scores against the existing service records.</p>
+<p>To rerun just the six contract-restricted adaptations, use a fresh output directory. The command fits lightweight buyers, selects among three settings per method on development data and checks orders, refunds and scores against the existing service records.</p>
 <pre><code class="language-bash">python3 -I -B tm.py train-six --workers 4 --out ../six
 </code></pre>
 <p><a href="extensions/protocol.json">Six-method protocol</a> · <a href="data/extra_dev_selection.csv">Development selection</a> · <a href="data/extra_decisions.csv">Calls and adoption</a> · <a href="docs/METHODS.html#en">Reproduction notes</a> · <a href="data/fixed_provenance.json">Provenance and hashes</a></p>
@@ -1792,7 +1792,7 @@ python3 -I -B tm.py all --workers 5 --out ../token-market-run
 </tr>
 <tr>
 <td><code>train</code></td>
-<td>Refit archived buyers at frozen settings. The display keeps one setting per method. Use <code>train-six</code> for the six additions</td>
+<td>Refit archived buyers at frozen settings. The display keeps one setting per method. Use <code>train-six</code> for the six restricted policies</td>
 </tr>
 <tr>
 <td><code>memory --pairs 800 --seeds 5</code></td>
