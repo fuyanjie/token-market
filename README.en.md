@@ -12,7 +12,7 @@
 | Tasks | 14,400 tasks, 3,600 material clusters, 15 sources, 8 domains | [Dataset mix](#dataset-composition) · [Three orders](#trace-three-orders) |
 | Buyers | 30 contracts, 15 methods | [Competition](#how-six-seats-compete) · [Transfer and memory](#transfer-and-memory) |
 
-**What can I run offline?** Plug in a buyer, settle purchases over 30 contracts, compare against 15 methods and test competition in a public six-seat market. The package includes features, scores and usage derived from real inference. Task texts, answer keys, raw replies and private audited-market assignments remain with the evaluator. The open evaluation tasks have already been analyzed.
+**What can I run offline?** Plug in a buyer, settle purchases over 30 contracts, compare against 15 methods and test competition in a public six-seat market. The package includes features, scores and usage derived from real inference. The download includes 10,012 tasks with answer keys and a subset of model replies. Local reconstruction covers the other 4,388 tasks. Private audited-market assignments remain evaluator-only. The open evaluation tasks have already been analyzed.
 
 ## Three contributions
 
@@ -341,6 +341,16 @@ python3 -I -B examples/buyer_order.py --out ../buyer-figures
 </details>
 
 ### Reproduction
+
+**Buyer refits across 18 settings.** Neural, Hybrid and Ensemble each serve Solo and Dynamic under three schedules. They use ten mixed passes, ten domain-chained passes or nine chained passes followed by one mixed pass. Each implementation covers 800 interventions and five paired seeds, yielding 72,000 rows. Across settings, CPU mean accuracy on the 4,400 evaluation tasks differs from the published table by at most 0.0080 percentage points. Four-device mean accuracy agrees to floating-point precision. [Refit commands](refit/README.md) · [Paired values](refit/comparison.csv)
+
+**Tasks, answers and replies.** The download includes 10,012 tasks from 12 sources and 430,362 visible replies. Local scripts reconstruct 4,388 tasks and labels from TabMWP, SciQ and SciFact. Upstream files cannot recreate historical replies. Labels, source identities and unpurchased replies are evaluator-only. [Data and reconstruction](materials/README.md#english) · [Source terms](materials/rights.csv) · [Coverage and digests](materials/manifest.csv)
+
+```sh
+python3 -I -B refit/check.py
+python3 -I -B materials/restore.py --public-only --out ../coverage
+python3 -I -B materials/verify.py
+```
 
 For aggregate verification, use the first two [quick start](#quick-start) commands. After installation, `python3 -I -B -m unittest discover -v` runs the regression suite. The command below runs the public refit and replay pipeline on Linux. Use the [reference environment](requirements.txt) for refits with NumPy and SciPy.
 
