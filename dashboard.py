@@ -1,3 +1,4 @@
+# 离线交互报告生成器
 """Offline, dependency-free summary built from approved aggregate tables."""
 import json
 from evidence import portfolio, read
