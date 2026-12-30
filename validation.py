@@ -146,7 +146,7 @@ def billing(d, panels):
     check(steps==777600, 'billing step count')
     print('PASS 777,600 workflow steps | payments and holds repriced using all 24 opening rotations')
     print('PASS 432,000 task-contract cells | 240 aggregate rows | 43 used roles | 4 excluded')
-    print('NOTE valid counts are bounds-checked. Original responses and answer keys are unavailable.')
+    print('NOTE valid counts are bounds-checked. Use materials/verify.py for the distributed texts, answer keys and visible responses.')
 
 
 def components(groups):
