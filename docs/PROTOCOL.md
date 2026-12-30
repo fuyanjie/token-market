@@ -1,4 +1,4 @@
-# Legacy commands · 评测协议
+# Additional commands · 辅助评测协议
 
 [中文入口](../README.md) · [English](../README.en.md)
 

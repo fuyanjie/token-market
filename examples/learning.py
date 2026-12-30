@@ -1,4 +1,4 @@
-"""Regenerate both README figures and their source table from cached paired fits."""
+"""Regenerate the two eight-pass figures and their source table from cached paired fits."""
 from pathlib import Path
 import argparse, csv
 import numpy as np

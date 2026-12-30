@@ -12,12 +12,22 @@ def render(board,tests):
             return sum(int(r['correct']) for r in sub)/sum(int(r['n']) for r in sub)
         panels.append([name]+[panel_accuracy(k) for k in ('tn','ts','to','weak_clean')])
     econ=[dict(r,method={'Econ90':'Dynamic','Core.Econ90':'first'}.get(r['method'],r['method'])) for r in read('economy')]
+    values = {(r['arch'], r['buyer'], r['metric'], r['panel']):r
+              for r in read('buyer_order_means')}
+    settings = []
+    for buyer in ('Solo','Dynamic'):
+        for arch in ('Neural','Hybrid','Ensemble'):
+            for schedule in ('M','C','T'):
+                row = [buyer,arch,schedule]
+                for measure,panel in [('item','memory'),('accuracy','id'),('cost','id')]:
+                    row.append(float(values[arch,buyer,measure,panel][schedule]))
+                settings.append(row)
     payload=json.dumps([board,panels,samples,read('wallet'),econ,
-                        [r for r in read('learning') if r['seed_index']=='mean']],ensure_ascii=True,allow_nan=False)
+                        [r for r in read('learning') if r['seed_index']=='mean'],settings],ensure_ascii=True,allow_nan=False)
     return PAGE.replace('@DATA@',payload)
 
 PAGE="""<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Token Market · Results / 交互报告</title>
+<link rel="icon" href="data:,"><title>Token Market · Results / 交互报告</title>
 <style>
 *{box-sizing:border-box}body{margin:0;background:#f4f4ef;color:#142e32;font:16px/1.6 system-ui,sans-serif}
 main,header>div{max-width:1020px;margin:auto;padding:25px}header{background:#11383a;color:white}
@@ -68,8 +78,25 @@ a{color:#006455}#one strong,#one ins{text-decoration-color:#08785d}
 #frontier .full{font-size:14px}
 #efficient .scroll::before{display:none!important}
 }
+@media(max-width:620px){
+ #order .scroll::before{display:none!important}
+ #order .scroll table{min-width:0;width:100%;table-layout:fixed;font-size:clamp(11px,3.3vw,14px)}
+ #order .scroll :is(th,td){min-width:0;white-space:normal;line-height:1.4;padding:10px 2px;overflow-wrap:normal}
+ #order .scroll tbody td:not(:first-child){white-space:nowrap;font-variant-numeric:tabular-nums}
+ #order .scroll :is(th,td):first-child{width:29%;text-align:left}
+ #order .scroll :is(th,td):nth-child(2){width:26%}
+ #order .scroll :is(th,td):nth-child(3){width:25%}
+ #order .scroll th{font-size:clamp(10px,3vw,13px)}
+}
+#order select{font:inherit;border:1px solid #518279;border-radius:6px;color:#123a36;background:white;padding:5px 8px;max-width:100%}
+#order label{display:inline-block;padding:8px 15px 6px 0}
+#order-note{border-left:3px solid #1e765d;background:#eff8f2;padding:10px 14px}
+#order-table .scroll{margin-top:12px}#order-table tr.key{background:#eaf7ef}
+#order p,#mind p{font-size:15px;color:#415d5f}
+header small{max-width:66%;line-height:1.4}header button{font-size:14px}
+@media(max-width:480px){#order label{display:block;padding-bottom:0}#order label span{display:inline-block;min-width:92px}#order select{font-size:15px}#start pre{font-size:12px}td{overflow-wrap:anywhere}#choice strong{overflow-wrap:anywhere}}
 </style>
-<header><div><button id="lang">中文</button><small>BENCHMARK / RESEARCH PREVIEW</small>
+<header><div><button id="lang">中文</button><small>OFFLINE BUYER BENCHMARK</small>
 <h1>Token Market</h1><p id="intro"></p></div></header>
 <main><section id="start"></section><section id="one"></section>
 <section id="frontier"><div id="scope"></div>
@@ -79,9 +106,9 @@ a{color:#006455}#one strong,#one ins{text-decoration-color:#08785d}
 <div id="choice" aria-live="polite"></div><div id="efficient"></div><div id="core"></div></section>
 <section><div id="two"></div><label for="mix" id="lbl"></label> <output id="share"></output>
 <input type="range" id="mix" min="0" max="100" value="25"><div id="numbers" aria-live="polite"></div></section>
-<section id="three"></section><section id="audit"></section><section id="mind"></section><footer id="foot"></footer></main>
+<section id="three"></section><section id="audit"></section><section id="order"></section><section id="mind"></section><footer id="foot"></footer></main>
 <script>
-const [board,panels,sets,market,economy,learning]=@DATA@;
+const [board,panels,sets,market,economy,learning,settings]=@DATA@;
 const language=new URLSearchParams(location.search).get('lang') || location.hash.slice(1);
 let zh=language==='zh'||(language!=='en'&&navigator.language.startsWith('zh'));
 const el=id=>document.getElementById(id),L=(a,b)=>zh?b:a,
@@ -132,7 +159,7 @@ function drawFrontier(){
    table([L('Same 4,400 tasks','同一批 4,400 题'),L('Mean fee','每题实付'),L('Accuracy','正确率')],economy.map(r=>[r.method==='first'?L('Low-cost single order','低价首单对照'):r.method,(+r.fee).toFixed(2),pct(+r.score)]))+
    '<p>'+L('Against the low-cost single-order control, allowing multiple orders changes accuracy by ','与低价首单对照相比，允许多单后正确率变化为 ')+
    signed((u.score-v.score)*100)+L(' pp and spending by ',' 个百分点，每题实付变化为 ')+signed(u.fee-v.fee)+
-   L(' micro-CNY. Cheaper initial choices account for the savings against Solo. The middle row is a diagnostic outside the frontier.',' 模拟微元。相对 Solo 的节省来自更便宜的首单选择。中间一行只用于解释费用，不参与前沿比较。')+'</p>';
+   L(' micro-CNY. The single-order control spends less than Solo. Opening more routes also changes first purchases. The middle row is a diagnostic outside the frontier.',' 模拟微元。低价单笔对照比 Solo 少付。开放多单也可能改变首单。中间一行只用于解释费用，不参与前沿比较。')+'</p>';
 }
 function mix(){
  const w=el('mix').value/100;
@@ -140,15 +167,39 @@ function mix(){
  el('numbers').innerHTML=table([L('Panel','分区'),'N',L('Direct','直答'),L('Fixed','固定分工'),L('Mix','组合'),L('Mean fee','均费')],
  sets.D9.slice(1).map((r,i)=>{let g=sets.G88[i+1];return [L(['New material','Held source','New combination','Overall'][i],['新材料','留来源','新组合','合计'][i]),r.n,pct(r.accuracy),pct(g.accuracy),pct((1-w)*r.accuracy+w*g.accuracy),((1-w)*r.fee+w*g.fee).toFixed(2)]}),'mix');
 }
+function drawOrder(){
+ const currentBuyer=el('buyer-select')?.value||'Dynamic';
+ const currentArch=el('arch-select')?.value||'Hybrid';
+ const picker=(label,id,items)=>'<label><span>'+label+' </span><select id="'+id+'">'+items.map(t=>'<option>'+t+'</option>').join('')+'</select></label>';
+ el('order').innerHTML='<b>05 / TEN PASSES</b><h2>'+L('Buyer memory and transfer by training schedule','三种训练日程下，买家记住了什么？')+'</h2><p>'+
+ L('Choose a buyer and an architecture to compare three schedules. Each uses 3,200 training positions and 800 updates. Accuracy and cost refer to 2,000 new-material tasks.',
+ '选定同一买家和架构，比较三种领域训练日程。每组 3,200 个训练位置、800 步更新。正确率和均费取自 2,000 道同域新材料题。')+'</p>'+
+ picker(L('Buyer','买家'),'buyer-select',['Solo','Dynamic'])+picker(L('Architecture','架构'),'arch-select',['Neural','Hybrid','Ensemble'])+
+ '<div id="order-table"></div><p id="order-note" aria-live="polite"></p><p>'+
+ L('The table uses archived five-seed means. Item dependence subtracts the same-material probe from the original-item effect. The 800 pairs share 400 material blocks. Compare within an architecture. These descriptive differences do not identify a causal pathway.',
+ '表中是五个种子的归档均值。原题依赖为原题效应减去同材料异问效应，800 对干预共享 400 个材料块。请在同一架构内比较。均值差不能说明依赖下降导致了泛化改善。')+'</p>';
+ el('buyer-select').value=currentBuyer;el('arch-select').value=currentArch;
+ const refresh=()=>{
+  const pick=settings.filter(r=>r[0]===el('buyer-select').value&&r[1]===el('arch-select').value);
+  const titles=L(['Static mix × 10','Domain chain × 10','Chain 9 + mix 1'],['领域静态 10','领域链式 10','链式 9＋静态 1']);
+  el('order-table').innerHTML=table([L('Training','训练日程'),L('Item effect ↓','原题依赖 ↓'),L('Accuracy ↑','正确率 ↑'),L('Fee ↓','均费 ↓')],pick.map((r,i)=>[titles[i],r[3].toFixed(6),r[4].toFixed(3)+'%',r[5].toFixed(2)]));
+  el('order-table').querySelector('tbody tr:last-child').classList.add('key');
+  const [a,,b]=pick,delta=b[4]-a[4];
+  el('order-note').textContent=L('Chain 9 + mix 1 vs. static 10 · item effect ','链式 9＋静态 1 相对静态 10 · 原题依赖 ')+
+       signed(100*(b[3]/a[3]-1))+L('% · accuracy ','% · 正确率 ')+(delta>0?'+':'')+delta.toFixed(3)+L(' pp · fee ',' 个百分点 · 每题实付 ')+signed(b[5]-a[5])+L(' micro-CNY',' 模拟微元');
+ };
+ el('buyer-select').onchange=refresh;el('arch-select').onchange=refresh;refresh();
+}
 function draw(){
+ drawOrder();
  drawFrontier();
  el('start').innerHTML='<b>00 / RUN YOUR BUYER</b><h2>'+L('Evaluate a buyer on recorded tasks','用真实推理缓存评测自己的买家')+'</h2>'+grid([['8,000',L('training tasks','训练题')],['4,400',L('open evaluation tasks','开放复验题')],['30',L('available workflows','可选采购合同')]])+'<p>'+L('Copy examples/real_buyer.py to the parent directory as buyer.py. Choose from public task features. A paid receipt unlocks the follow-up decision.','把 examples/real_buyer.py 复制到上级目录并改名 buyer.py。先依据买前特征选合同，再按付费回执决定是否追加。')+'</p><pre style="overflow:auto;padding:14px;background:#11383a;color:#a2fadb">python3 -I -B tm.py real --buyer ../buyer.py --out ../mine</pre><p>'+L('Example buyer · 2,018 correct / 4,400 · 7,016 calls · 329.40 micro-CNY per task. Offline feature-based evaluation. No raw texts or hidden leaderboard.','示例买家答对 2,018 / 4,400 题，调用 7,016 次，平均每题 329.40 模拟微元。离线特征评测，不含原始文本或盲测榜单。')+'</p>';
  el('audit').innerHTML='<b>04 / EXTERNAL VALIDITY</b><h2>'+L('Where the market differs from observed supply','模拟市场与外部观测的差异')+'</h2>'+table([L('Model','型号'),L('TM shops','模拟店数'),L('Providers','提供商数'),L('TM out/in','模拟出入价比'),L('Observed','观测出入价比')],[['Qwen3-32B',16,3,'4.00','3.50'],['Qwen3.5-9B',18,5,'7.30','1.50'],['Qwen3.5-27B',20,4,'8.00','9.18']])+'<p>'+L('OpenRouter snapshot · 2026-12-24 · three matched models. Median output length is 2 tokens in 39,600 Token Market direct calls versus 136 in 10,000 Azure conversation requests. Different workloads limit extrapolation.','OpenRouter 2026-12-24 快照匹配三款。39,600 次 Token Market 直答输出中位数为 2 个 token，Azure 的 10,000 次对话请求为 136 个。任务构成不同，结论不能直接外推。')+'</p>';
  const material={'Balanced mix':'0.00072','Grouped long blocks':'0.00029','Dispersed short blocks':'0.00065','Mixed tail':'0.00079'};
- const names={'Balanced mix':'静态混合','Grouped long blocks':'按操作链式训练','Dispersed short blocks':'分散短块','Mixed tail':'按领域链式训练'};
- el('mind').innerHTML='<b>05 / MEMORY</b><h2>'+L('Chained training vs. static mixing','链式训练与静态混合如何影响记忆和泛化？')+'</h2>'+
+ const names={'Balanced mix':'静态混合','Grouped long blocks':'操作链式 7＋混合 1','Dispersed short blocks':'分散短块 7＋混合 1','Mixed tail':'领域链式 7＋混合 1'};
+ el('mind').innerHTML='<b>06 / EIGHT PASSES</b><h2>'+L('Separate controller experiment · eight passes','独立控制器对照 · 八遍训练')+'</h2>'+
    table([L('Schedule','日程'),L('Item effect','原题特异效应'),L('Material effect','材料特异效应'),L('New material','新材料正确率'),L('vs. mix (pp)','相比混合（百分点）')],
-    learning.map(r=>[L(({'Balanced mix':'Static mixing','Grouped long blocks':'Operation chain','Mixed tail':'Domain chain'})[r.schedule]||r.schedule,names[r.schedule]),(+r.item_effect_mse).toFixed(5),material[r.schedule],(+r.new_material_accuracy_pct_IN).toFixed(2)+'%',signed(+r.vs_mix_pp_IN)]))+
+    learning.map(r=>[L(({'Balanced mix':'Static mixing','Grouped long blocks':'Operation chain 7 + mix 1','Mixed tail':'Domain chain 7 + mix 1','Dispersed short blocks':'Short blocks 7 + mix 1'})[r.schedule]||r.schedule,names[r.schedule]),(+r.item_effect_mse).toFixed(5),material[r.schedule],(+r.new_material_accuracy_pct_IN).toFixed(2)+'%',signed(+r.vs_mix_pp_IN)]))+
    '<p>'+L('Static mixing covers all eight domains in every batch. Operation chains group similar tasks for seven passes, then mix for one. 800 replacement pairs in 400 groups and five seeds. Item and material effects are differences in prediction MSE. New-material accuracy uses 2,000 tasks in the IN arm. Relative to static mixing, operation chains show a 38% smaller item effect and accuracy only 0.16 percentage points lower. In a supplementary comparison with short blocks, operation chains show a 16% smaller effect and 0.22 points higher accuracy, with gains across all five seeds. Similar means do not establish equivalence. This is a separate controller experiment.',
    '静态混合每批都覆盖八个领域。按操作链式训练前七遍依次集中学习各操作组，最后一遍混合。800 对替换、400 组、5 个种子。原题和材料效应是预测均方误差的差值。新材料正确率取自 IN 组的 2,000 题。相比静态混合，按操作链式训练的原题特异效应低约 38%，新材料正确率仅低 0.16 个百分点。补充比较中，相比分散短块，按操作链式训练的原题特异效应低约 16%，正确率高 0.22 个百分点，五个种子均有提升。均值接近不代表已证明等效。这项买家实验与上面的 15 种方法评测分开计算。')+'</p>';
  document.documentElement.lang=zh?'zh-CN':'en';
@@ -172,7 +223,7 @@ function draw(){
  const price=r=>market.find(v=>v.strategy===r.strategy&&v.scale===r.scale&&v.measure==='fee');
  const interval=r=>'['+(+r.lo).toFixed(2)+', '+(+r.hi).toFixed(2)+']';
  el('three').innerHTML='<b>03 / SHARED MARKET</b><h2>'+L('Audited market · change in qualified answers per 40 tasks','受监管市场 · 每 40 题全链合格答对数变化')+'</h2>'+
- '<p class="note">'+L('One standard wallet holds 15,200 simulated micro-CNY for 40 tasks. Each row compares Dynamic with Solo. A negative fee difference means spending less per task.','标准钱包为 15,200 模拟微元，覆盖 40 题。每行都用 Dynamic 减去 Solo。费用为每题实付差，负值代表节省。')+'</p>'+
+ '<p class="note">'+L('The public replay uses compliant sellers and defaults to 12,000. These archived audited wallets instead use 15,200 simulated micro-CNY for 40 tasks. Each row compares Dynamic with Solo. A negative fee difference means spending less per task.','公开六席重放使用履约卖家，默认钱包为 12,000。下表为归档的受监管市场，标准钱包为 15,200 模拟微元，覆盖 40 题。每行都用 Dynamic 减去 Solo。费用为每题实付差，负值代表节省。')+'</p>'+
  table([L('Buyer vs Solo','相对 Solo'),L('Budget','预算'),'Δ UG@40','95% CI',L('Δ fee/task','每题实付差'),'95% CI'],rows.map(r=>[r.strategy,r.scale+'×',signed(+r.estimate),interval(r),signed(+price(r).estimate),interval(price(r))]),'wallet')+
  '<p>'+L('Correctness and full-chain compliance both count. Intervals are archived paired estimates. The standard-budget joint quality and savings test for Dynamic did not pass after correction (p = 0.058).','内容正确且整条采购链履约才计分。区间来自归档的配对估计。标准钱包下 Dynamic 同时提质省费的联合检验校正后 p = 0.058，未通过。')+'</p>';
  el('foot').textContent=L('Open reanalysis of previously studied materials. Only 186 of these 4,400 questions were original upstream questions. None of the five transfer hypotheses passed Holm correction.','开放复验。4,400 题中仅 186 题为上游原问。迁移研究五项主检验均未通过 Holm 校正。');

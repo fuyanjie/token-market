@@ -3,6 +3,7 @@ import json
 import csv
 import hashlib
 import math
+import re
 from pathlib import Path
 from statistics import mean
 
@@ -16,15 +17,27 @@ def read(name):
     with (ROOT/'data'/(name+'.csv')).open(encoding='utf-8',newline='') as f:
         return list(csv.DictReader(f))
 
+# Fingerprint the sorted *filenames* separately to detect a truncated inventory.
+# Content digests in SHA256SUMS cover every packaged file except the list itself.
+INVENTORY = 'a8dba63932c2f94748cdfd06df818bc6eb7decc7fdb4036f688b8a1c9091ea61'
+
 def manifest():
-    paths=set()
-    for line in (ROOT/'SHA256SUMS').read_text(encoding='utf8').splitlines():
-        expected,name=line.split('  ',1)
-        f=ROOT/name
-        check(f.is_file() and not f.is_symlink() and ROOT in f.resolve().parents,'invalid path '+name)
-        check(hashlib.sha256(f.read_bytes()).hexdigest()==expected,'checksum mismatch: '+name)
+    paths = set()
+    index = ROOT/'SHA256SUMS'
+    check(index.is_file() and not index.is_symlink(), 'missing or linked SHA256SUMS')
+    for line in index.read_text(encoding='utf8').splitlines():
+        match = re.fullmatch(r'([0-9a-f]{64})  ([a-zA-Z0-9_./-]+)', line)
+        check(match, 'malformed SHA256SUMS entry')
+        expected, name = match.groups()
+        path = Path(name)
+        check(not path.is_absolute() and path.as_posix()==name and '..' not in path.parts
+              and name not in paths and name!='SHA256SUMS', 'duplicate or unsafe path: '+name)
+        f = ROOT/path
+        check(f.is_file() and f.resolve()==f, 'invalid path: '+name)
+        check(hashlib.sha256(f.read_bytes()).hexdigest()==expected, 'checksum mismatch: '+name)
         paths.add(name)
-    check({'tm.py','market.py','market.json','demo.py','evidence.py'} <= paths,'missing core files')
+    inventory = hashlib.sha256(chr(10).join(sorted(paths)).encode('utf8')).hexdigest()
+    check(inventory==INVENTORY, 'incomplete or changed benchmark inventory')
     return len(paths)
 
 def close(a,b):

@@ -62,7 +62,7 @@ A broader linkage filter removes 76 tasks associated with fitting, development o
 
 ## Offline reproduction
 
-Run these commands in the complete release directory with Python 3.10 on Linux and the [pinned dependencies](../requirements.txt). The first two commands need only the standard library. A matching archived refit can replace `../base`.
+Run these commands in the complete release directory on Linux with the [reference environment](../requirements.txt). The first two commands need only the standard library. A matching archived refit can replace `../base`.
 
 ```bash
 python3 -I -B tm.py check

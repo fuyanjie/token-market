@@ -62,7 +62,7 @@
 
 ## 离线复算
 
-在完整包根目录使用 Python 3.10 的 Linux 环境，按 [依赖清单](../requirements.txt) 安装版本。前两条只需标准库。已有历史重训目录时，可以直接用它替换 `../base`。
+在完整包根目录使用 Linux 环境，按[依赖清单](../requirements.txt)安装指定依赖。前两条只需标准库。已有历史重训目录时，可以直接用它替换 `../base`。
 
 ```bash
 python3 -I -B tm.py check

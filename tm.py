@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Token Market Research Preview. Python 3.10+, stdlib."""
+"""Token Market | Offline buyer benchmark"""
 import argparse
 import csv
 import json
@@ -26,65 +26,112 @@ def output(p):
     return p
 
 def load_buyer(path):
-    fn=runpy.run_path(str(path))['choose']
+    fn=runpy.run_path(str(path)).get('choose')
     if not callable(fn): raise ValueError('expected choose(view)')
     return fn
 
+def options(argv=None):
+    ap = argparse.ArgumentParser(description=__doc__, allow_abbrev=False)
+    cmd = ap.add_subparsers(dest='action', required=True)
+    descriptions = {
+        'check': 'verify files and replay aggregate scores with the standard library',
+        'validate': 'reconcile public arrays, contracts, splits and intervention blocks',
+        'reproduce': 'write the bilingual dashboard, tables, and a practice trace',
+        'real': 'score a buyer on recorded task features under an independent cash cap',
+        'compare': 'audit fixed-service order logs and compare on the open panel',
+        'shared': 'six-seat buyer replay with compliant sellers',
+        'thin': 'six-seat buyer replay with restricted supply',
+        'audit-market': 'check archived wallet and eight-pass intervention summaries',
+        'train': 'refit the original fixed-service controllers on Linux',
+        'train-six': 'refit the six additional restricted adaptations on Linux',
+        'memory': 'refit eight-pass intervention pairs on Linux',
+        'all': 'run the public refit and replay pipeline on Linux',
+        'mix': 'compute an uncapped, task-independent contract mixture',
+        'evaluate': 'test the synthetic practice buyer interface',
+    }
+    for name, help_text in descriptions.items():
+        p = cmd.add_parser(name, help=help_text, description=help_text, allow_abbrev=False)
+        if name not in ('check', 'validate'):
+            p.add_argument('--out', type=Path, required=True, help='new directory outside this package')
+        if name in ('real','shared','thin','evaluate'):
+            p.add_argument('--buyer',type=Path,help='trusted Python file defining choose(view)')
+            p.add_argument('--seed',type=int,default=12,help='task-order seed (default 12)')
+            p.add_argument('--budget',type=int,default=1000 if name=='real' else 12000,
+                           help='simulated micro-CNY per task for real, per wallet otherwise')
+        if name in ('real','shared','thin'):
+            p.add_argument('--panel',choices=['dev','tn','ts','to','transfer'],default='transfer')
+        if name=='compare':
+            p.add_argument('--buyer',type=Path,help='optional: execute this trusted original buyer to verify deterministic replay')
+            p.add_argument('--run',type=Path,required=True,help='completed real transfer run')
+        if name=='evaluate':
+            p.add_argument('--stress',action='store_true')
+        if name=='mix':
+            p.add_argument('--weights',type=Path,help='JSON map of contract probabilities')
+        if name in ('train','train-six','all','memory'):
+            p.add_argument('--workers',type=int,default=2,help='parallel workers, 1 to 8')
+        if name=='memory':
+            p.add_argument('--pairs',type=int,default=2,help='number of replacements, 1 to 800')
+            p.add_argument('--seeds',type=int,default=2,help='number of paired seeds, 1 to 5')
+    a = ap.parse_args(argv)
+    if getattr(a,'budget',0)<0:
+        ap.error('budget must be nonnegative')
+    for arg,maximum in [('workers',8),('pairs',800),('seeds',5)]:
+        if not 1<=getattr(a,arg,1)<=maximum:
+            ap.error(f'--{arg} must be 1..{maximum}')
+    if getattr(a,'out',None):
+        path=a.out.resolve()
+        if a.out.is_symlink() or path==ROOT or ROOT in path.parents or path.exists():
+            ap.error('use a fresh directory outside this package')
+    if getattr(a,'buyer',None) and not a.buyer.is_file():
+        ap.error('buyer file not found')
+    if a.action in ('all','train','train-six','memory'):
+        if not sys.platform.startswith('linux'):
+            ap.error('controller fitting needs Linux x86-64 or WSL on x86-64. See requirements.txt')
+        if not __debug__:
+            ap.error('refitting requires assertions. Remove -O and -OO')
+        import numpy, scipy
+    if a.action=='reproduce':
+        a.seed, a.budget, a.stress = 12,12000,False
+    return a
+
+
 def main():
-    ap=argparse.ArgumentParser(description=__doc__)
-    ap.add_argument('action',choices=['check','reproduce','evaluate','mix','real','shared','thin','train','train-six','memory','audit-market','all'])
-    ap.add_argument('--out',type=Path,help='new directory outside this package')
-    ap.add_argument('--buyer',type=Path,help='trusted local Python file defining choose(view)')
-    ap.add_argument('--weights',type=Path,help='JSON map of contract probabilities')
-    ap.add_argument('--seed',type=int,default=12)
-    ap.add_argument('--budget',type=int,default=None)
-    ap.add_argument('--stress',action='store_true')
-    ap.add_argument('--panel',choices=['dev','tn','ts','to','transfer'],default='transfer')
-    ap.add_argument('--workers',type=int,default=2)
-    ap.add_argument('--pairs',type=int,default=2)
-    ap.add_argument('--seeds',type=int,default=2)
-    a=ap.parse_args()
+    a=options()
+    print('Token Market | files verified:',evidence.manifest(),flush=True)
+    if a.action=='validate':
+        import validation
+        validation.run()
+        return
+    if a.action=='compare':
+        import scorecard
+        scorecard.run(a.run.resolve(), a.out.resolve(), a.buyer)
+        return
     if a.action in ('real','shared','thin','train','train-six','memory','audit-market','all'):
-        if not a.out:ap.error('--out required')
         target=a.out.resolve()
-        if target==ROOT or ROOT in target.parents or target.exists():ap.error('use fresh directory outside package')
-        if a.stress or a.weights:ap.error('incompatible flags')
-        print('Token Market verified',evidence.manifest(),flush=True)
         if a.action=='all':
             import subprocess
-            target.mkdir()
+            target.mkdir(parents=True)
             for cmd,extra in [('reproduce',[]),('real',[]),('shared',[]),('thin',[]),('audit-market',[]),('memory',['--workers',str(a.workers)]),('train',['--workers',str(a.workers)]),('train-six',['--workers',str(a.workers)])]:
                 subprocess.run([sys.executable,'-I','-B',str(ROOT/'tm.py'),cmd,'--out',str(target/cmd)]+extra,check=True)
             subprocess.run([sys.executable,'-I','-B',str(ROOT/'examples/fixed_intervals.py'),
                             '--base',str(target/'train'),'--six',str(target/'train-six'),
                             '--out',str(target/'paired')],check=True)
-            print('Completed all preview tracks', target)
+            print('Completed public replay and refit pipeline', target)
         elif a.action=='train-six':
             import subprocess
-            if not 1<=a.workers<=8:ap.error('workers must be 1..8')
-            if not sys.platform.startswith('linux'):ap.error('use Python 3.10 on Linux or WSL2')
             subprocess.run([sys.executable,'-I','-B',str(ROOT/'extensions/run.py'),
                             '--out',str(target),'--jobs',str(a.workers)],check=True)
             subprocess.run([sys.executable,'-I','-B',str(ROOT/'examples/check_six.py'),str(target)],check=True)
         elif a.action in ('real','shared','thin'):
             import real
-            budget=a.budget if a.budget is not None else (1000 if a.action=='real' else 12000)
-            if budget<0:ap.error('negative budget')
-            real.evaluate(a.buyer or ROOT/'examples/real_buyer.py',target,a.panel,a.seed,budget,a.action!='real',a.action=='thin')
+            real.evaluate(a.buyer or ROOT/'examples/real_buyer.py',target,a.panel,a.seed,a.budget,a.action!='real',a.action=='thin')
         elif a.action=='audit-market':
             import represent
             represent.run(target)
         else:
             import batch
-            batch.run(ROOT,target,a.workers,a.action,a.pairs,a.seeds)
+            batch.run(ROOT,target,a.workers,a.action,getattr(a,'pairs',2),getattr(a,'seeds',2))
         return
-    if a.budget is None:a.budget=12000
-    if a.buyer and a.action!='evaluate': ap.error('--buyer is for evaluate')
-    if a.weights and a.action!='mix': ap.error('--weights is for mix')
-    if a.action!='evaluate' and (a.seed!=12 or a.budget!=12000 or a.stress):
-        ap.error('seed, budget and stress apply to evaluate only')
-    if a.action!='check' and not a.out: ap.error('--out is required')
-    print('Token Market | files verified:',evidence.manifest())
     if a.action in ('reproduce','check'):
         board,tests=evidence.reproduce()
         print('Aggregate replay | 4400 open tasks | simulated micro-CNY')
@@ -120,4 +167,5 @@ def main():
 
 if __name__=='__main__':
     try: main()
+    except ModuleNotFoundError as exc: sys.exit(f'Missing dependency: {exc.name}. See requirements.txt')
     except (ValueError,OSError,KeyError,ArithmeticError) as exc: sys.exit(f'Error: {exc}')

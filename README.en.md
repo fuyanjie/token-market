@@ -1,6 +1,6 @@
 # Token Market
 
-[中文](README.md) · [Interactive report](results/index.html) · [Data card](docs/DATA.md) · [Buyer API](docs/RESEARCH.md) · [Market evidence](docs/VALIDITY.md)
+[中文](README.md) · [Evaluation scope](docs/BENCHMARK.md#english) · [Interactive report](results/index.html) · [Data card](docs/DATA.md) · [Buyer API](docs/RESEARCH.md) · [Market evidence](docs/VALIDITY.md) · [Ten-pass refits, invoice oversight and data-only submissions](docs/REPLICATION.md)
 
 **A benchmark for buying LLM inference under a budget.** A buyer must decide which model and provider to use, whether to split a task across orders, and when to stop after a paid response. The buyer sees no reference answer, hidden backend or unpurchased result.
 
@@ -12,19 +12,21 @@
 | Tasks | 14,400 tasks, 3,600 material clusters, 15 sources, 8 domains | [Dataset mix](#dataset-composition) · [Three orders](#trace-three-orders) |
 | Buyers | 30 contracts, 15 methods | [Competition](#how-six-seats-compete) · [Transfer and memory](#transfer-and-memory) |
 
+**What can I run offline?** Plug in a buyer, settle purchases over 30 contracts, compare against 15 methods and test competition in a public six-seat market. The package includes features, scores and usage derived from real inference. Task texts, answer keys, raw replies and private audited-market assignments remain with the evaluator. The open evaluation tasks have already been analyzed.
+
 ## Three contributions
 
 1. **Strategic seller simulator.** Separate model capability from provider compliance. Measure how substitute supply, capacity, price adjustments, incentives and audits affect procurement.
 2. **Multi-order tasks and baselines.** Compare planned single calls, repeated sampling, evidence collection, synthesis and review on the same materials. Track how actual predecessors affect downstream deliveries and total cost.
 3. **Buyer benchmark.** A buyer may remember which service worked for a particular financial report. Can it choose well on a new report? Our [training-order experiment](#transfer-and-memory) measures item dependence and performance on unseen materials. Separate wallet evaluations track spending and compliance.
 
-> **The effect of training order depends on how buyers predict quality.** Compared with ten mixed passes, nine chained passes followed by one mixed pass reduced the item effect by 19.24% for Hybrid Solo and 21.11% for Hybrid Dynamic. Accuracy on new materials rose by 0.472 and 0.465 percentage points, respectively. Both buyers spent more on average. The ensemble still had the highest accuracy.
+> **How much does training order matter for each buyer?** Compared with ten mixed passes, nine chained passes followed by one mixed pass reduced the item effect by 19.24% for Hybrid Solo and 21.11% for Hybrid Dynamic. Accuracy on new materials rose by 0.472 and 0.465 percentage points, respectively. Both buyers spent more on average. The ensemble still had the highest accuracy.
 
 **Why evaluate a sequence?** Dynamic saves 30.18 simulated micro-CNY per task relative to Solo under fixed service. In the six-seat market the saving is 27.50 at the standard wallet and 1.76 at half budget. The interval at half budget crosses zero. A sequence reveals how much spending changes as cash runs low.
 
 ## Quick start
 
-Unzip and enter the directory containing `tm.py`. We recommend Linux or WSL2 with Python 3.10.
+On GitHub choose **Code → Download ZIP** and extract the archive. From the folder containing `tm.py`, open `README.html` for the bilingual guide or `results/index.html` for the interactive report. See the [reference environment](requirements.txt) for full Linux refits.
 
 **Explore the results.** Open the [interactive report](results/index.html) or verify the files and aggregate tables with the commands below. Both checks use only the Python standard library and run offline without calling a model.
 
@@ -33,10 +35,11 @@ python3 -I -B tm.py check
 python3 -I -B examples/check_results.py
 ```
 
-**Evaluate your own buyer.** Start with the development split. Skip installation if the dependencies are present. Evaluation runs offline without API credentials or a GPU.
+**Evaluate your own buyer.** Start with the development split. For scoring and data checks install NumPy in a virtual environment or use an environment that already has it. Evaluation runs offline without API credentials or a GPU.
 
 ```bash
-python3 -m pip install -r requirements.txt
+python3 -m pip install numpy
+python3 -I -B tm.py validate
 python3 -I -B examples/verify_install.py --out ../smoke
 ```
 
@@ -80,13 +83,16 @@ Optional `fit(train)` trains the buyer. Implement `choose(view)` for the first o
 
 ```bash
 python3 -I -B tm.py real --panel transfer --buyer ../buyer.py --out ../mine
+python3 -I -B tm.py compare --run ../mine --out ../comparison
 ```
+
+Each row in `../comparison/comparison.csv` gives the run minus one reference mean. Accuracy differences are in percentage points and fees are in simulated micro-CNY per task. `summary.json` records splits, seed, file digests and the count of ambiguous retention scores. This comparison requires the full open panel and a cash cap of 1,000 per task. Differences between a single run and five-seed means are descriptive. An [optional trusted replay](docs/BENCHMARK.md#english) records retention decisions.
 
 On the 4,400 open evaluation tasks, the unmodified example gets **2,018 correct** in 7,016 calls at a mean cost of 329.40 simulated micro-CNY. Replacing the entire example with the two-line D9 buyer gives **1,878 correct**. These are interface checks. See the controlled comparison below for the 15 methods.
 
-**Public evaluation scope.** Each task uses its original pre-purchase features, scores derived from real inference and step-level charges. Buyers can evaluate routing, decomposition and stopping. The API cannot read raw prompts, issue arbitrary prompts or generate new successors. Reference answers, raw deliveries and hidden shop assignments remain controlled. Local files are inspectable. Using unpurchased outcomes violates the protocol. Results are open reanalyses.
+**Fair use.** Obtain training supervision through `fit`. Select on `dev` and freeze before using `transfer`. Local users can inspect the archive. Buyers must never read scoring arrays, private tags or unpurchased outcomes. [Access and protocol](docs/BENCHMARK.md#english)
 
-[![Seller quotes, buyer decisions, settlement and wallet scoring](https://cdn.jsdelivr.net/gh/fuyanjie/token-market@89a9879859e71a497f119c8c65e3738d90721f47/assets/market-overview-en.png)](assets/market-overview-en.png)
+[![Seller quotes, buyer decisions, settlement and wallet scoring](assets/market-overview-en.png)](assets/market-overview-en.png)
 
 ## Contribution 1 · Strategic seller simulator
 
@@ -205,7 +211,7 @@ The last three splits contain **4,400 tasks in 1,100 material clusters**, or 30.
 
 Four basic controls, nine literature methods and two proposed buyers share **4,400 open evaluation tasks from 1,100 material clusters**. Each task has 1,000 simulated micro-CNY with stepwise holds, settlement and refunds. We report one setting per method. Dynamic uses the cost-sensitive policy. The literature methods are restricted adaptations. Method names link to their papers. The [method guide](docs/METHODS.en.md) details differences in supervision, menus and missing native steps.
 
-[![Accuracy and cost for the 15 displayed methods. Six observed Pareto frontier points are green.](https://cdn.jsdelivr.net/gh/fuyanjie/token-market@89a9879859e71a497f119c8c65e3738d90721f47/assets/cost-en.png)](assets/cost-en.png)
+[![Accuracy and cost for the 15 displayed methods. Six observed Pareto frontier points are green.](assets/cost-en.png)](assets/cost-en.png)
 
 Green identifies the six cost–accuracy Pareto frontier points **among the 15 displayed methods**. The frontier depends on which methods are included. Fees and calls cover all arrivals, including failures and abstentions. Submission means a final contract result was available. A missing submission earns zero. A paid first answer may survive a blocked follow-up.
 
@@ -241,7 +247,7 @@ Green identifies the six cost–accuracy Pareto frontier points **among the 15 d
 | Low-cost single order | 50.67% | 176.20 |
 | Dynamic (Ours) | 54.35% | 226.05 |
 
-Cheaper initial choices lower spending and accuracy. Allowing multiple orders with that initial policy recovers **3.67 percentage points** at an additional **49.85** per task. The middle row is a diagnostic outside the frontier. [Single-order control](data/economy.csv)
+Cheaper initial choices lower spending and accuracy. At the same cost preference, allowing multiple orders recovers **3.67 percentage points** at an additional **49.85** per task. This difference includes changes to the initial route and subsequent purchases. The middle row is a diagnostic outside the frontier. [Single-order control](data/economy.csv)
 
 **Where do the savings hold?** Relative to Solo, Dynamic gains 2.59 percentage points on new materials and spends 41.05 less per task. On held-out sources it matches Solo’s accuracy and spends 48.07 less. On unseen combinations it gains 2.83 points and spends 5.82 more. Only the new-material split shows both higher mean accuracy and lower mean spending.
 
@@ -253,7 +259,7 @@ In the public shared market, seat 0 runs your buyer. Seats 1, 3 and 5 buy direct
 
 **Public replay and archived research use different conditions.** The public `shared` track defaults to 12,000 micro-CNY per seat with full compliance. The chart uses the archived audited market. Six seats share supply and each handles 40 tasks. The standard wallet is 15,200 micro-CNY per seat. The other budgets are half and twice this amount. All 24 rotations reuse the same tasks.
 
-[![Changes in wallet scores and fees for Dynamic versus Solo. The half-budget fee interval crosses zero.](https://cdn.jsdelivr.net/gh/fuyanjie/token-market@89a9879859e71a497f119c8c65e3738d90721f47/assets/six-seats-en.png)](assets/six-seats-en.png)
+[![Changes in wallet scores and fees for Dynamic versus Solo. The half-budget fee interval crosses zero.](assets/six-seats-en.png)](assets/six-seats-en.png)
 
 Dynamic minus Solo, with 95% confidence intervals in brackets. Budgets and fees are in simulated micro-CNY. [Open vector chart](assets/wallet-en.svg)
 
@@ -271,7 +277,7 @@ At standard budget, Dynamic gains 0.86 qualified answers per 40 tasks and saves 
 
 **Does weaker dependence on individual items help buyers choose more accurately on new materials?** Here all three schedules group by domain. Static mixing takes five tasks from each of eight domains per batch. Chained training runs ten consecutive batches per domain before switching. The 9 + 1 schedule shares the first nine passes with the pure chain and mixes domains in the final pass. All three use 3,200 training slots and 800 updates.
 
-[![Standalone predictor after ten passes of static mixing, pure domain chains or nine chained passes and a final mixed pass.](https://cdn.jsdelivr.net/gh/fuyanjie/token-market@3d05b26bc4af717d8c8071b1067af71d5f2ffec7/assets/predictor-order-en.png)](assets/predictor-order-en.png)
+[![Standalone predictor after ten passes of static mixing, pure domain chains or nine chained passes and a final mixed pass.](assets/predictor-order-en.png)](assets/predictor-order-en.png)
 
 **Memory on the left, generalization on the right.** We replace a matched training example with the original item in the same slot. From the reduction in prediction error on that item, we subtract the improvement on another question using the same material and operation. A smaller effect indicates less dependence on the original item. The right panel shows accuracy when the predictor selects contracts by quality on 2,000 in-domain tasks from new materials. The pure chain has the smallest item effect. The 9 + 1 schedule has the highest mean accuracy.
 
@@ -285,7 +291,7 @@ The standalone predictor chooses among 30 contracts by predicted quality alone. 
 - **Hybrid** estimates average quality by contract and response format on other materials. A neural network learns how far the current task departs from that average.
 - **Ensemble** retains the original buyer. Only its neural components change schedule. Trees, text models and other components stay fixed.
 
-[![Relative to static mixing, 9 + 1 reduced the item effect in all six comparisons. Both Hybrid buyers gained accuracy. Ensemble accuracy changed little.](https://cdn.jsdelivr.net/gh/fuyanjie/token-market@3d05b26bc4af717d8c8071b1067af71d5f2ffec7/assets/buyer-order-en.png)](assets/buyer-order-en.png)
+[![Relative to static mixing, 9 + 1 reduced the item effect in all six comparisons. Both Hybrid buyers gained accuracy. Ensemble accuracy changed little.](assets/buyer-order-en.png)](assets/buyer-order-en.png)
 
 **Which architecture benefited?** For Hybrid Solo and Dynamic, 9 + 1 reduced the item effect by **19.24% and 21.11%** and raised accuracy on new in-domain materials by **0.472 and 0.465 percentage points**, respectively. Accuracy rose for all five seeds in each buyer. All four tests survived Holm correction. Neural Solo also passed both tests. Neural Dynamic’s accuracy gain did not survive correction. Neither buyer showed a significant difference between the Hybrid and Neural gains after correction. We cannot conclude that the prior amplified the schedule effect.
 
@@ -336,13 +342,14 @@ python3 -I -B examples/buyer_order.py --out ../buyer-figures
 
 ### Reproduction
 
-For aggregate verification, use the first two [quick start](#quick-start) commands. The complete workflow below refits buyers and runs market evaluations.
+For aggregate verification, use the first two [quick start](#quick-start) commands. After installation, `python3 -I -B -m unittest discover -v` runs the regression suite. The command below runs the public refit and replay pipeline on Linux. Use the [reference environment](requirements.txt) for refits with NumPy and SciPy.
 
 ```bash
+python3 -m pip install -r requirements.txt
 python3 -I -B tm.py all --workers 5 --out ../token-market-run
 ```
 
-Allow 4 GB of disk and 16 GB of RAM. This command refits fixed-service policies, reruns the public market, reconciles archived markets and repeats 48 intervention fits. The complete memory analysis reuses 48,000 recorded fits by default.
+Allow 4 GB of disk and 16 GB of RAM. The pipeline refits fixed-service policies, runs the public market and reconciles archived audited markets. It checks records for 48,000 eight-pass fits and refits 48 of them by default. The ten-pass comparison of 18 buyer settings uses archived seed tables. `all` does not refit those settings or regenerate model outputs. [Scope by command](docs/BENCHMARK.md#english)
 
 To rerun just the six additional adaptations, use a fresh output directory. The command fits lightweight buyers, selects among three settings per method on development data and checks orders, refunds and scores against the existing service records.
 
@@ -354,17 +361,17 @@ python3 -I -B tm.py train-six --workers 4 --out ../six
 
 | Command | Purpose |
 |---|---|
+| `check` / `validate` | Check file integrity, aggregate scores, task arrays, contracts, group splits and intervention isolation |
+| `compare` | Reconcile fixed-service bills and scores and report differences from the 15 reference means |
 | `real` | Fixed-service feature evaluation with bills and split scores |
 | `shared` / `thin` | Six-seat market under original or reduced supply |
 | `train` | Refit archived buyers at frozen settings. The display keeps one setting per method. Use `train-six` for the six additions |
-| `memory --pairs 800 --seeds 5` | Refit every memory intervention. Compute intensive |
+| `memory --pairs 800 --seeds 5` | Refit all eight-pass memory interventions. Compute intensive |
 | `audit-market` | Reconcile 56 market settings, external comparisons and memory effects |
 | `reproduce` / `mix` / `evaluate` | [Additional commands](docs/PROTOCOL.md) for report generation with a sample run, fixed mixtures and synthetic practice |
 
-[Software license](LICENSE) · [Input fingerprints](data/provenance.json) · [Reproduction limits](docs/KDD.md). Cite Token Market with the archive SHA-256, panel, budget and menu.
+### Citation and use
 
-## Public project history and licenses
+[Input fingerprints](data/provenance.json) · [Reproduction limits](docs/KDD.md). Cite Token Market with the SHA-256 digest of `SHA256SUMS`, panel, budget and menu.
 
-[Earlier market diagram](https://github.com/fuyanjie/token-market/blob/df39fa93cf793b8c52c1614e0f32aa5879bec481/assets/market-overview-en.png) · [Six questions and three orders](https://github.com/fuyanjie/token-market/blob/df39fa93cf793b8c52c1614e0f32aa5879bec481/README.en.md#three-orders-for-one-report) · [Historical figures and reproduction](https://github.com/fuyanjie/token-market/blob/df39fa93cf793b8c52c1614e0f32aa5879bec481/experiments/b2/README.md) · [Earlier buyer interface and isolation](https://github.com/fuyanjie/token-market/blob/df39fa93cf793b8c52c1614e0f32aa5879bec481/docs/buyers.md)
-
-These links pin the earlier cross-border study. Geography, tariffs, buyer seats, tasks and scoring differ. Report the studies separately. Software licensing applies to the corresponding code. Check data, model and figure terms individually. The package excludes raw inference caches and model weights and offers no online blind leaderboard.
+The [software license](LICENSE) covers the code. Check separate usage terms for datasets, models and figures. See the [upstream inventory](data/sources.csv).

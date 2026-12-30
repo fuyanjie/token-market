@@ -1,6 +1,6 @@
 # Token Market
 
-[English](README.en.md) · [交互报告](results/index.html) · [数据卡](docs/DATA.md) · [买方接口](docs/RESEARCH.md) · [市场代表性](docs/VALIDITY.md)
+[English](README.en.md) · [评测范围与复核](docs/BENCHMARK.md) · [交互报告](results/index.html) · [数据卡](docs/DATA.md) · [买方接口](docs/RESEARCH.md) · [市场代表性](docs/VALIDITY.md) · [十遍重训、监管市场与独立提交文件](docs/REPLICATION.md)
 
 **一个面向大模型推理服务采购的评测基准。** 给定一笔预算，买家需要决定买哪款模型、向哪家店下单、是否把任务拆成多单，以及收到第一份交付后是否值得再花钱。买家下单时看不到标准答案、真实后台或未购买的结果。
 
@@ -12,19 +12,21 @@
 | 采购任务 | 14,400 题、3,600 个材料簇、15 个来源、8 个领域 | [来源占比](#数据集构成) · [三单实例](#三笔订单算一笔账) |
 | 买方决策 | 30 种合同、15 种方法 | [六席竞争](#六个席位如何竞争) · [泛化与记忆](#泛化与记忆) |
 
+**下载后能做什么？** 你可以在离线环境里接入买家，按 30 种合同逐题结算，与 15 种方法比较，还能在六席公开市场测试供给竞争。数据包含真实推理产生的特征、判分和用量。原文、答案、原始回答及受监管市场的隐藏映射留在评测端。开放复验已用于分析，不承担盲测功能。
+
 ## 三项贡献
 
 1. **卖方策略行为模拟器**。把模型能力与店铺履约分开，研究同款替代、容量竞争、调价、失信收益和审计如何影响采购。
 2. **复杂任务多单采购与基线**。在相同材料上比较单笔规划、重复作答、分工取证、汇总和复核，记录真实前序如何影响后续交付和整题费用。
 3. **买方采购评测基准**。买家可能记得上次处理某份财报时该选谁。换一份财报，它还能选对吗？我们用[训练顺序实验](#泛化与记忆)检验买家对原题的依赖和在新材料上的表现，再用连续钱包评估采购策略的成本与履约。
 
-> **训练顺序的效果取决于买家如何预测质量。** 与全程静态混合相比，先按领域链式训练 9 遍、再混合 1 遍，采用统计先验与神经网络结合的 Hybrid 架构时，Solo 和 Dynamic 的原题依赖分别降低 19.24% 和 21.11%，新材料正确率分别提高 0.472 和 0.465 个百分点。两者的平均费用也有所增加。集成架构的正确率仍然最高。
+> **不同买家的训练顺序效应有多大？** 与全程静态混合相比，先按领域链式训练 9 遍、再混合 1 遍，采用统计先验与神经网络结合的 Hybrid 架构时，Solo 和 Dynamic 的原题依赖分别降低 19.24% 和 21.11%，新材料正确率分别提高 0.472 和 0.465 个百分点。两者的平均费用也有所增加。集成架构的正确率仍然最高。
 
 **为什么要连续评测？** 在固定服务下，Dynamic 比 Solo 每题少付 30.18 模拟微元。进入六席共享市场后，标准钱包下每题少付 27.50。预算减半后，平均只少付 1.76，区间跨过零。买家能节省多少，取决于后续还剩多少可用预算。
 
 ## 快速开始
 
-解压后进入包含 `tm.py` 的目录。推荐 Linux 或 WSL2、Python 3.10。
+在 GitHub 选择 **Code → Download ZIP**。解压后进入包含 `tm.py` 的目录。双击本地 `README.html` 可切换中英文，打开 `results/index.html` 可交互查看结果。完整重训采用 Linux 环境，见[依赖清单](requirements.txt)。
 
 **只看结果**　打开[交互报告](results/index.html)，或用下面两条命令核对文件与汇总表。只需 Python 标准库，无需安装依赖、调用模型或联网。
 
@@ -33,10 +35,11 @@ python3 -I -B tm.py check
 python3 -I -B examples/check_results.py
 ```
 
-**评测自己的买家**　先在开发集运行安装自检。离线评测无需 API 密钥或显卡。已有依赖可跳过安装。
+**评测自己的买家**　先在开发集运行安装自检。离线评测无需 API 密钥或显卡。数据检查和买家评测只需额外安装 NumPy。已有依赖可跳过安装。请在独立的 Python 虚拟环境中运行。
 
 ```bash
-python3 -m pip install -r requirements.txt
+python3 -m pip install numpy
+python3 -I -B tm.py validate
 python3 -I -B examples/verify_install.py --out ../smoke
 ```
 
@@ -80,13 +83,16 @@ python3 -I -B tm.py real --panel dev --buyer ../buyer.py --out ../mine-dev
 
 ```bash
 python3 -I -B tm.py real --panel transfer --buyer ../buyer.py --out ../mine
+python3 -I -B tm.py compare --run ../mine --out ../comparison
 ```
+
+打开 `../comparison/comparison.csv`，每一行给出本次运行相对一种方法的差值。正确率用百分点，费用用每题模拟微元。`summary.json` 记录分区、种子、文件指纹及无法唯一判断采纳结果的题数。这里只比较同为每题 1,000 模拟微元的完整开放复验。单次运行与五种子均值的差异仅供描述。[可选的原买家复核](docs/BENCHMARK.md)可以重放可信买家的采纳决策。
 
 在 4,400 道开放复验题上，原样复制的示例答对 **2,018 题**，调用 7,016 次，平均实付 329.40 模拟微元。仅保留上面固定选择 D9 的两行代码时答对 **1,878 题**。这两组数字用于检查接口，15 种方法的统一比较见下表。
 
-**公开包的评测范围。** 每道题对应真实任务的买前特征、模型推理结果派生的得分及逐步账单。外部买家可以据此评测路由、分工和停购，无法在此接口直接阅读原文、重新提示模型或生成任意后继。原始交付、标准答案和隐藏店铺映射留在评测端。离线数据可由本地用户检查，禁止用未购结果决策。成绩属于开放复验。
+**公平使用。** 只用 `fit` 获得拟合监督。在 `dev` 上选策略，冻结后再看 `transfer`。离线文件可被本地用户读取，买家禁止读取判分数组、隐藏标记和未购结果。[接口权限与评测协议](docs/BENCHMARK.md)
 
-[![卖家报价、买家拆单、市场结算和连续钱包评分](https://cdn.jsdelivr.net/gh/fuyanjie/token-market@89a9879859e71a497f119c8c65e3738d90721f47/assets/market-overview-zh.png)](assets/market-overview-zh.png)
+[![卖家报价、买家拆单、市场结算和连续钱包评分](assets/market-overview-zh.png)](assets/market-overview-zh.png)
 
 ## 贡献一 · 卖方策略行为模拟器
 
@@ -205,7 +211,7 @@ python3 -I -B examples/compare_orders.py
 
 四种基础对照、九种文献方法和两种自研买家共用 **4,400 道开放复验题、1,100 个材料簇**。每题可用 1,000 模拟微元，逐步预授权、结算和返还。每种方法只列一行。Dynamic 采用经济策略。文献方法均为受限适配，点击方法名查看原论文。训练反馈、可用工作流和原生流程缺口见[方法说明](docs/METHODS.md)。
 
-[![固定服务下 15 种方法的成本与正确率。绿色表示本表的六个帕累托前沿点。](https://cdn.jsdelivr.net/gh/fuyanjie/token-market@89a9879859e71a497f119c8c65e3738d90721f47/assets/cost-zh.png)](assets/cost-zh.png)
+[![固定服务下 15 种方法的成本与正确率。绿色表示本表的六个帕累托前沿点。](assets/cost-zh.png)](assets/cost-zh.png)
 
 绿色标出**本表 15 种方法中**位于帕累托前沿的六个点，依据每题平均实付和正确率计算。前沿会随纳入的方法变化。费用和调用数都按全部到达题计算，含主动停购和失败。提交率表示有可交付的合同结果，未提交计错。追加受阻时可以保留已经买到的首答。
 
@@ -241,7 +247,7 @@ python3 -I -B examples/compare_orders.py
 | 低价首单对照 | 50.67% | 176.20 |
 | Dynamic (Ours) | 54.35% | 226.05 |
 
-低价首单降低了支出，也损失了一些正确率。保持同样的首单策略，允许多单后正确率回升 **3.67 个百分点**，每题多付 **49.85**。单独允许多单会增加这部分费用。中间一行只用于解释费用，不计入前沿。[单笔对照数据](data/economy.csv)
+低价首单降低了支出，也损失了一些正确率。与采用同一费用偏好的单笔对照相比，允许多单后正确率回升 **3.67 个百分点**，每题多付 **49.85**。这项差异同时包含首单改选和后续采购。中间一行只用于解释费用，不计入前沿。[单笔对照数据](data/economy.csv)
 
 **不同任务上的节省幅度有多大？** 相对 Solo，Dynamic 在新材料上正确率提高 2.59 个百分点，每题少付 41.05。在留来源题上两者正确率相同，Dynamic 每题少付 48.07。在未见组合上，Dynamic 正确率提高 2.83 个百分点，每题多付 5.82。只有新材料组同时出现正确率提高和费用下降。
 
@@ -253,7 +259,7 @@ python3 -I -B examples/compare_orders.py
 
 **公开重开与归档研究分开读。** `shared` 默认每席 12,000 模拟微元，卖家全部履约。下图来自归档的受监管市场，每席连续处理 40 题，标准钱包为 15,200 模拟微元，另测半额与双倍。六席共享供给，24 次轮换沿用相同题目。
 
-[![Dynamic 相对 Solo 的三档钱包得分和费用变化。半额钱包的实付差区间跨过零。](https://cdn.jsdelivr.net/gh/fuyanjie/token-market@89a9879859e71a497f119c8c65e3738d90721f47/assets/six-seats-zh.png)](assets/six-seats-zh.png)
+[![Dynamic 相对 Solo 的三档钱包得分和费用变化。半额钱包的实付差区间跨过零。](assets/six-seats-zh.png)](assets/six-seats-zh.png)
 
 Dynamic 减 Solo，方括号内为 95% 置信区间。预算和实付以模拟微元计。 [查看矢量图](assets/wallet-zh.svg)
 
@@ -271,7 +277,7 @@ Dynamic 减 Solo，方括号内为 95% 置信区间。预算和实付以模拟�
 
 **降低原题依赖，能让买家在新材料上选得更准吗？** 这里统一按领域分组，比较三种日程。静态混合每批从八个领域各取 5 题。纯链式每次连续学习同一领域的 10 批，再切换领域。9＋1 与纯链式共享前九遍，只把最后一遍改成静态混合。每组都用 3,200 个训练位置，共更新 800 步。
 
-[![独立预测器训练 10 遍，比较领域静态、纯领域链式和链式 9 遍加静态 1 遍。](https://cdn.jsdelivr.net/gh/fuyanjie/token-market@3d05b26bc4af717d8c8071b1067af71d5f2ffec7/assets/predictor-order-zh.png)](assets/predictor-order-zh.png)
+[![独立预测器训练 10 遍，比较领域静态、纯领域链式和链式 9 遍加静态 1 遍。](assets/predictor-order-zh.png)](assets/predictor-order-zh.png)
 
 **左图看记忆，右图看泛化。** 在相同训练位置放入原题或一道匹配题，测量纳入原题后预测误差降低了多少，再扣除同材料、同操作的另一道题获得的改善。这个差值越小，预测对原题的依赖越弱。右图统计在 2,000 道同域新材料题上，按预测质量选出的合同有多少答对了。纯链式的原题特异效应最低，9＋1 的正确率最高。
 
@@ -285,7 +291,7 @@ Dynamic 减 Solo，方括号内为 95% 置信区间。预算和实付以模拟�
 - **Hybrid** 先从其他材料估计同格式下各合同的平均质量，再让神经网络学习当前任务相对均值的偏差。
 - **Ensemble** 沿用原买家的集成预测器。只调整其中神经网络组件的训练顺序，树模型、文本模型等保持冻结。
 
-[![9＋1 相对静态训练，六组原题依赖都下降。Hybrid 的两位买家均提高了新材料正确率，Ensemble 的正确率变化接近零。](https://cdn.jsdelivr.net/gh/fuyanjie/token-market@3d05b26bc4af717d8c8071b1067af71d5f2ffec7/assets/buyer-order-zh.png)](assets/buyer-order-zh.png)
+[![9＋1 相对静态训练，六组原题依赖都下降。Hybrid 的两位买家均提高了新材料正确率，Ensemble 的正确率变化接近零。](assets/buyer-order-zh.png)](assets/buyer-order-zh.png)
 
 **哪种架构更受益？** 在 Hybrid 下，9＋1 相比静态让 Solo 和 Dynamic 的原题特异效应分别降低 **19.24% 和 21.11%**，同域新材料正确率分别提高 **0.472 和 0.465 个百分点**。两位买家的五个种子均有提高，四项主检验均通过 Holm 校正。Neural 的 Solo 也同时通过两项检验，Dynamic 的正确率增益未通过校正。直接比较 Hybrid 与 Neural 的增益差，两位买家均未通过校正，因此还不能断定统计先验放大了训练顺序的作用。
 
@@ -336,15 +342,16 @@ python3 -I -B examples/buyer_order.py --out ../buyer-figures
 
 ### 复现实验
 
-只复核图表和汇总数字，运行[快速开始](#快速开始)中的前两条命令即可。下面的完整流程会重新训练买家并运行市场评测。
+[快速开始](#快速开始)中的两条标准库命令复核汇总值。安装依赖后，可用 `python3 -I -B -m unittest discover -v` 运行回归测试。以下命令在 Linux 上执行公开重训与回放流程。完整重训使用单独的[参考环境](requirements.txt)，需要 NumPy 和 SciPy。
 
 ```bash
+python3 -m pip install -r requirements.txt
 python3 -I -B tm.py all --workers 5 --out ../token-market-run
 ```
 
-建议预留 4 GB 磁盘、16 GB 内存。该命令包含固定服务重训、公开市场重开、历史市场复算和 48 次记忆干预重训。完整记忆实验默认复用 48,000 次拟合记录。
+建议预留 4 GB 磁盘、16 GB 内存。该命令重训固定服务买家、运行公开六席市场，并核对受监管市场的归档记录。它还复算八遍训练实验的 48,000 次拟合摘要，默认只重训其中 48 次。上文十遍训练的 18 组结果由逐种子表复核，`all` 不会重训这 18 组，也不会重新生成模型回答。[逐项复现范围](docs/BENCHMARK.md)
 
-仅复跑新增六种受限适配可使用下面的命令。它只训练轻量买家并重放已有交付，按三个候选设置在开发集选型，随后核对实际下单、退款和得分。请使用新的输出目录。
+仅复跑其中六种受限适配可使用下面的命令。它只训练轻量买家并重放已有交付，按三个候选设置在开发集选型，随后核对实际下单、退款和得分。请使用新的输出目录。
 
 ```bash
 python3 -I -B tm.py train-six --workers 4 --out ../six
@@ -354,17 +361,17 @@ python3 -I -B tm.py train-six --workers 4 --out ../six
 
 | 命令入口 | 用途 |
 |---|---|
+| `check` / `validate` | 检查文件与汇总表，再核对逐题数组、合同、材料分组和干预隔离 |
+| `compare` | 核对开放复验的订单、账单和得分，输出与 15 种方法的描述性差值 |
 | `real` | 固定服务下的真实任务特征评测，输出逐题账单和分组成绩 |
 | `shared` / `thin` | 六席共享市场，比较原供给和缩减供给 |
 | `train` | 复算历史买家，展示时每种方法只保留一个设置。`train-six` 补充六种文献方法 |
-| `memory --pairs 800 --seeds 5` | 重新执行全部记忆干预，耗时较长 |
+| `memory --pairs 800 --seeds 5` | 重新执行八遍实验的全部记忆干预，耗时较长 |
 | `audit-market` | 复算 56 个历史市场设置、市场偏差和记忆效应 |
 | `reproduce` / `mix` / `evaluate` | 生成报告并运行示例、固定组合和合成练习，详见[辅助入口](docs/PROTOCOL.md) |
 
-[软件许可](LICENSE) · [数据指纹](data/provenance.json) · [复现范围与限制](docs/KDD.md)。引用实验时请注明 Token Market、压缩包 SHA-256、评测分组、预算与采购菜单。
+### 引用与使用条件
 
-## 公开项目沿革与许可
+[数据指纹](data/provenance.json) · [复现范围与限制](docs/KDD.md)。引用实验时请注明 Token Market、`SHA256SUMS` 文件的 SHA-256、评测分组、预算与采购菜单。
 
-[早期市场流程图](https://github.com/fuyanjie/token-market/blob/df39fa93cf793b8c52c1614e0f32aa5879bec481/assets/market-overview-zh.png) · [财报六问三单案例](https://github.com/fuyanjie/token-market/blob/df39fa93cf793b8c52c1614e0f32aa5879bec481/README.md#一道财报题的三笔订单) · [历史图表与复算](https://github.com/fuyanjie/token-market/blob/df39fa93cf793b8c52c1614e0f32aa5879bec481/experiments/b2/README.md) · [历史买方接口与隔离说明](https://github.com/fuyanjie/token-market/blob/df39fa93cf793b8c52c1614e0f32aa5879bec481/docs/buyers.md)
-
-这些链接固定到已公开的跨境市场研究，便于追溯旧实验。旧市场的国家、费率、买方席位、任务和评分口径与本包不同，成绩分开报告。软件许可只覆盖相应代码。数据、模型和图表须分别核对使用条件。本包不含原始推理缓存和模型权重，也不提供在线盲评榜单。
+[软件许可](LICENSE)仅覆盖项目代码。数据、基模和图表的使用条件需分别核对，[来源与使用边界](data/sources.csv)中列出上游依据。

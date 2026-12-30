@@ -1,2 +1,4 @@
+# Reference environment for full controller refits: CPython 3.10, Linux x86-64.
+# For offline scoring and array validation only NumPy is required.
 numpy==1.25.0
 scipy==1.15.3

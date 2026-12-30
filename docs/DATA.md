@@ -11,12 +11,12 @@
 | ts | held source | 1,200 |
 | to | new combination | 1,200 |
 
-Transfer = tn + ts + to. Of its 4,400 tasks across 1,100 clusters, 186 are original upstream questions. Total = train + dev + cal + transfer. The strict 2,727-task subset appearing in transfer tests overlaps the panel. All have been analyzed previously. Neither the source mix nor the task frequencies represent measured commercial demand.
+Transfer = tn + ts + to. Of its 4,400 tasks across 1,100 clusters, 186 are original upstream questions. Total = train + dev + cal + transfer. The strict 2,727-task subset appearing in transfer tests overlaps the panel. The 1,100 transfer clusters form 1,098 broader groups. Excluding 76 tasks with broad links to train, dev or cal leaves 4,324. A broad link signals dependence, without establishing label leakage. All have been analyzed previously. Neither the source mix nor the task frequencies represent measured commercial demand.
 
 ## Files and verification boundary
 
-- [sources.csv](../data/sources.csv) records source, clusters, tasks, license label, scope note, URL and version digest in that order. Labels document the project inventory. Verify upstream rights separately before redistribution.
-- [contracts.csv](../data/contracts.csv) has 30 contracts × eight views including subtotals. Counts include correct, valid, steps, empty and at_cap. Paid and reserve refer to billing. inp and out count tokens. Only aggregate records are provided.
+- [sources.csv](../data/sources.csv) records source, clusters, tasks, license label, scope note, URL and source fingerprint in that order. Labels document the project inventory. Verify upstream rights separately before redistribution.
+- [contracts.csv](../data/contracts.csv) has 30 contracts × eight views including subtotals. Counts include correct, valid, steps, empty and at_cap. Paid and reserve refer to billing. inp and out count tokens. This table contains aggregate records. Task-level derived arrays are distributed in `open/`. The fields `empty` and `at_cap` count tasks with at least one matching step. Each task counts at most once per contract for either field.
 - [fixed_service.csv](../data/fixed_service.csv) is the canonical 15-method board. [fixed_seeds.csv](../data/fixed_seeds.csv) gives the 75 underlying seed totals, including actual submissions and peak cash. [fixed_panels.csv](../data/fixed_panels.csv) has 375 rows. Each method-seed has an overall result, three disjoint splits and a 4,324-task sensitivity analysis on the same trajectories. This last view excludes broad links to fitting, development and calibration. It is distinct from the separate 2,727-task transfer analysis.
 - [fixed_intervals.csv](../data/fixed_intervals.csv) contains exploratory pointwise 95% intervals for accuracy, fee and paired differences against Solo. We resample material clusters within each evaluation split and pair the same draws of clusters and seeds across methods. [Reproduction](METHODS.en.md) uses the two sets of fitted policy outputs. The aggregate means alone cannot recover the intervals.
 - [buyers.csv](../data/buyers.csv) and [reference.csv](../data/reference.csv) retain the 50 original policy–seed rows and the original setting means to support historical refits. The displayed Dynamic uses Econ90. The four controls, three archived adaptations and two proposed buyers contribute 45 seed rows. The six additional adaptations contribute 30 more. [Fixed-service provenance](../data/fixed_provenance.json) identifies their frozen inputs, settings and output hashes.
@@ -38,5 +38,7 @@ Run `python3 -I -B examples/check_results.py` in the package directory. Only the
 15 种方法都用全部 4,400 题计算，Dynamic 只展示经济设置。费用按每题模拟微元计算，钱包得分按每 40 题全链履约且答对的数量计算。费用筛选使用已记录的均值。记忆实验的 2,000 道新材料题已包含在开放复验中。[中文方法说明](METHODS.md)
 
 ## Open research arrays
+
+[Contract, array and billing checks](BENCHMARK.md#english) use `python3 -I -B tm.py validate`. The 30 contracts cover 432,000 task-contract cells, with 43 used role slots and four inactive ones. Multiple contracts can reuse a role. These cells are not independent observations.
 
 context stores pre-purchase vectors, lexical stores sparse public feature counts and usage stores measured input lengths. engine includes group indices, training-only supervision, derived binary service outcomes, step payments, reserves, receipt statistics and within-task response equality classes. The four reserved workflow slots are disabled. Excluded workflows have no score columns. Under the open protocol local file inspection cannot be prevented. Do not access the evaluator directly from a buyer. All arrays are numeric and load with allow_pickle=False. See [methods](RESEARCH.md) and [external validity](VALIDITY.md) for intervention and market data.

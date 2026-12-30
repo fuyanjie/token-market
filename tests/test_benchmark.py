@@ -5,7 +5,7 @@ sys.path.insert(0,str(Path(__file__).resolve().parents[1]))
 import evidence, demo, market
 from examples.buyer import choose
 
-class Preview(unittest.TestCase):
+class Benchmark(unittest.TestCase):
     def test_replay(self):
         board,_=evidence.reproduce()
         self.assertEqual(len(board),15)
