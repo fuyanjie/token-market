@@ -11,5 +11,10 @@ LICENSE text eol=lf
 .gitignore text eol=lf
 SHA256SUMS text eol=lf
 data/*.csv -text
+materials/**/*.jsonl -text
+materials/*.jsonl -text
+materials/*.csv -text
+materials/**/*.gz binary
+refit/*.csv -text
 open/*.npz binary
 open/*.gz binary
