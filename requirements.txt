@@ -1,3 +1,4 @@
+# 评测与买家训练所需的 Python 依赖
 # Reference environment for full controller refits: CPython 3.10, Linux x86-64.
 # For offline scoring and array validation only NumPy is required.
 numpy==1.25.0
