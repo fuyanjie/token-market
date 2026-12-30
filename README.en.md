@@ -269,7 +269,7 @@ Dynamic minus Solo, with 95% confidence intervals in brackets. Budgets and fees 
 | 15,200 | +0.86 [+0.41, +1.31] | −27.50 [−32.33, −22.72] |
 | 30,400 | +0.86 [+0.41, +1.31] | −27.50 [−32.33, −22.72] |
 
-At standard budget, Dynamic gains 0.86 qualified answers per 40 tasks and saves 27.50 micro-CNY per task relative to Solo. At half budget, it gains 2.77 and saves 1.76, with a 95% interval of −5.26 to +1.73 for the fee difference. The standard-budget joint test of quality, spending and safeguards including compliance gives p ≈ 0.058 after adjustment for four exploratory comparisons. This misses the 0.05 threshold. The six additional adaptations were evaluated under fixed service only. [Paired intervals](data/wallet.csv) · [Joint test](data/economic.csv) · [Plot script](examples/wallet_figure.py)
+At standard budget, Dynamic gains 0.86 qualified answers per 40 tasks and saves 27.50 micro-CNY per task relative to Solo. At half budget, it gains 2.77 and saves 1.76, with a 95% interval of −5.26 to +1.73 for the fee difference. The standard-budget joint test of quality, spending and safeguards including compliance gives p ≈ 0.058 after adjustment for four exploratory comparisons. This misses the 0.05 threshold. The six contract-restricted adaptations were evaluated under fixed service only. [Paired intervals](data/wallet.csv) · [Joint test](data/economic.csv) · [Plot script](examples/wallet_figure.py)
 
 ### Transfer and memory
 
@@ -351,7 +351,7 @@ python3 -I -B tm.py all --workers 5 --out ../token-market-run
 
 Allow 4 GB of disk and 16 GB of RAM. The pipeline refits fixed-service policies, runs the public market and reconciles archived audited markets. It checks records for 48,000 eight-pass fits and refits 48 of them by default. The ten-pass comparison of 18 buyer settings uses archived seed tables. `all` does not refit those settings or regenerate model outputs. [Scope by command](docs/BENCHMARK.md#english)
 
-To rerun just the six additional adaptations, use a fresh output directory. The command fits lightweight buyers, selects among three settings per method on development data and checks orders, refunds and scores against the existing service records.
+To rerun just the six contract-restricted adaptations, use a fresh output directory. The command fits lightweight buyers, selects among three settings per method on development data and checks orders, refunds and scores against the existing service records.
 
 ```bash
 python3 -I -B tm.py train-six --workers 4 --out ../six
@@ -365,7 +365,7 @@ python3 -I -B tm.py train-six --workers 4 --out ../six
 | `compare` | Reconcile fixed-service bills and scores and report differences from the 15 reference means |
 | `real` | Fixed-service feature evaluation with bills and split scores |
 | `shared` / `thin` | Six-seat market under original or reduced supply |
-| `train` | Refit archived buyers at frozen settings. The display keeps one setting per method. Use `train-six` for the six additions |
+| `train` | Refit archived buyers at frozen settings. The display keeps one setting per method. Use `train-six` for the six restricted policies |
 | `memory --pairs 800 --seeds 5` | Refit all eight-pass memory interventions. Compute intensive |
 | `audit-market` | Reconcile 56 market settings, external comparisons and memory effects |
 | `reproduce` / `mix` / `evaluate` | [Additional commands](docs/PROTOCOL.md) for report generation with a sample run, fixed mixtures and synthetic practice |
