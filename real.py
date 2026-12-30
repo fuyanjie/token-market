@@ -1,3 +1,4 @@
+# 基于真实回执的买家评测
 """Offline, open Token Market buyer evaluation with measured cached purchases."""
 from pathlib import Path
 import json,runpy,sys,csv,hashlib,random
