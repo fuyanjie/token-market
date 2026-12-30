@@ -1,6 +1,6 @@
 # Token Market
 
-[English](README.en.md) · [评测范围与复核](docs/BENCHMARK.md) · [交互报告](results/index.html) · [数据卡](docs/DATA.md) · [买方接口](docs/RESEARCH.md) · [市场代表性](docs/VALIDITY.md) · [十遍重训、监管市场与独立提交文件](docs/REPLICATION.md)
+[文件索引](docs/FILES.md) · [English](README.en.md) · [评测范围与复核](docs/BENCHMARK.md) · [交互报告](results/index.html) · [数据卡](docs/DATA.md) · [买方接口](docs/RESEARCH.md) · [市场代表性](docs/VALIDITY.md) · [十遍重训、监管市场与独立提交文件](docs/REPLICATION.md)
 
 **一个面向大模型推理服务采购的评测基准。** 给定一笔预算，买家需要决定买哪款模型、向哪家店下单、是否把任务拆成多单，以及收到第一份交付后是否值得再花钱。买家下单时看不到标准答案、真实后台或未购买的结果。
 
