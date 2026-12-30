@@ -98,7 +98,7 @@ h4{font-size:20px;color:#125b50;scroll-margin-top:85px}summary{cursor:pointer}
 <td><a href="#zh-%E5%85%AD%E4%B8%AA%E5%B8%AD%E4%BD%8D%E5%A6%82%E4%BD%95%E7%AB%9E%E4%BA%89">六席竞争</a> · <a href="#zh-%E6%B3%9B%E5%8C%96%E4%B8%8E%E8%AE%B0%E5%BF%86">泛化与记忆</a></td>
 </tr>
 </tbody></table></div>
-<p><strong>下载后能做什么？</strong> 你可以在离线环境里接入买家，按 30 种合同逐题结算，与 15 种方法比较，还能在六席公开市场测试供给竞争。数据包含真实推理产生的特征、判分和用量。原文、答案、原始回答及受监管市场的隐藏映射留在评测端。开放复验已用于分析，不承担盲测功能。</p>
+<p><strong>下载后能做什么？</strong> 你可以在离线环境里接入买家，按 30 种合同逐题结算，与 15 种方法比较，还能在六席公开市场测试供给竞争。数据包含真实推理产生的特征、判分和用量。随包提供 10,012 题的题面、答案和部分模型回复，其余 4,388 题可在本地重建。受监管市场的隐藏映射仅供评测端使用。开放复验已用于分析，不承担盲测功能。</p>
 <h2 id="zh-三项贡献">三项贡献</h2>
 <ol>
 <li><strong>卖方策略行为模拟器</strong>。把模型能力与店铺履约分开，研究同款替代、容量竞争、调价、失信收益和审计如何影响采购。</li>
@@ -888,6 +888,13 @@ python3 -I -B tm.py compare --run ../mine --out ../comparison
 </details>
 
 <h3 id="zh-复现实验">复现实验</h3>
+<p><strong>18 组买家重训。</strong> Neural、Hybrid、Ensemble 分别接入 Solo 和 Dynamic，比较领域静态 10 遍、纯领域链式 10 遍、领域链式 9 遍后静态 1 遍。CPU 与四卡实现各完成 800 个替换对、5 个配对种子，共 72,000 行。与公开结果表相比，CPU 在 4,400 题上的正确率均值最大相差 0.0080 个百分点，四卡结果在浮点精度内一致。<a href="refit/README.md">训练与复算命令</a> · <a href="refit/comparison.csv">逐项对照</a></p>
+<p><strong>题面、答案与回复。</strong> 12 个来源按许可分别提供 10,012 题和 430,362 份可见回复。TabMWP、SciQ、SciFact 的 4,388 题通过上游文件在本地重建。重建题目不会生成历史回答。标签、来源和未购回复只供评测核验。<a href="materials/README.md">数据目录与重建命令</a> · <a href="materials/rights.csv">逐源许可</a> · <a href="materials/manifest.csv">覆盖与摘要</a></p>
+<pre><code class="language-sh">python3 -I -B refit/check.py
+python3 -I -B materials/restore.py --public-only --out ../coverage
+python3 -I -B materials/verify.py
+</code></pre>
+
 <p><a href="#zh-%E5%BF%AB%E9%80%9F%E5%BC%80%E5%A7%8B">快速开始</a>中的两条标准库命令复核汇总值。安装依赖后，可用 <code>python3 -I -B -m unittest discover -v</code> 运行回归测试。以下命令在 Linux 上执行公开重训与回放流程。完整重训使用单独的<a href="requirements.txt">参考环境</a>，需要 NumPy 和 SciPy。</p>
 <pre><code class="language-bash">python3 -m pip install -r requirements.txt
 python3 -I -B tm.py all --workers 5 --out ../token-market-run
@@ -968,7 +975,7 @@ python3 -I -B tm.py all --workers 5 --out ../token-market-run
 <td><a href="#en-how-six-seats-compete">Competition</a> · <a href="#en-transfer-and-memory">Transfer and memory</a></td>
 </tr>
 </tbody></table></div>
-<p><strong>What can I run offline?</strong> Plug in a buyer, settle purchases over 30 contracts, compare against 15 methods and test competition in a public six-seat market. The package includes features, scores and usage derived from real inference. Task texts, answer keys, raw replies and private audited-market assignments remain with the evaluator. The open evaluation tasks have already been analyzed.</p>
+<p><strong>What can I run offline?</strong> Plug in a buyer, settle purchases over 30 contracts, compare against 15 methods and test competition in a public six-seat market. The package includes features, scores and usage derived from real inference. The download includes 10,012 tasks with answer keys and a subset of model replies. Local reconstruction covers the other 4,388 tasks. Private audited-market assignments remain evaluator-only. The open evaluation tasks have already been analyzed.</p>
 <h2 id="en-three-contributions">Three contributions</h2>
 <ol>
 <li><strong>Strategic seller simulator.</strong> Separate model capability from provider compliance. Measure how substitute supply, capacity, price adjustments, incentives and audits affect procurement.</li>
@@ -1758,6 +1765,13 @@ python3 -I -B tm.py compare --run ../mine --out ../comparison
 </details>
 
 <h3 id="en-reproduction">Reproduction</h3>
+<p><strong>Buyer refits across 18 settings.</strong> Neural, Hybrid and Ensemble each serve Solo and Dynamic under three schedules. They use ten mixed passes, ten domain-chained passes or nine chained passes followed by one mixed pass. Each implementation covers 800 interventions and five paired seeds, yielding 72,000 rows. Across settings, CPU mean accuracy on the 4,400 evaluation tasks differs from the published table by at most 0.0080 percentage points. Four-device mean accuracy agrees to floating-point precision. <a href="refit/README.md">Refit commands</a> · <a href="refit/comparison.csv">Paired values</a></p>
+<p><strong>Tasks, answers and replies.</strong> The download includes 10,012 tasks from 12 sources and 430,362 visible replies. Local scripts reconstruct 4,388 tasks and labels from TabMWP, SciQ and SciFact. Upstream files cannot recreate historical replies. Labels, source identities and unpurchased replies are evaluator-only. <a href="materials/README.md#english">Data and reconstruction</a> · <a href="materials/rights.csv">Source terms</a> · <a href="materials/manifest.csv">Coverage and digests</a></p>
+<pre><code class="language-sh">python3 -I -B refit/check.py
+python3 -I -B materials/restore.py --public-only --out ../coverage
+python3 -I -B materials/verify.py
+</code></pre>
+
 <p>For aggregate verification, use the first two <a href="#en-quick-start">quick start</a> commands. After installation, <code>python3 -I -B -m unittest discover -v</code> runs the regression suite. The command below runs the public refit and replay pipeline on Linux. Use the <a href="requirements.txt">reference environment</a> for refits with NumPy and SciPy.</p>
 <pre><code class="language-bash">python3 -m pip install -r requirements.txt
 python3 -I -B tm.py all --workers 5 --out ../token-market-run
