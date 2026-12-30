@@ -2,6 +2,8 @@
 
 | 文件或目录 | 用途 | Purpose |
 |---|---|---|
+| [materials/](../materials/README.md) | 题面、答案、回复与逐源重建 | Tasks, keys, replies and reconstruction |
+| [refit/](../refit/README.md) | 十遍训练与数值对照 | Ten-pass refits and comparison |
 | [tm.py](../tm.py) | 命令行入口与评测任务选择 | Command-line interface |
 | [real.py](../real.py) | 基于真实回执的买家评测 | Cached buyer evaluation |
 | [market.py](../market.py) | 店铺报价、库存分配与订单结算 | Pricing, capacity and settlement |
