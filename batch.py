@@ -1,3 +1,4 @@
+# 买家批量训练与记忆实验调度
 """Rebuild buyer policies and paired memory interventions from Token Market records."""
 import sys,os,subprocess,time,platform,json
 from pathlib import Path
