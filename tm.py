@@ -1,4 +1,5 @@
 #!/usr/bin/env python3
+# 命令行入口与评测任务选择
 """Token Market | Offline buyer benchmark"""
 import argparse
 import csv
