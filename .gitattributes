@@ -1,3 +1,4 @@
+# 文本换行、二进制文件与下载包规则
 # Keep checksummed files byte-identical across Git checkouts.
 *.md text eol=lf
 *.py text eol=lf
