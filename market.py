@@ -1,3 +1,4 @@
+# 店铺报价、库存分配与订单结算
 """Token Market. Evaluator-only catalogue and pricing, CNY per million tokens."""
 from decimal import Decimal as D
 from pathlib import Path
