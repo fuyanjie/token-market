@@ -72,6 +72,24 @@ class Access(unittest.TestCase):
         with self.assertRaises(ValueError):
             run()
 
+    def test_independent_resampling(self):
+        d = self.d
+        r = dict(row=0, contract='K88', source='example', snapshot='demo',
+                 panel=real.parts[d['p'][0]], material_sha256='0'*64,
+                 grade=int(d['y'][0,real.keys.index('K88')]), steps=[])
+        hashes = []
+        for j, role in enumerate(real.book['K88']):
+            a = real.roles[role]
+            r['steps'].append(dict(inputs=int(d['inputs'][0,a]), outputs=int(d['outputs'][0,a]),
+                                   response=role, role=role, parents=hashes.copy() if j==2 else []))
+            hashes.append(hashlib.sha256(role.encode()).hexdigest())
+        def run():
+            return source_check.check([json.dumps(r)],d,{'example':'demo'})
+        self.assertEqual(run()['roles'],3)
+        r['steps'][1]['parents'] = hashes[:1]
+        with self.assertRaises(ValueError):
+            run()
+
     def test_epochs(self):
         pr = ten_pass.c.get(real.HOME/'interventions.npz')
         domain = self.d['d'][pr['base'][0]]
