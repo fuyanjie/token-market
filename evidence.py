@@ -19,7 +19,7 @@ def read(name):
 
 # Fingerprint the sorted *filenames* separately to detect a truncated inventory.
 # Content digests in SHA256SUMS cover every packaged file except the list itself.
-INVENTORY = '9260488106238ccf3d8a72a52da04a5685d4d2a96787be006871041f912cf58d'
+INVENTORY = 'e201b66aa2449a523a6148b0f317e7dd2aefb958436611fb6dce3e3dbb81a6c9'
 
 def manifest():
     paths = set()
