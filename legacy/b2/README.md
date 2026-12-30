@@ -215,4 +215,4 @@ python3 -IB verify.py
 
 ---
 
-公开版不含封存答案、原始推理缓存或模型权重，未提供在线排行榜。[代码采用 MIT 许可](LICENSE)，数据、字体和模型遵循[各自许可](access/README.md)。[历史版本与数学补充](https://github.com/fuyanjie/token-market/blob/c8e12bcfa71885c06014ec7a7f638e0c10166049/README.md)保留了早期实验和对应的评测口径。
+公开版不含封存答案、原始推理缓存或模型权重，未提供在线排行榜。[代码采用 MIT 许可](LICENSE)，数据、字体和模型遵循[各自许可](access/README.md)。[历史版本与数学补充](https://github.com/fuyanjie/token-market/blob/5c31edc55aaf55a8d8ba52334ca22f11870ae1f8/README.md)保留了早期实验和对应的评测口径。

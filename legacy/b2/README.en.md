@@ -215,4 +215,4 @@ python3 -IB verify.py
 
 ---
 
-The public release excludes held-out answers, raw inference caches and model weights. No hosted leaderboard is provided. [MIT license for code](LICENSE) · [Upstream licenses](access/README.md) · [Earlier versions and mathematical notes](https://github.com/fuyanjie/token-market/blob/c8e12bcfa71885c06014ec7a7f638e0c10166049/README.md)
+The public release excludes held-out answers, raw inference caches and model weights. No hosted leaderboard is provided. [MIT license for code](LICENSE) · [Upstream licenses](access/README.md) · [Earlier versions and mathematical notes](https://github.com/fuyanjie/token-market/blob/5c31edc55aaf55a8d8ba52334ca22f11870ae1f8/README.md)

@@ -86,7 +86,7 @@ python3 -I -B tm.py real --panel transfer --buyer ../buyer.py --out ../mine
 
 **公开包的评测范围。** 每道题对应真实任务的买前特征、模型推理结果派生的得分及逐步账单。外部买家可以据此评测路由、分工和停购，无法在此接口直接阅读原文、重新提示模型或生成任意后继。原始交付、标准答案和隐藏店铺映射留在评测端。离线数据可由本地用户检查，禁止用未购结果决策。成绩属于开放复验。
 
-[![卖家报价、买家拆单、市场结算和连续钱包评分](https://cdn.jsdelivr.net/gh/fuyanjie/token-market@a538c17d3e74f7bd8d7ea3c47c0f6c8b83ff4af9/assets/market-overview-zh.png)](assets/market-overview-zh.png)
+[![卖家报价、买家拆单、市场结算和连续钱包评分](https://cdn.jsdelivr.net/gh/fuyanjie/token-market@89a9879859e71a497f119c8c65e3738d90721f47/assets/market-overview-zh.png)](assets/market-overview-zh.png)
 
 ## 贡献一 · 卖方策略行为模拟器
 
@@ -205,7 +205,7 @@ python3 -I -B examples/compare_orders.py
 
 四种基础对照、九种文献方法和两种自研买家共用 **4,400 道开放复验题、1,100 个材料簇**。每题可用 1,000 模拟微元，逐步预授权、结算和返还。每种方法只列一行。Dynamic 采用经济策略。文献方法均为受限适配，点击方法名查看原论文。训练反馈、可用工作流和原生流程缺口见[方法说明](docs/METHODS.md)。
 
-[![固定服务下 15 种方法的成本与正确率。绿色表示本表的六个帕累托前沿点。](https://cdn.jsdelivr.net/gh/fuyanjie/token-market@a538c17d3e74f7bd8d7ea3c47c0f6c8b83ff4af9/assets/cost-zh.png)](assets/cost-zh.png)
+[![固定服务下 15 种方法的成本与正确率。绿色表示本表的六个帕累托前沿点。](https://cdn.jsdelivr.net/gh/fuyanjie/token-market@89a9879859e71a497f119c8c65e3738d90721f47/assets/cost-zh.png)](assets/cost-zh.png)
 
 绿色标出**本表 15 种方法中**位于帕累托前沿的六个点，依据每题平均实付和正确率计算。前沿会随纳入的方法变化。费用和调用数都按全部到达题计算，含主动停购和失败。提交率表示有可交付的合同结果，未提交计错。追加受阻时可以保留已经买到的首答。
 
@@ -253,7 +253,7 @@ python3 -I -B examples/compare_orders.py
 
 **公开重开与归档研究分开读。** `shared` 默认每席 12,000 模拟微元，卖家全部履约。下图来自归档的受监管市场，每席连续处理 40 题，标准钱包为 15,200 模拟微元，另测半额与双倍。六席共享供给，24 次轮换沿用相同题目。
 
-[![Dynamic 相对 Solo 的三档钱包得分和费用变化。半额钱包的实付差区间跨过零。](https://cdn.jsdelivr.net/gh/fuyanjie/token-market@a538c17d3e74f7bd8d7ea3c47c0f6c8b83ff4af9/assets/six-seats-zh.png)](assets/six-seats-zh.png)
+[![Dynamic 相对 Solo 的三档钱包得分和费用变化。半额钱包的实付差区间跨过零。](https://cdn.jsdelivr.net/gh/fuyanjie/token-market@89a9879859e71a497f119c8c65e3738d90721f47/assets/six-seats-zh.png)](assets/six-seats-zh.png)
 
 Dynamic 减 Solo，方括号内为 95% 置信区间。预算和实付以模拟微元计。 [查看矢量图](assets/wallet-zh.svg)
 
@@ -271,7 +271,7 @@ Dynamic 减 Solo，方括号内为 95% 置信区间。预算和实付以模拟�
 
 **降低原题依赖，能让买家在新材料上选得更准吗？** 这里统一按领域分组，比较三种日程。静态混合每批从八个领域各取 5 题。纯链式每次连续学习同一领域的 10 批，再切换领域。9＋1 与纯链式共享前九遍，只把最后一遍改成静态混合。每组都用 3,200 个训练位置，共更新 800 步。
 
-[![独立预测器训练 10 遍，比较领域静态、纯领域链式和链式 9 遍加静态 1 遍。](https://cdn.jsdelivr.net/gh/fuyanjie/token-market@9da68503b1dfa148fa26cb3435d2b4d4a2602239/assets/predictor-order-zh.png)](assets/predictor-order-zh.png)
+[![独立预测器训练 10 遍，比较领域静态、纯领域链式和链式 9 遍加静态 1 遍。](https://cdn.jsdelivr.net/gh/fuyanjie/token-market@3d05b26bc4af717d8c8071b1067af71d5f2ffec7/assets/predictor-order-zh.png)](assets/predictor-order-zh.png)
 
 **左图看记忆，右图看泛化。** 在相同训练位置放入原题或一道匹配题，测量纳入原题后预测误差降低了多少，再扣除同材料、同操作的另一道题获得的改善。这个差值越小，预测对原题的依赖越弱。右图统计在 2,000 道同域新材料题上，按预测质量选出的合同有多少答对了。纯链式的原题特异效应最低，9＋1 的正确率最高。
 
@@ -285,7 +285,7 @@ Dynamic 减 Solo，方括号内为 95% 置信区间。预算和实付以模拟�
 - **Hybrid** 先从其他材料估计同格式下各合同的平均质量，再让神经网络学习当前任务相对均值的偏差。
 - **Ensemble** 沿用原买家的集成预测器。只调整其中神经网络组件的训练顺序，树模型、文本模型等保持冻结。
 
-[![9＋1 相对静态训练，六组原题依赖都下降。Hybrid 的两位买家均提高了新材料正确率，Ensemble 的正确率变化接近零。](https://cdn.jsdelivr.net/gh/fuyanjie/token-market@9da68503b1dfa148fa26cb3435d2b4d4a2602239/assets/buyer-order-zh.png)](assets/buyer-order-zh.png)
+[![9＋1 相对静态训练，六组原题依赖都下降。Hybrid 的两位买家均提高了新材料正确率，Ensemble 的正确率变化接近零。](https://cdn.jsdelivr.net/gh/fuyanjie/token-market@3d05b26bc4af717d8c8071b1067af71d5f2ffec7/assets/buyer-order-zh.png)](assets/buyer-order-zh.png)
 
 **哪种架构更受益？** 在 Hybrid 下，9＋1 相比静态让 Solo 和 Dynamic 的原题特异效应分别降低 **19.24% 和 21.11%**，同域新材料正确率分别提高 **0.472 和 0.465 个百分点**。两位买家的五个种子均有提高，四项主检验均通过 Holm 校正。Neural 的 Solo 也同时通过两项检验，Dynamic 的正确率增益未通过校正。直接比较 Hybrid 与 Neural 的增益差，两位买家均未通过校正，因此还不能断定统计先验放大了训练顺序的作用。
 
@@ -365,6 +365,6 @@ python3 -I -B tm.py train-six --workers 4 --out ../six
 
 ## 公开项目沿革与许可
 
-[早期市场流程图](https://github.com/fuyanjie/token-market/blob/49f613c52a063ec112d8a2ee86476a59b5f518de/assets/market-overview-zh.png) · [财报六问三单案例](https://github.com/fuyanjie/token-market/blob/49f613c52a063ec112d8a2ee86476a59b5f518de/README.md#一道财报题的三笔订单) · [历史图表与复算](https://github.com/fuyanjie/token-market/blob/49f613c52a063ec112d8a2ee86476a59b5f518de/experiments/b2/README.md) · [历史买方接口与隔离说明](https://github.com/fuyanjie/token-market/blob/49f613c52a063ec112d8a2ee86476a59b5f518de/docs/buyers.md)
+[早期市场流程图](https://github.com/fuyanjie/token-market/blob/df39fa93cf793b8c52c1614e0f32aa5879bec481/assets/market-overview-zh.png) · [财报六问三单案例](https://github.com/fuyanjie/token-market/blob/df39fa93cf793b8c52c1614e0f32aa5879bec481/README.md#一道财报题的三笔订单) · [历史图表与复算](https://github.com/fuyanjie/token-market/blob/df39fa93cf793b8c52c1614e0f32aa5879bec481/experiments/b2/README.md) · [历史买方接口与隔离说明](https://github.com/fuyanjie/token-market/blob/df39fa93cf793b8c52c1614e0f32aa5879bec481/docs/buyers.md)
 
 这些链接固定到已公开的跨境市场研究，便于追溯旧实验。旧市场的国家、费率、买方席位、任务和评分口径与本包不同，成绩分开报告。软件许可只覆盖相应代码。数据、模型和图表须分别核对使用条件。本包不含原始推理缓存和模型权重，也不提供在线盲评榜单。
