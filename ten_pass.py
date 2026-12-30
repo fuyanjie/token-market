@@ -1,3 +1,4 @@
+# 三种买家架构的十遍训练与记忆测量
 """CPU refit of paired ten-pass buyer experiments. Requires the fixed-service training bank."""
 import argparse
 import csv
