@@ -1,3 +1,4 @@
+# 任务导出、合同提交与离线评分
 """Data-only submission for a precommitted contract per task. No participant code is loaded."""
 import argparse
 import hashlib
