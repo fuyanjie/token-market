@@ -1,3 +1,4 @@
+# 数据分区、采购路径与账单校验
 """Offline checks of the distributed benchmark arrays and derived records."""
 import hashlib
 import json
