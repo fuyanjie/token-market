@@ -1,3 +1,4 @@
+# 买家得分、费用与基线对照
 """Compare a trusted local fixed-service run with the published reference means.
 
 By default, check recorded receipts without executing buyer code. Providing
