@@ -1,3 +1,4 @@
+# 六席市场的账单抽检、退款与停牌
 """Public six-seat stress test. Only invoice floors change. No invented service outputs."""
 import argparse
 import hashlib
