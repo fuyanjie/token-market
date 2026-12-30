@@ -1,3 +1,4 @@
+# 本地环境、缓存与私有数据的排除规则
 __pycache__/
 *.py[cod]
 .pytest_cache/
